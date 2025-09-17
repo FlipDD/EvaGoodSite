@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "EvaGoodSite - Modern Web Development",
-  description: "A modern, responsive website built with Next.js, TypeScript, and Tailwind CSS. Experience the power of modern web development.",
+  title: "Yé-Yé - Designer and Visual Artist",
+  description: "Yé-Yé is a designer and visual artist creating unique and innovative visual experiences.",
 };
 
 export default function RootLayout({

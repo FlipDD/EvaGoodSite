@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eeede4;
+  --background: #f5f3ed;
   --foreground: #171717;
 }
 
@@ -13,7 +13,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #eeede4;
+    --background: #f5f3ed;
     --foreground: #171717;
   }
 }
@@ -29,10 +29,19 @@ body {
 }
 
 .nav-button {
-  color: #73168c;
+  color: #6a1b9a;
   transition: color 0.2s ease;
+  font-weight: 500;
 }
 
 .nav-button:hover {
-  color: #3dc4a7;
+  color: #4dd0e1;
+}
+
+.nav-button.shop {
+  color: #4dd0e1;
+}
+
+.nav-button.shop:hover {
+  color: #6a1b9a;
 }

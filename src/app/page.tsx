@@ -5,9 +5,14 @@ export default function Home() {
     <div className="min-h-screen relative" style={{ backgroundColor: '#f5f3ed' }}>
       {/* Logo and Tagline - Top Left */}
       <div className="absolute top-8 left-8 z-10">
-        <h1 className="text-6xl font-bold" style={{ color: '#6a1b9a', fontFamily: 'Inter, sans-serif' }}>
-          Yé-Yé
-        </h1>
+        <div className="relative w-64 h-32">
+          <Image
+            src="/images/yeyelogo.svg"
+            alt="Yé-Yé Logo"
+            fill
+            className="object-contain"
+          />
+        </div>
         <p className="text-gray-500 font-inter mt-2" style={{ fontSize: '18px' }}>
           designer and visual artist
         </p>

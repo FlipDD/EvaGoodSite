@@ -60,21 +60,23 @@ export default function Design() {
           {projects.map((project) => (
             <div 
               key={project.id} 
-              className={`transition-all duration-300 ${
+              className={`transition-all duration-500 ease-in-out ${
                 hoveredProject === project.id ? 'p-12' : 'p-4'
               }`}
               style={{
-                backgroundColor: hoveredProject === project.id ? '#73168C' : 'transparent'
+                backgroundColor: hoveredProject === project.id ? '#73168C' : 'transparent',
+                transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)'
               }}
               onMouseEnter={() => setHoveredProject(project.id)}
               onMouseLeave={() => setHoveredProject(null)}
             >
               <div className="flex justify-between items-center">
                 <h2 
-                  className="text-6xl font-bold font-inter"
+                  className="text-6xl font-bold font-inter transition-all duration-500 ease-in-out"
                   style={{ 
                     color: hoveredProject === project.id ? 'white' : '#73168C',
-                    fontSize: 'clamp(3rem, 8vw, 6rem)'
+                    fontSize: 'clamp(3rem, 8vw, 6rem)',
+                    transition: 'color 0.5s cubic-bezier(0.4, 0, 0.2, 1)'
                   }}
                 >
                   {project.title}
@@ -83,11 +85,15 @@ export default function Design() {
                 {/* Category or Preview Images */}
                 <div className="flex items-center space-x-2">
                   {hoveredProject === project.id ? (
-                    <div className="flex space-x-2 transition-all duration-300">
+                    <div className="flex space-x-2 transition-all duration-500 ease-in-out">
                       {project.previewImages.map((image, index) => (
                         <div 
                           key={index} 
-                          className="w-16 h-16 border-2 border-white rounded-lg overflow-hidden shadow-lg"
+                          className="w-16 h-16 border-2 border-white rounded-lg overflow-hidden shadow-lg transition-all duration-500 ease-in-out"
+                          style={{
+                            transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                            animationDelay: `${index * 0.1}s`
+                          }}
                         >
                           <Image
                             src={image}
@@ -101,8 +107,11 @@ export default function Design() {
                     </div>
                   ) : (
                     <span 
-                      className="text-xl font-inter transition-all duration-300"
-                      style={{ color: '#73168C' }}
+                      className="text-xl font-inter transition-all duration-500 ease-in-out"
+                      style={{ 
+                        color: '#73168C',
+                        transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)'
+                      }}
                     >
                       {project.category}
                     </span>

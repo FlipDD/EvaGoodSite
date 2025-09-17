@@ -1,0 +1,129 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import projectContent from '@/data/project-content.json';
+
+interface ProjectPageProps {
+  params: {
+    slug: string;
+  };
+}
+
+export default function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = params;
+  
+  // Get project content from the JSON file
+  const project = projectContent.projects[slug as keyof typeof projectContent.projects];
+
+  if (!project) {
+    notFound();
+  }
+
+  return (
+    <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
+      {/* Header */}
+      <div className="w-full px-4 py-4 flex justify-between items-center" style={{ backgroundColor: 'var(--background)' }}>
+        {/* Logo */}
+        <div className="relative w-40 h-16">
+          <Image
+            src="/images/yeyelogo.svg"
+            alt="Yé-Yé Logo"
+            fill
+            className="object-contain"
+          />
+        </div>
+
+        {/* Navigation */}
+        <div className="flex space-x-8">
+          <Link 
+            href="/design" 
+            className="font-inter text-3xl font-medium nav-button"
+          >
+            design
+          </Link>
+          <Link 
+            href="/art" 
+            className="font-inter text-3xl font-medium nav-button"
+          >
+            art
+          </Link>
+          <Link 
+            href="/shop" 
+            className="font-inter text-3xl font-medium nav-button"
+          >
+            shop
+          </Link>
+          <Link 
+            href="/contact" 
+            className="font-inter text-3xl font-medium nav-button"
+          >
+            contact
+          </Link>
+        </div>
+      </div>
+
+      {/* Project Content */}
+      <div className="flex h-screen">
+        {/* Left Column - Text Content (1/3 width) */}
+        <div className="w-1/3 px-8 py-12 flex flex-col">
+          {/* Back Button */}
+          <Link 
+            href="/design"
+            className="inline-flex items-center text-lg font-inter mb-8"
+            style={{ color: '#73168C' }}
+          >
+            ← Back to Design
+          </Link>
+
+          {/* Project Header */}
+          <div className="mb-8">
+            <h1 
+              className="text-6xl font-bold font-inter mb-4"
+              style={{ 
+                color: '#73168C',
+                fontSize: 'clamp(3rem, 8vw, 6rem)'
+              }}
+            >
+              {project.title}
+            </h1>
+            <p className="text-xl font-inter mb-2" style={{ color: '#73168C' }}>
+              {project.subtitle}
+            </p>
+            <p className="text-lg font-inter" style={{ color: '#73168C' }}>
+              {project.category}
+            </p>
+          </div>
+
+          {/* Project Description */}
+          <div className="flex-1">
+            <p className="text-base leading-relaxed text-gray-700">
+              {project.description}
+            </p>
+          </div>
+        </div>
+
+        {/* Right Column - Scrollable Images (2/3 width) */}
+        <div className="w-2/3 overflow-y-auto">
+          <div className="p-8 space-y-8">
+            {project.images.map((image, index) => (
+              <div key={index} className="w-full">
+                <div className="bg-gray-200 rounded-lg overflow-hidden border-2 border-white shadow-lg">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={800}
+                    height={600}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+                {image.caption && (
+                  <p className="text-sm text-gray-600 mt-2 text-center">{image.caption}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

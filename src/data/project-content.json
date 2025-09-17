@@ -1,0 +1,96 @@
+{
+  "projects": {
+    "periferias": {
+      "title": "PERIFERIAS",
+      "subtitle": "Editorial Publication Design",
+      "category": "editorial design",
+      "description": "Editorial design and publication layout for a creative publication. This project involved creating a comprehensive visual identity and layout system for a print publication that showcases contemporary design and art. The design focuses on clean typography, innovative layouts, and a sophisticated color palette that reflects the publication's avant-garde approach to visual storytelling.",
+      "images": [
+        {
+          "src": "/images/periferias-1.jpg",
+          "alt": "PERIFERIAS cover design",
+          "caption": "Publication cover design"
+        },
+        {
+          "src": "/images/periferias-2.jpg",
+          "alt": "PERIFERIAS interior layout",
+          "caption": "Interior page layout"
+        },
+        {
+          "src": "/images/periferias-3.jpg",
+          "alt": "PERIFERIAS typography",
+          "caption": "Typography system"
+        }
+      ]
+    },
+    "tomas-mateus": {
+      "title": "TOMÁS MATEUS",
+      "subtitle": "Creative Professional Website",
+      "category": "website design",
+      "description": "A modern website design for a creative professional. This project involved creating a comprehensive digital presence that showcases the client's work and expertise in a clean, professional manner. The website features a minimalist design approach with focus on user experience and mobile responsiveness.",
+      "images": [
+        {
+          "src": "/images/tomas-mateus-1.jpg",
+          "alt": "TOMÁS MATEUS homepage",
+          "caption": "Homepage design"
+        },
+        {
+          "src": "/images/tomas-mateus-2.jpg",
+          "alt": "TOMÁS MATEUS portfolio",
+          "caption": "Portfolio section"
+        },
+        {
+          "src": "/images/tomas-mateus-3.jpg",
+          "alt": "TOMÁS MATEUS mobile",
+          "caption": "Mobile responsive design"
+        }
+      ]
+    },
+    "bloom-hive": {
+      "title": "BLOOM HIVE",
+      "subtitle": "Creative Agency Brand Identity",
+      "category": "brand identity",
+      "description": "Complete brand identity system for a creative agency. This comprehensive project included logo design, brand guidelines, business cards, letterhead, and digital assets. The brand identity reflects the agency's innovative approach and creative energy through bold typography and vibrant color schemes.",
+      "images": [
+        {
+          "src": "/images/bloom-hive-1.jpg",
+          "alt": "BLOOM HIVE logo",
+          "caption": "Logo design variations"
+        },
+        {
+          "src": "/images/bloom-hive-2.jpg",
+          "alt": "BLOOM HIVE business cards",
+          "caption": "Business card design"
+        },
+        {
+          "src": "/images/bloom-hive-3.jpg",
+          "alt": "BLOOM HIVE brand guidelines",
+          "caption": "Brand guidelines"
+        }
+      ]
+    },
+    "joyn": {
+      "title": "JOYN",
+      "subtitle": "Lifestyle Brand Identity",
+      "category": "brand identity",
+      "description": "Brand identity and visual system for a lifestyle brand. This project focused on creating a cohesive brand experience across all touchpoints, from packaging design to digital applications. The brand identity emphasizes simplicity, elegance, and modern aesthetics that resonate with the target audience.",
+      "images": [
+        {
+          "src": "/images/ljoyn-1.jpg",
+          "alt": "JOYN logo design",
+          "caption": "Logo and wordmark"
+        },
+        {
+          "src": "/images/ljoyn-2.jpg",
+          "alt": "JOYN packaging",
+          "caption": "Packaging design"
+        },
+        {
+          "src": "/images/ljoyn-3.jpg",
+          "alt": "JOYN digital",
+          "caption": "Digital applications"
+        }
+      ]
+    }
+  }
+}

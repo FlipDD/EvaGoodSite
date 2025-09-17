@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Project, ProjectsData } from '@/types/project';
 import projectsData from '@/data/projects.json';
 
@@ -9,6 +10,16 @@ const projects: Project[] = projectsData.projects;
 
 export default function Design() {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+  const router = useRouter();
+
+  const handleProjectClick = (project: Project) => {
+    const projectSlug = project.title
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '') // Remove accents
+      .replace(/\s+/g, '-');
+    router.push(`/design/${projectSlug}`);
+  };
 
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
@@ -60,7 +71,7 @@ export default function Design() {
           {projects.map((project) => (
             <div 
               key={project.id} 
-              className={`transition-all duration-500 ease-in-out ${
+              className={`transition-all duration-500 ease-in-out cursor-pointer ${
                 hoveredProject === project.id ? 'p-12' : 'p-4'
               }`}
               style={{
@@ -69,6 +80,7 @@ export default function Design() {
               }}
               onMouseEnter={() => setHoveredProject(project.id)}
               onMouseLeave={() => setHoveredProject(null)}
+              onClick={() => handleProjectClick(project)}
             >
               <div className="flex justify-between items-center">
                 <h2 

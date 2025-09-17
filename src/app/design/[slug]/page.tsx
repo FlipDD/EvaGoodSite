@@ -66,15 +66,6 @@ export default function ProjectPage({ params }: ProjectPageProps) {
       <div className="flex h-screen">
         {/* Left Column - Text Content (1/3 width) */}
         <div className="w-1/3 px-8 py-12 flex flex-col">
-          {/* Back Button */}
-          <Link 
-            href="/design"
-            className="inline-flex items-center text-lg font-inter mb-8"
-            style={{ color: '#73168C' }}
-          >
-            ← Back to Design
-          </Link>
-
           {/* Project Header */}
           <div className="mb-8">
             <h1 

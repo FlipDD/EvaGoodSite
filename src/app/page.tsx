@@ -4,8 +4,8 @@ export default function Home() {
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: '#f5f3ed' }}>
       {/* Logo and Tagline - Top Left */}
-      <div className="absolute top-4 left-4 z-8">
-        <div className="relative w-64 h-24">
+      <div className="absolute top-8 left-8 z-8">
+        <div className="relative w-76 h-24">
           <Image
             src="/images/yeyelogo.svg"
             alt="Yé-Yé Logo"
@@ -13,7 +13,7 @@ export default function Home() {
             className="object-contain"
           />
         </div>
-        <p className="font-inter text-center" style={{ fontSize: '18px', color: '#afada0' }}>
+        <p className="font-inter text-center" style={{ fontSize: '24px', color: '#afada0' }}>
           designer and visual artist
         </p>
       </div>
@@ -51,15 +51,15 @@ export default function Home() {
         art
       </a>
 
-      {/* Eye Graphic - Right Side */}
-      <div className="absolute top-0 right-0 w-1/2 h-full">
-        <div className="relative w-full h-full">
+      {/* Eye Graphic - Bottom Right */}
+      <div className="absolute bottom-0 right-0 w-5/7 h-5/7">
+        <div className="relative w-full h-full right-8 bottom-8">
           <Image
             src="/images/yeyeolho.svg"
             alt="Eye Graphic"
             fill
             className="object-contain"
-            style={{ objectPosition: 'right center' }}
+            style={{ objectPosition: 'right bottom' }}
           />
         </div>
       </div>

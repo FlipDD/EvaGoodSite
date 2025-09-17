@@ -39,11 +39,11 @@ export default function Design() {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen relative" style={{ backgroundColor: '#f5f3ed' }}>
+    <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
       {/* Header */}
-      <div className="w-full bg-gray-900 px-8 py-4 flex justify-between items-center">
+      <div className="w-full px-4 py-4 flex justify-between items-center" style={{ backgroundColor: 'var(--background)' }}>
         {/* Logo */}
-        <div className="relative w-32 h-8">
+        <div className="relative w-40 h-16">
           <Image
             src="/images/yeyelogo.svg"
             alt="Yé-Yé Logo"
@@ -56,29 +56,25 @@ export default function Design() {
         <div className="flex space-x-8">
           <a 
             href="/design" 
-            className="font-inter text-lg font-medium"
-            style={{ color: '#4dd0e1' }}
+            className="font-inter text-lg font-medium nav-button"
           >
             design
           </a>
           <a 
             href="/art" 
-            className="font-inter text-lg font-medium"
-            style={{ color: '#6a1b9a' }}
+            className="font-inter text-lg font-medium nav-button"
           >
             art
           </a>
           <a 
             href="/shop" 
-            className="font-inter text-lg font-medium"
-            style={{ color: '#6a1b9a' }}
+            className="font-inter text-lg font-medium nav-button"
           >
             shop
           </a>
           <a 
             href="/contact" 
-            className="font-inter text-lg font-medium"
-            style={{ color: '#6a1b9a' }}
+            className="font-inter text-lg font-medium nav-button"
           >
             contact
           </a>
@@ -86,11 +82,11 @@ export default function Design() {
       </div>
 
       {/* Main Content */}
-      <div className="px-8 py-12">
+      <div className="py-12">
         {/* Featured Project Banner */}
         <div 
           className="w-full mb-16 p-12 flex items-center justify-between"
-          style={{ backgroundColor: '#6a1b9a' }}
+          style={{ backgroundColor: '#73168C' }}
         >
           <h1 
             className="text-8xl font-bold text-white font-inter"
@@ -127,7 +123,7 @@ export default function Design() {
                 <h2 
                   className="text-6xl font-bold font-inter"
                   style={{ 
-                    color: '#6a1b9a',
+                    color: '#73168C',
                     fontSize: 'clamp(3rem, 8vw, 6rem)'
                   }}
                 >
@@ -135,7 +131,7 @@ export default function Design() {
                 </h2>
                 <span 
                   className="text-xl font-inter"
-                  style={{ color: '#6a1b9a' }}
+                  style={{ color: '#73168C' }}
                 >
                   {project.category}
                 </span>

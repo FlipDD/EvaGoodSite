@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function Home() {
   return (
-    <div className="min-h-screen relative" style={{ backgroundColor: '#f5f3ed' }}>
+    <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
       {/* Logo, Tagline and Navigation - Left side */}
       <div className="absolute left-8 top-8 z-10">
         {/* Logo and Tagline - Top */}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -32,8 +33,15 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <a href="/" className="text-2xl font-bold text-gray-900 dark:text-white">
-                EvaGoodSite
+              <a href="/" className="block">
+                <div className="relative w-32 h-8">
+                  <Image
+                    src="/images/yeyelogo.svg"
+                    alt="Yé-Yé Logo"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
               </a>
             </div>
             <div className="hidden md:block">

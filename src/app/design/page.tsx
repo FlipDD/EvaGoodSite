@@ -9,9 +9,6 @@ const projects: Project[] = projectsData.projects;
 
 export default function Design() {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
-  
-  // Get the first featured project for the banner
-  const featuredProject = projects.find(project => project.featured) || projects[0];
 
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
@@ -58,71 +55,58 @@ export default function Design() {
 
       {/* Main Content */}
       <div className="py-12">
-        {/* Featured Project Banner */}
-        <div 
-          className="w-full mb-16 p-12 flex items-center justify-between"
-          style={{ backgroundColor: '#73168C' }}
-        >
-          <h1 
-            className="text-8xl font-bold text-white font-inter"
-            style={{ fontSize: 'clamp(4rem, 12vw, 8rem)' }}
-          >
-            {featuredProject.title}
-          </h1>
-          
-          {/* Image Previews */}
-          <div className="flex space-x-4">
-            {featuredProject.previewImages.map((image, index) => (
-              <div key={index} className="w-32 h-32 border-2 border-white shadow-lg bg-white p-2">
-                <div className="w-full h-full bg-pink-200 flex items-center justify-center text-gray-600 text-sm">
-                  Preview {index + 1}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Projects Grid */}
         <div className="space-y-16">
           {projects.map((project) => (
-            <div key={project.id} className="relative group">
+            <div 
+              key={project.id} 
+              className={`transition-all duration-300 ${
+                hoveredProject === project.id ? 'p-12' : 'p-4'
+              }`}
+              style={{
+                backgroundColor: hoveredProject === project.id ? '#73168C' : 'transparent'
+              }}
+              onMouseEnter={() => setHoveredProject(project.id)}
+              onMouseLeave={() => setHoveredProject(null)}
+            >
               <div className="flex justify-between items-center">
                 <h2 
                   className="text-6xl font-bold font-inter"
                   style={{ 
-                    color: '#73168C',
+                    color: hoveredProject === project.id ? 'white' : '#73168C',
                     fontSize: 'clamp(3rem, 8vw, 6rem)'
                   }}
                 >
                   {project.title}
                 </h2>
-                <span 
-                  className="text-xl font-inter"
-                  style={{ color: '#73168C' }}
-                >
-                  {project.category}
-                </span>
-              </div>
-
-              {/* Hover Preview */}
-              <div 
-                className={`absolute top-0 left-0 w-full h-full transition-opacity duration-300 ${
-                  hoveredProject === project.id ? 'opacity-100' : 'opacity-0'
-                } pointer-events-none z-10`}
-                onMouseEnter={() => setHoveredProject(project.id)}
-                onMouseLeave={() => setHoveredProject(null)}
-              >
-                <div className="bg-white p-8 shadow-2xl rounded-lg border-2 border-gray-200">
-                  <div className="w-full h-64 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      width={400}
-                      height={256}
-                      className="w-full h-full object-cover rounded-lg"
-                    />
-                  </div>
-                  <p className="text-gray-700 text-lg">{project.description}</p>
+                
+                {/* Category or Preview Images */}
+                <div className="flex items-center space-x-2">
+                  {hoveredProject === project.id ? (
+                    <div className="flex space-x-2 transition-all duration-300">
+                      {project.previewImages.map((image, index) => (
+                        <div 
+                          key={index} 
+                          className="w-16 h-16 border-2 border-white rounded-lg overflow-hidden shadow-lg"
+                        >
+                          <Image
+                            src={image}
+                            alt={`${project.title} preview ${index + 1}`}
+                            width={64}
+                            height={64}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <span 
+                      className="text-xl font-inter transition-all duration-300"
+                      style={{ color: '#73168C' }}
+                    >
+                      {project.category}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

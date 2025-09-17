@@ -2,41 +2,16 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { Project, ProjectsData } from '@/types/project';
+import projectsData from '@/data/projects.json';
 
-// Sample project data - you can replace these with your actual projects
-const projects = [
-  {
-    id: 1,
-    title: "TOMÁS MATEUS",
-    category: "website design",
-    image: "/images/tomas-mateus-preview.jpg", // Replace with actual image
-    description: "A modern website design for a creative professional"
-  },
-  {
-    id: 2,
-    title: "BLOOM HIVE",
-    category: "brand identity",
-    image: "/images/bloom-hive-preview.jpg", // Replace with actual image
-    description: "Complete brand identity system for a creative agency"
-  },
-  {
-    id: 3,
-    title: "LJOYN",
-    category: "brand identity",
-    image: "/images/ljoyn-preview.jpg", // Replace with actual image
-    description: "Brand identity and visual system for a lifestyle brand"
-  },
-  {
-    id: 4,
-    title: "PERIFERIAS",
-    category: "editorial design",
-    image: "/images/periferias-preview.jpg", // Replace with actual image
-    description: "Editorial design and publication layout"
-  }
-];
+const projects: Project[] = projectsData.projects;
 
 export default function Design() {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+  
+  // Get the first featured project for the banner
+  const featuredProject = projects.find(project => project.featured) || projects[0];
 
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
@@ -56,25 +31,25 @@ export default function Design() {
         <div className="flex space-x-8">
           <a 
             href="/design" 
-            className="font-inter text-lg font-medium nav-button"
+            className="font-inter text-3xl font-medium nav-button"
           >
             design
           </a>
           <a 
             href="/art" 
-            className="font-inter text-lg font-medium nav-button"
+            className="font-inter text-3xl font-medium nav-button"
           >
             art
           </a>
           <a 
             href="/shop" 
-            className="font-inter text-lg font-medium nav-button"
+            className="font-inter text-3xl font-medium nav-button"
           >
             shop
           </a>
           <a 
             href="/contact" 
-            className="font-inter text-lg font-medium nav-button"
+            className="font-inter text-3xl font-medium nav-button"
           >
             contact
           </a>
@@ -92,26 +67,18 @@ export default function Design() {
             className="text-8xl font-bold text-white font-inter"
             style={{ fontSize: 'clamp(4rem, 12vw, 8rem)' }}
           >
-            PERIFERIAS
+            {featuredProject.title}
           </h1>
           
           {/* Image Previews */}
           <div className="flex space-x-4">
-            <div className="w-32 h-32 border-2 border-white shadow-lg bg-white p-2">
-              <div className="w-full h-full bg-pink-200 flex items-center justify-center text-gray-600 text-sm">
-                Preview 1
+            {featuredProject.previewImages.map((image, index) => (
+              <div key={index} className="w-32 h-32 border-2 border-white shadow-lg bg-white p-2">
+                <div className="w-full h-full bg-pink-200 flex items-center justify-center text-gray-600 text-sm">
+                  Preview {index + 1}
+                </div>
               </div>
-            </div>
-            <div className="w-32 h-32 border-2 border-white shadow-lg bg-white p-2">
-              <div className="w-full h-full bg-pink-200 flex items-center justify-center text-gray-600 text-sm">
-                Preview 2
-              </div>
-            </div>
-            <div className="w-32 h-32 border-2 border-white shadow-lg bg-white p-2">
-              <div className="w-full h-full bg-pink-200 flex items-center justify-center text-gray-600 text-sm">
-                Preview 3
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
@@ -147,7 +114,13 @@ export default function Design() {
               >
                 <div className="bg-white p-8 shadow-2xl rounded-lg border-2 border-gray-200">
                   <div className="w-full h-64 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
-                    <span className="text-gray-500">Project Preview Image</span>
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      width={400}
+                      height={256}
+                      className="w-full h-full object-cover rounded-lg"
+                    />
                   </div>
                   <p className="text-gray-700 text-lg">{project.description}</p>
                 </div>

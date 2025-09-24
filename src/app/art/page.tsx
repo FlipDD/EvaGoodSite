@@ -1,0 +1,238 @@
+'use client';
+
+import Image from 'next/image';
+import { useRef } from 'react';
+
+export default function Art() {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!scrollContainerRef.current) return;
+    
+    e.preventDefault();
+    const startX = e.pageX - scrollContainerRef.current.offsetLeft;
+    const scrollLeft = scrollContainerRef.current.scrollLeft;
+    let isDragging = true;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!scrollContainerRef.current || !isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - scrollContainerRef.current.offsetLeft;
+      const walk = (x - startX) * 1.5; // Reduced multiplier for smoother movement
+      scrollContainerRef.current.scrollLeft = scrollLeft - walk;
+    };
+
+    const handleMouseUp = () => {
+      isDragging = false;
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = 'default';
+    };
+
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+    document.body.style.cursor = 'grabbing';
+  };
+
+  // Sample art data - you can replace this with your actual art data
+  const artPieces = [
+    {
+      id: 1,
+      title: "The Softest Flame",
+      medium: "Digital",
+      dimensions: "24×12",
+      year: "2025",
+      image: "/images/art1.jpg"
+    },
+    {
+      id: 2,
+      title: "The Softest Flame",
+      medium: "Digital", 
+      dimensions: "24×12",
+      year: "2025",
+      image: "/images/art2.jpg"
+    },
+    {
+      id: 3,
+      title: "Mystic Waters",
+      medium: "Digital",
+      dimensions: "18×24", 
+      year: "2024",
+      image: "/images/art3.jpg"
+    },
+    {
+      id: 4,
+      title: "Dragon's Breath",
+      medium: "Digital",
+      dimensions: "30×20",
+      year: "2024", 
+      image: "/images/art4.jpg"
+    },
+    {
+      id: 5,
+      title: "Cosmic Dreams",
+      medium: "Digital",
+      dimensions: "36×24",
+      year: "2024",
+      image: "/images/art5.jpg"
+    },
+    {
+      id: 6,
+      title: "Forest Whispers",
+      medium: "Digital",
+      dimensions: "20×30",
+      year: "2024",
+      image: "/images/art6.jpg"
+    },
+    {
+      id: 7,
+      title: "Ocean Depths",
+      medium: "Digital",
+      dimensions: "24×18",
+      year: "2023",
+      image: "/images/art7.jpg"
+    },
+    {
+      id: 8,
+      title: "Urban Legends",
+      medium: "Digital",
+      dimensions: "32×20",
+      year: "2023",
+      image: "/images/art8.jpg"
+    },
+    {
+      id: 9,
+      title: "Celestial Bodies",
+      medium: "Digital",
+      dimensions: "28×22",
+      year: "2023",
+      image: "/images/art9.jpg"
+    },
+    {
+      id: 10,
+      title: "Digital Garden",
+      medium: "Digital",
+      dimensions: "26×16",
+      year: "2023",
+      image: "/images/art10.jpg"
+    },
+    {
+      id: 11,
+      title: "Neon Nights",
+      medium: "Digital",
+      dimensions: "30×18",
+      year: "2022",
+      image: "/images/art11.jpg"
+    },
+    {
+      id: 12,
+      title: "Abstract Realms",
+      medium: "Digital",
+      dimensions: "22×28",
+      year: "2022",
+      image: "/images/art12.jpg"
+    },
+    {
+      id: 13,
+      title: "Virtual Landscapes",
+      medium: "Digital",
+      dimensions: "34×20",
+      year: "2022",
+      image: "/images/art13.jpg"
+    },
+    {
+      id: 14,
+      title: "Color Symphony",
+      medium: "Digital",
+      dimensions: "24×32",
+      year: "2021",
+      image: "/images/art14.jpg"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
+      {/* Header */}
+      <div className="w-full px-4 py-4 flex justify-between items-center" style={{ backgroundColor: 'var(--background)' }}>
+        {/* Logo */}
+        <div className="relative w-40 h-16">
+          <Image
+            src="/images/yeyelogo.svg"
+            alt="Yé-Yé Logo"
+            fill
+            className="object-contain"
+          />
+        </div>
+
+        {/* Navigation */}
+        <div className="flex space-x-8">
+          <a 
+            href="/design" 
+            className="font-inter text-3xl font-medium nav-button"
+          >
+            design
+          </a>
+          <a 
+            href="/art" 
+            className="font-inter text-3xl font-medium"
+            style={{ color: '#3DC4A7' }}
+          >
+            art
+          </a>
+          <a 
+            href="/shop" 
+            className="font-inter text-3xl font-medium nav-button"
+          >
+            shop
+          </a>
+          <a 
+            href="/contact" 
+            className="font-inter text-3xl font-medium nav-button"
+          >
+            contact
+          </a>
+        </div>
+      </div>
+
+      {/* Horizontal Scrollable Art Gallery */}
+      <div className="px-8 py-8">
+        <div 
+          ref={scrollContainerRef}
+          className="flex space-x-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing"
+          onMouseDown={handleMouseDown}
+          style={{ 
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+            scrollBehavior: 'smooth',
+            WebkitOverflowScrolling: 'touch'
+          }}
+        >
+          {artPieces.map((piece) => (
+            <div key={piece.id} className="flex-shrink-0 w-80">
+              <div className="bg-gray-200 rounded-lg overflow-hidden mb-4" style={{ aspectRatio: '4/5' }}>
+                <div className="w-full h-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
+                  <span className="text-gray-500 font-inter">Artwork Image</span>
+                </div>
+              </div>
+              
+              <div className="space-y-1">
+                <h3 className="text-lg font-bold font-inter" style={{ color: '#73168C' }}>
+                  {piece.title}
+                </h3>
+                <p className="text-sm font-inter text-gray-600">
+                  {piece.medium}, {piece.dimensions}, {piece.year}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <style jsx>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
+    </div>
+  );
+}

@@ -7,16 +7,14 @@ export default function Home() {
       <div className="absolute left-8 top-8 z-10">
         {/* Logo and Tagline - Top */}
         <div className="mb-8">
-          <a href="/" className="block">
-            <div className="relative w-76 h-24">
-              <Image
-                src="/images/yeyelogo.svg"
-                alt="Yé-Yé Logo"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </a>
+          <div className="relative w-76 h-24">
+            <Image
+              src="/images/yeyelogo.svg"
+              alt="Yé-Yé Logo"
+              fill
+              className="object-contain"
+            />
+          </div>
           <p className="font-inter text-center" style={{ fontSize: '24px', color: '#afada0' }}>
             designer and visual artist
           </p>

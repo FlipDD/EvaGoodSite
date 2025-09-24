@@ -26,16 +26,14 @@ export default function Design() {
       {/* Header */}
       <div className="w-full px-4 py-4 flex justify-between items-center" style={{ backgroundColor: 'var(--background)' }}>
         {/* Logo */}
-        <a href="/" className="block">
-          <div className="relative w-40 h-16">
-            <Image
-              src="/images/yeyelogo.svg"
-              alt="Yé-Yé Logo"
-              fill
-              className="object-contain"
-            />
-          </div>
-        </a>
+        <div className="relative w-40 h-16">
+          <Image
+            src="/images/yeyelogo.svg"
+            alt="Yé-Yé Logo"
+            fill
+            className="object-contain"
+          />
+        </div>
 
         {/* Navigation */}
         <div className="flex space-x-8">

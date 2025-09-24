@@ -334,7 +334,7 @@ export default function Art() {
         >
           {artPieces.map((piece) => (
             <div key={piece.id} className="flex-shrink-0 w-80">
-              <div className="bg-gray-200 rounded-lg overflow-hidden mb-4" style={{ aspectRatio: '4/5' }}>
+              <div className="bg-gray-200 rounded-lg overflow-hidden mb-4" style={{ aspectRatio: '16/9' }}>
                 <div className="w-full h-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
                   <span className="text-gray-500 font-inter">Artwork Image</span>
                 </div>

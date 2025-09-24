@@ -318,7 +318,7 @@ export default function Art() {
       </div>
 
       {/* Horizontal Scrollable Art Gallery */}
-      <div className="px-8 py-8">
+      <div className="flex items-center justify-center h-[calc(100vh-120px)] px-8 py-8">
         <div 
           ref={scrollContainerRef}
           className="flex space-x-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing"

@@ -1,37 +1,160 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 
 export default function Art() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const scrollLeftRef = useRef(0);
+  const lastMoveTimeRef = useRef(0);
+  const lastMoveXRef = useRef(0);
+  const velocityRef = useRef(0);
+  const animationFrameRef = useRef<number>();
+  const autoScrollTimeoutRef = useRef<NodeJS.Timeout>();
+  const isAutoScrollingRef = useRef(false);
+  const lastInteractionTimeRef = useRef(Date.now());
+
+  const stopAutoScroll = () => {
+    if (autoScrollTimeoutRef.current) {
+      clearTimeout(autoScrollTimeoutRef.current);
+    }
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+    }
+    isAutoScrollingRef.current = false;
+  };
+
+  const startAutoScroll = () => {
+    if (isDraggingRef.current || isAutoScrollingRef.current) return;
+    
+    isAutoScrollingRef.current = true;
+    let scrollPosition = scrollContainerRef.current?.scrollLeft || 0;
+    const maxScroll = scrollContainerRef.current?.scrollWidth ? 
+      scrollContainerRef.current.scrollWidth - scrollContainerRef.current.clientWidth : 0;
+    
+    const autoScroll = () => {
+      if (!scrollContainerRef.current || isDraggingRef.current) {
+        isAutoScrollingRef.current = false;
+        return;
+      }
+      
+      scrollPosition += 0.5; // Slow auto-scroll speed
+      
+      if (scrollPosition >= maxScroll) {
+        scrollPosition = 0; // Loop back to start
+      }
+      
+      scrollContainerRef.current.scrollLeft = scrollPosition;
+      animationFrameRef.current = requestAnimationFrame(autoScroll);
+    };
+    
+    animationFrameRef.current = requestAnimationFrame(autoScroll);
+  };
+
+  const resetAutoScrollTimer = () => {
+    lastInteractionTimeRef.current = Date.now();
+    stopAutoScroll();
+    
+    autoScrollTimeoutRef.current = setTimeout(() => {
+      if (!isDraggingRef.current) {
+        startAutoScroll();
+      }
+    }, 3000); // 3 seconds delay
+  };
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!scrollContainerRef.current) return;
     
     e.preventDefault();
-    const startX = e.pageX - scrollContainerRef.current.offsetLeft;
-    const scrollLeft = scrollContainerRef.current.scrollLeft;
-    let isDragging = true;
+    stopAutoScroll();
+    isDraggingRef.current = true;
+    startXRef.current = e.pageX - scrollContainerRef.current.offsetLeft;
+    scrollLeftRef.current = scrollContainerRef.current.scrollLeft;
+    lastMoveTimeRef.current = Date.now();
+    lastMoveXRef.current = e.pageX;
+    velocityRef.current = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (!scrollContainerRef.current || !isDragging) return;
+      if (!scrollContainerRef.current || !isDraggingRef.current) return;
       e.preventDefault();
+      
+      const currentTime = Date.now();
+      const currentX = e.pageX;
+      const timeDelta = currentTime - lastMoveTimeRef.current;
+      const xDelta = currentX - lastMoveXRef.current;
+      
+      if (timeDelta > 0) {
+        velocityRef.current = xDelta / timeDelta;
+      }
+      
+      lastMoveTimeRef.current = currentTime;
+      lastMoveXRef.current = currentX;
+      
       const x = e.pageX - scrollContainerRef.current.offsetLeft;
-      const walk = (x - startX) * 1.5; // Reduced multiplier for smoother movement
-      scrollContainerRef.current.scrollLeft = scrollLeft - walk;
+      const walk = (x - startXRef.current) * 1.5;
+      scrollContainerRef.current.scrollLeft = scrollLeftRef.current - walk;
     };
 
     const handleMouseUp = () => {
-      isDragging = false;
+      isDraggingRef.current = false;
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
       document.body.style.cursor = 'default';
+      
+      // Apply momentum
+      if (Math.abs(velocityRef.current) > 0.1) {
+        applyMomentum();
+      } else {
+        // Start auto-scroll timer if no momentum
+        resetAutoScrollTimer();
+      }
     };
 
     document.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseup', handleMouseUp);
     document.body.style.cursor = 'grabbing';
+  };
+
+  const applyMomentum = () => {
+    let currentVelocity = velocityRef.current * 50; // Scale up the velocity
+    const friction = 0.92; // How much velocity is reduced each frame
+    const minVelocity = 0.5; // Stop when velocity is very small
+
+    const animate = () => {
+      if (Math.abs(currentVelocity) < minVelocity) {
+        // Start auto-scroll timer after momentum ends
+        resetAutoScrollTimer();
+        return;
+      }
+
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollLeft -= currentVelocity;
+      }
+
+      currentVelocity *= friction;
+      animationFrameRef.current = requestAnimationFrame(animate);
+    };
+
+    animationFrameRef.current = requestAnimationFrame(animate);
+  };
+
+  // Initialize auto-scroll timer on component mount
+  useEffect(() => {
+    resetAutoScrollTimer();
+    
+    return () => {
+      stopAutoScroll();
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    stopAutoScroll();
+  };
+
+  const handleMouseLeave = () => {
+    resetAutoScrollTimer();
   };
 
   // Sample art data - you can replace this with your actual art data
@@ -200,6 +323,8 @@ export default function Art() {
           ref={scrollContainerRef}
           className="flex space-x-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing"
           onMouseDown={handleMouseDown}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
           style={{ 
             scrollbarWidth: 'none',
             msOverflowStyle: 'none',

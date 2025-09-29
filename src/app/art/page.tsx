@@ -124,6 +124,28 @@ export default function Art() {
     resetAutoScrollTimer();
   };
 
+  // Touch support (mobile): drag without momentum, 1:1 with finger
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!scrollContainerRef.current) return;
+    stopAutoScroll();
+    isDraggingRef.current = true;
+    startXRef.current = e.touches[0].pageX - scrollContainerRef.current.offsetLeft;
+    scrollLeftRef.current = scrollContainerRef.current.scrollLeft;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!scrollContainerRef.current || !isDraggingRef.current) return;
+    e.preventDefault();
+    const x = e.touches[0].pageX - scrollContainerRef.current.offsetLeft;
+    const walk = x - startXRef.current;
+    scrollContainerRef.current.scrollLeft = scrollLeftRef.current - walk;
+  };
+
+  const handleTouchEnd = () => {
+    isDraggingRef.current = false;
+    resetAutoScrollTimer();
+  };
+
   // Sample art data - you can replace this with your actual art data
   const artPieces = [
     {
@@ -288,15 +310,19 @@ export default function Art() {
       <div className="flex items-center justify-center h-[calc(100vh-120px)] px-8 py-8">
         <div 
           ref={scrollContainerRef}
-          className="flex space-x-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing"
+          className="flex space-x-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none"
           onMouseDown={handleMouseDown}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
           style={{ 
             scrollbarWidth: 'none',
             msOverflowStyle: 'none',
             scrollBehavior: 'smooth',
-            WebkitOverflowScrolling: 'touch'
+            WebkitOverflowScrolling: 'touch',
+            touchAction: 'none'
           }}
         >
           {artPieces.map((piece) => (

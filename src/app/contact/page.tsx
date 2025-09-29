@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Contact() {
   return (
@@ -17,31 +18,31 @@ export default function Contact() {
 
         {/* Navigation */}
         <div className="flex space-x-8">
-          <a 
+          <Link 
             href="/design" 
             className="font-inter text-3xl font-medium nav-button"
           >
             design
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/art" 
             className="font-inter text-3xl font-medium nav-button"
           >
             art
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/shop" 
             className="font-inter text-3xl font-medium nav-button"
           >
             shop
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/contact" 
             className="font-inter text-3xl font-medium"
             style={{ color: '#3DC4A7' }}
           >
             contact
-          </a>
+          </Link>
         </div>
       </div>
 

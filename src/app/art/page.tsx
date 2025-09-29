@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRef, useEffect } from 'react';
 
 export default function Art() {
@@ -101,11 +102,7 @@ export default function Art() {
     document.body.style.cursor = 'grabbing';
   };
 
-  // Momentum disabled (kept function stub for clarity and potential future use)
-  const applyMomentum = () => {
-    // Intentionally no-op to avoid inertial scrolling
-    resetAutoScrollTimer();
-  };
+  // Removed unused momentum function to satisfy lint rule
 
   // Initialize auto-scroll timer on component mount
   useEffect(() => {
@@ -114,7 +111,7 @@ export default function Art() {
     return () => {
       stopAutoScroll();
     };
-  }, []);
+  }, [resetAutoScrollTimer]);
 
   const handleMouseEnter = () => {
     stopAutoScroll();
@@ -278,31 +275,31 @@ export default function Art() {
 
         {/* Navigation */}
         <div className="flex space-x-8">
-          <a 
+          <Link 
             href="/design" 
             className="font-inter text-3xl font-medium nav-button"
           >
             design
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/art" 
             className="font-inter text-3xl font-medium"
             style={{ color: '#3DC4A7' }}
           >
             art
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/shop" 
             className="font-inter text-3xl font-medium nav-button"
           >
             shop
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/contact" 
             className="font-inter text-3xl font-medium nav-button"
           >
             contact
-          </a>
+          </Link>
         </div>
       </div>
 

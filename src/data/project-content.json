@@ -1,9 +1,10 @@
 {
   "projects": {
     "periferias": {
-      "title": "PERIFERIAS",
-      "subtitle": "Editorial Publication Design",
-      "category": "editorial design",
+      "title": "PERIFERIAS FESTIVAL DE CINE(MA)",
+      "client": "Periferias",
+      "service": "Editorial Design",
+      "date": "2025",
       "description": "Editorial design and publication layout for a creative publication. This project involved creating a comprehensive visual identity and layout system for a print publication that showcases contemporary design and art. The design focuses on clean typography, innovative layouts, and a sophisticated color palette that reflects the publication's avant-garde approach to visual storytelling.",
       "images": [
         {
@@ -25,8 +26,9 @@
     },
     "tomas-mateus": {
       "title": "TOMÁS MATEUS",
-      "subtitle": "Creative Professional Website",
-      "category": "website design",
+      "client": "Tomás Mateus",
+      "service": "Website Design",
+      "date": "",
       "description": "A modern website design for a creative professional. This project involved creating a comprehensive digital presence that showcases the client's work and expertise in a clean, professional manner. The website features a minimalist design approach with focus on user experience and mobile responsiveness.",
       "images": [
         {
@@ -48,8 +50,9 @@
     },
     "bloom-hive": {
       "title": "BLOOM HIVE",
-      "subtitle": "Creative Agency Brand Identity",
-      "category": "brand identity",
+      "client": "Bloom Hive",
+      "service": "Brand Identity",
+      "date": "",
       "description": "Complete brand identity system for a creative agency. This comprehensive project included logo design, brand guidelines, business cards, letterhead, and digital assets. The brand identity reflects the agency's innovative approach and creative energy through bold typography and vibrant color schemes.",
       "images": [
         {
@@ -71,8 +74,9 @@
     },
     "joyn": {
       "title": "JOYN",
-      "subtitle": "Lifestyle Brand Identity",
-      "category": "brand identity",
+      "client": "Joyn",
+      "service": "Brand Identity",
+      "date": "",
       "description": "Brand identity and visual system for a lifestyle brand. This project focused on creating a cohesive brand experience across all touchpoints, from packaging design to digital applications. The brand identity emphasizes simplicity, elegance, and modern aesthetics that resonate with the target audience.",
       "images": [
         {

@@ -4,13 +4,13 @@ import { notFound } from 'next/navigation';
 import projectContent from '@/data/project-content.json';
 
 interface ProjectPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
-export default function ProjectPage({ params }: ProjectPageProps) {
-  const { slug } = params;
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
   
   // Get project content from the JSON file
   const project = projectContent.projects[slug as keyof typeof projectContent.projects];
@@ -77,12 +77,23 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             >
               {project.title}
             </h1>
-            <p className="text-xl font-inter mb-2" style={{ color: '#73168C' }}>
-              {project.subtitle}
-            </p>
-            <p className="text-lg font-inter" style={{ color: '#73168C' }}>
-              {project.category}
-            </p>
+            <div className="space-y-1">
+              {project.client && (
+                <p className="text-xl font-inter" style={{ color: '#73168C' }}>
+                  Client: {project.client}
+                </p>
+              )}
+              {project.service && (
+                <p className="text-lg font-inter" style={{ color: '#73168C' }}>
+                  Service: {project.service}
+                </p>
+              )}
+              {project.date && (
+                <p className="text-lg font-inter" style={{ color: '#73168C' }}>
+                  Date: {project.date}
+                </p>
+              )}
+            </div>
           </div>
 
           {/* Project Description */}

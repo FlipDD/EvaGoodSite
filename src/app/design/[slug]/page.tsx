@@ -77,10 +77,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             >
               {project.title}
             </h1>
-            <p className="font-inter text-lg leading-relaxed mt-4 mb-0 text-justify" style={{ color: '#73168C' }}>
+            <p className="font-inter text-lg leading-relaxed mt-8 mb-0 text-justify" style={{ color: '#73168C' }}>
               {project.description}
             </p>
-            <div className="space-y-1 mt-4">
+            <div className="space-y-1 mt-8">
               {project.client && (
                 <p className="font-inter text-lg" style={{ color: '#73168C' }}>
                   Client: {project.client}
@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Right Column - Scrollable Images (2/3 width) */}
         <div className="w-full md:w-2/3 md:overflow-y-auto">
           <div className="p-8 space-y-8">
-            {project.images.map((image: { src: string; alt: string; caption?: string }, index: number) => (
+            {project.images.map((image: { src: string; alt: string }, index: number) => (
               <div key={index} className="w-full">
                 <div className="bg-gray-200 rounded-lg overflow-hidden border-2 border-white shadow-lg">
                   <Image
@@ -117,9 +117,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     className="w-full h-auto object-cover"
                   />
                 </div>
-                {image.caption && (
-                  <p className="text-sm text-gray-600 mt-2 text-center">{image.caption}</p>
-                )}
+                {/* caption removed from data */}
               </div>
             ))}
           </div>

@@ -9,18 +9,15 @@
       "images": [
         {
           "src": "/images/periferias-1.jpg",
-          "alt": "PERIFERIAS cover design",
-          "caption": "Publication cover design"
+          "alt": "PERIFERIAS cover design"
         },
         {
           "src": "/images/periferias-2.jpg",
-          "alt": "PERIFERIAS interior layout",
-          "caption": "Interior page layout"
+          "alt": "PERIFERIAS interior layout"
         },
         {
           "src": "/images/periferias-3.jpg",
-          "alt": "PERIFERIAS typography",
-          "caption": "Typography system"
+          "alt": "PERIFERIAS typography"
         }
       ]
     },
@@ -33,18 +30,15 @@
       "images": [
         {
           "src": "/images/tomas-mateus-1.jpg",
-          "alt": "TOMÁS MATEUS homepage",
-          "caption": "Homepage design"
+          "alt": "TOMÁS MATEUS homepage"
         },
         {
           "src": "/images/tomas-mateus-2.jpg",
-          "alt": "TOMÁS MATEUS portfolio",
-          "caption": "Portfolio section"
+          "alt": "TOMÁS MATEUS portfolio"
         },
         {
           "src": "/images/tomas-mateus-3.jpg",
-          "alt": "TOMÁS MATEUS mobile",
-          "caption": "Mobile responsive design"
+          "alt": "TOMÁS MATEUS mobile"
         }
       ]
     },
@@ -57,18 +51,15 @@
       "images": [
         {
           "src": "/images/bloom-hive-1.jpg",
-          "alt": "BLOOM HIVE logo",
-          "caption": "Logo design variations"
+          "alt": "BLOOM HIVE logo"
         },
         {
           "src": "/images/bloom-hive-2.jpg",
-          "alt": "BLOOM HIVE business cards",
-          "caption": "Business card design"
+          "alt": "BLOOM HIVE business cards"
         },
         {
           "src": "/images/bloom-hive-3.jpg",
-          "alt": "BLOOM HIVE brand guidelines",
-          "caption": "Brand guidelines"
+          "alt": "BLOOM HIVE brand guidelines"
         }
       ]
     },
@@ -81,18 +72,15 @@
       "images": [
         {
           "src": "/images/ljoyn-1.jpg",
-          "alt": "JOYN logo design",
-          "caption": "Logo and wordmark"
+          "alt": "JOYN logo design"
         },
         {
           "src": "/images/ljoyn-2.jpg",
-          "alt": "JOYN packaging",
-          "caption": "Packaging design"
+          "alt": "JOYN packaging"
         },
         {
           "src": "/images/ljoyn-3.jpg",
-          "alt": "JOYN digital",
-          "caption": "Digital applications"
+          "alt": "JOYN digital"
         }
       ]
     }

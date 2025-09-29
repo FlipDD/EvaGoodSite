@@ -69,30 +69,30 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {/* Project Header */}
           <div className="mb-8">
             <h1 
-              className="text-6xl font-bold font-inter mb-4"
+              className="text-6xl font-bold font-inter mb-0"
               style={{ 
                 color: '#73168C',
-                fontSize: 'clamp(3rem, 8vw, 6rem)'
+                fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)'
               }}
             >
               {project.title}
             </h1>
-            <p className="text-base leading-relaxed text-gray-700 mb-4">
+            <p className="font-inter text-lg leading-relaxed mt-4 mb-0 text-justify" style={{ color: '#73168C' }}>
               {project.description}
             </p>
-            <div className="space-y-1">
+            <div className="space-y-1 mt-4">
               {project.client && (
-                <p className="text-xl font-inter" style={{ color: '#73168C' }}>
+                <p className="font-inter text-lg" style={{ color: '#73168C' }}>
                   Client: {project.client}
                 </p>
               )}
               {project.service && (
-                <p className="text-lg font-inter" style={{ color: '#73168C' }}>
+                <p className="font-inter text-lg" style={{ color: '#73168C' }}>
                   Service: {project.service}
                 </p>
               )}
               {project.date && (
-                <p className="text-lg font-inter" style={{ color: '#73168C' }}>
+                <p className="font-inter text-lg" style={{ color: '#73168C' }}>
                   Date: {project.date}
                 </p>
               )}
@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Right Column - Scrollable Images (2/3 width) */}
         <div className="w-2/3 overflow-y-auto">
           <div className="p-8 space-y-8">
-            {project.images.map((image, index) => (
+            {project.images.map((image: { src: string; alt: string; caption?: string }, index: number) => (
               <div key={index} className="w-full">
                 <div className="bg-gray-200 rounded-lg overflow-hidden border-2 border-white shadow-lg">
                   <Image

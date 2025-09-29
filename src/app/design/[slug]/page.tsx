@@ -63,9 +63,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
 
       {/* Project Content */}
-      <div className="flex h-screen">
+      <div className="flex flex-col md:flex-row md:h-screen">
         {/* Left Column - Text Content (1/3 width) */}
-        <div className="w-1/3 px-8 py-12 flex flex-col">
+        <div className="w-full md:w-1/3 px-8 py-12 flex flex-col">
           {/* Project Header */}
           <div className="mb-8">
             <h1 
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         {/* Right Column - Scrollable Images (2/3 width) */}
-        <div className="w-2/3 overflow-y-auto">
+        <div className="w-full md:w-2/3 md:overflow-y-auto">
           <div className="p-8 space-y-8">
             {project.images.map((image: { src: string; alt: string; caption?: string }, index: number) => (
               <div key={index} className="w-full">

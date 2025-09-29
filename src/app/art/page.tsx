@@ -80,20 +80,9 @@ export default function Art() {
       if (!scrollContainerRef.current || !isDraggingRef.current) return;
       e.preventDefault();
       
-      const currentTime = Date.now();
-      const currentX = e.pageX;
-      const timeDelta = currentTime - lastMoveTimeRef.current;
-      const xDelta = currentX - lastMoveXRef.current;
-      
-      if (timeDelta > 0) {
-        velocityRef.current = xDelta / timeDelta;
-      }
-      
-      lastMoveTimeRef.current = currentTime;
-      lastMoveXRef.current = currentX;
-      
+      // Move content exactly with the cursor (no velocity multiplier)
       const x = e.pageX - scrollContainerRef.current.offsetLeft;
-      const walk = (x - startXRef.current) * 1.5;
+      const walk = x - startXRef.current;
       scrollContainerRef.current.scrollLeft = scrollLeftRef.current - walk;
     };
 
@@ -103,13 +92,8 @@ export default function Art() {
       document.removeEventListener('mouseup', handleMouseUp);
       document.body.style.cursor = 'default';
       
-      // Apply momentum
-      if (Math.abs(velocityRef.current) > 0.1) {
-        applyMomentum();
-      } else {
-        // Start auto-scroll timer if no momentum
-        resetAutoScrollTimer();
-      }
+      // No momentum: stop immediately and start auto-scroll timer
+      resetAutoScrollTimer();
     };
 
     document.addEventListener('mousemove', handleMouseMove);
@@ -117,27 +101,10 @@ export default function Art() {
     document.body.style.cursor = 'grabbing';
   };
 
+  // Momentum disabled (kept function stub for clarity and potential future use)
   const applyMomentum = () => {
-    let currentVelocity = velocityRef.current * 50; // Scale up the velocity
-    const friction = 0.92; // How much velocity is reduced each frame
-    const minVelocity = 0.5; // Stop when velocity is very small
-
-    const animate = () => {
-      if (Math.abs(currentVelocity) < minVelocity) {
-        // Start auto-scroll timer after momentum ends
-        resetAutoScrollTimer();
-        return;
-      }
-
-      if (scrollContainerRef.current) {
-        scrollContainerRef.current.scrollLeft -= currentVelocity;
-      }
-
-      currentVelocity *= friction;
-      animationFrameRef.current = requestAnimationFrame(animate);
-    };
-
-    animationFrameRef.current = requestAnimationFrame(animate);
+    // Intentionally no-op to avoid inertial scrolling
+    resetAutoScrollTimer();
   };
 
   // Initialize auto-scroll timer on component mount

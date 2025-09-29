@@ -301,17 +301,21 @@ export default function Art() {
         >
           {artPieces.map((piece) => (
             <div key={piece.id} className="flex-shrink-0 w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[1280px] max-w-[1280px]">
-              <div className="bg-gray-200 rounded-lg overflow-hidden mb-4" style={{ aspectRatio: '16/9' }}>
-                <div className="w-full h-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
-                  <span className="text-gray-500 font-inter">Artwork Image</span>
-                </div>
+              <div className="relative w-full h-[60vh] md:h-[70vh] bg-gray-200 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                <Image
+                  src={piece.image}
+                  alt={piece.title}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 640px) 90vw, (max-width: 768px) 80vw, (max-width: 1024px) 70vw, (max-width: 1280px) 60vw, 1280px"
+                />
               </div>
               
               <div className="space-y-1">
                 <h3 className="text-lg font-bold font-inter" style={{ color: '#73168C' }}>
                   {piece.title}
                 </h3>
-                <p className="text-sm font-inter text-gray-600">
+                <p className="text-sm font-inter" style={{ color: '#73168C' }}>
                   {piece.medium}, {piece.dimensions}, {piece.year}
                 </p>
               </div>

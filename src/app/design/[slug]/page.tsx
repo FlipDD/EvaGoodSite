@@ -77,6 +77,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             >
               {project.title}
             </h1>
+            <p className="text-base leading-relaxed text-gray-700 mb-4">
+              {project.description}
+            </p>
             <div className="space-y-1">
               {project.client && (
                 <p className="text-xl font-inter" style={{ color: '#73168C' }}>
@@ -96,12 +99,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </div>
 
-          {/* Project Description */}
-          <div className="flex-1">
-            <p className="text-base leading-relaxed text-gray-700">
-              {project.description}
-            </p>
-          </div>
+          {/* Spacer to push content if needed */}
+          <div className="flex-1" />
         </div>
 
         {/* Right Column - Scrollable Images (2/3 width) */}

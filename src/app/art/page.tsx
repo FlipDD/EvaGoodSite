@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useCallback } from 'react';
 
 export default function Art() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -12,12 +12,12 @@ export default function Art() {
   const lastMoveTimeRef = useRef(0);
   const lastMoveXRef = useRef(0);
   const velocityRef = useRef(0);
-  const animationFrameRef = useRef<number>();
-  const autoScrollTimeoutRef = useRef<NodeJS.Timeout>();
+  const animationFrameRef = useRef<number | undefined>(undefined);
+  const autoScrollTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const isAutoScrollingRef = useRef(false);
   const lastInteractionTimeRef = useRef(Date.now());
 
-  const stopAutoScroll = () => {
+  const stopAutoScroll = useCallback(() => {
     if (autoScrollTimeoutRef.current) {
       clearTimeout(autoScrollTimeoutRef.current);
     }
@@ -25,9 +25,9 @@ export default function Art() {
       cancelAnimationFrame(animationFrameRef.current);
     }
     isAutoScrollingRef.current = false;
-  };
+  }, []);
 
-  const startAutoScroll = () => {
+  const startAutoScroll = useCallback(() => {
     if (isDraggingRef.current || isAutoScrollingRef.current) return;
     
     isAutoScrollingRef.current = true;
@@ -52,9 +52,9 @@ export default function Art() {
     };
     
     animationFrameRef.current = requestAnimationFrame(autoScroll);
-  };
+  }, []);
 
-  const resetAutoScrollTimer = () => {
+  const resetAutoScrollTimer = useCallback(() => {
     lastInteractionTimeRef.current = Date.now();
     stopAutoScroll();
     
@@ -63,7 +63,7 @@ export default function Art() {
         startAutoScroll();
       }
     }, 3000); // 3 seconds delay
-  };
+  }, [startAutoScroll, stopAutoScroll]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!scrollContainerRef.current) return;
@@ -111,7 +111,7 @@ export default function Art() {
     return () => {
       stopAutoScroll();
     };
-  }, [resetAutoScrollTimer]);
+  }, [resetAutoScrollTimer, stopAutoScroll]);
 
   const handleMouseEnter = () => {
     stopAutoScroll();

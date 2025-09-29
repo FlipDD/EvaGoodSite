@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -22,7 +23,7 @@ export default function Home() {
 
         {/* Navigation Items */}
         <div className="space-y-0">
-          <a 
+          <Link 
             href="/contact" 
             className="block font-inter nav-button"
             style={{ 
@@ -31,9 +32,9 @@ export default function Home() {
             }}
           >
             contact
-          </a>
+          </Link>
           
-          <a 
+          <Link 
             href="/shop" 
             className="block font-inter nav-button shop"
             style={{ 
@@ -42,9 +43,9 @@ export default function Home() {
             }}
           >
             shop
-          </a>
+          </Link>
           
-          <a 
+          <Link 
             href="/design" 
             className="block font-inter nav-button"
             style={{ 
@@ -53,9 +54,9 @@ export default function Home() {
             }}
           >
             design
-          </a>
+          </Link>
           
-          <a 
+          <Link 
             href="/art" 
             className="block font-inter nav-button"
             style={{ 
@@ -64,7 +65,7 @@ export default function Home() {
             }}
           >
             art
-          </a>
+          </Link>
         </div>
       </div>
 

@@ -98,7 +98,7 @@ export default function PaymentModal({ isOpen, onClose, cart, total, onPaymentSu
     }
   };
 
-  const handlePayPalPayment = (data: any, actions: any) => {
+  const handlePayPalPayment = () => {
     // For demo purposes, simulate PayPal order creation
     return Promise.resolve({
       id: `demo_order_${Date.now()}`,
@@ -106,7 +106,7 @@ export default function PaymentModal({ isOpen, onClose, cart, total, onPaymentSu
     });
   };
 
-  const handlePayPalApprove = async (data: any, actions: any) => {
+  const handlePayPalApprove = async () => {
     // For demo purposes, simulate successful PayPal payment
     const details = {
       id: `demo_payment_${Date.now()}`,
@@ -177,8 +177,8 @@ export default function PaymentModal({ isOpen, onClose, cart, total, onPaymentSu
         handleCardPayment();
         break;
       case 'paypal':
-        handlePayPalPayment({}, {}).then(() => {
-          handlePayPalApprove({}, {});
+        handlePayPalPayment().then(() => {
+          handlePayPalApprove();
         });
         break;
       case 'mbway':

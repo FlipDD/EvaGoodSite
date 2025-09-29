@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Project, ProjectsData } from '@/types/project';
+import { Project } from '@/types/project';
 import projectsData from '@/data/projects.json';
 
 const projects: Project[] = projectsData.projects;
@@ -37,30 +38,30 @@ export default function Design() {
 
         {/* Navigation */}
         <div className="flex space-x-8">
-          <a 
+          <Link 
             href="/design" 
             className="font-inter text-3xl font-medium nav-button"
           >
             design
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/art" 
             className="font-inter text-3xl font-medium nav-button"
           >
             art
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/shop" 
             className="font-inter text-3xl font-medium nav-button"
           >
             shop
-          </a>
-          <a 
+          </Link>
+          <Link 
             href="/contact" 
             className="font-inter text-3xl font-medium nav-button"
           >
             contact
-          </a>
+          </Link>
         </div>
       </div>
 

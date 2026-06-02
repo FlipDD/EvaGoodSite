@@ -47,3 +47,18 @@ body {
   color: #3DC4A7;
 }
 
+.nav-square-btn-active {
+  background-color: #73168c;
+  color: #eeede4;
+}
+
+.nav-square-btn-inactive {
+  background-color: #e8e6dc;
+  color: #c8c4b8;
+}
+
+.nav-square-btn-inactive:hover {
+  background-color: #dedcd2;
+  color: #73168c;
+}
+

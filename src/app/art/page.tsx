@@ -3,19 +3,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useEffect, useCallback } from 'react';
+import { ArtPiece } from '@/types/art';
+import artData from '@/data/art.json';
+
+const artPieces: ArtPiece[] = artData.pieces;
 
 export default function Art() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
   const scrollLeftRef = useRef(0);
-  const lastMoveTimeRef = useRef(0);
-  const lastMoveXRef = useRef(0);
-  const velocityRef = useRef(0);
   const animationFrameRef = useRef<number | undefined>(undefined);
   const autoScrollTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const isAutoScrollingRef = useRef(false);
-  const lastInteractionTimeRef = useRef(Date.now());
 
   const stopAutoScroll = useCallback(() => {
     if (autoScrollTimeoutRef.current) {
@@ -55,7 +55,6 @@ export default function Art() {
   }, []);
 
   const resetAutoScrollTimer = useCallback(() => {
-    lastInteractionTimeRef.current = Date.now();
     stopAutoScroll();
     
     autoScrollTimeoutRef.current = setTimeout(() => {
@@ -73,9 +72,6 @@ export default function Art() {
     isDraggingRef.current = true;
     startXRef.current = e.pageX - scrollContainerRef.current.offsetLeft;
     scrollLeftRef.current = scrollContainerRef.current.scrollLeft;
-    lastMoveTimeRef.current = Date.now();
-    lastMoveXRef.current = e.pageX;
-    velocityRef.current = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!scrollContainerRef.current || !isDraggingRef.current) return;
@@ -101,8 +97,6 @@ export default function Art() {
     document.addEventListener('mouseup', handleMouseUp);
     document.body.style.cursor = 'grabbing';
   };
-
-  // Removed unused momentum function to satisfy lint rule
 
   // Initialize auto-scroll timer on component mount
   useEffect(() => {
@@ -142,122 +136,6 @@ export default function Art() {
     isDraggingRef.current = false;
     resetAutoScrollTimer();
   };
-
-  // Sample art data - you can replace this with your actual art data
-  const artPieces = [
-    {
-      id: 1,
-      title: "The Softest Flame",
-      medium: "Digital",
-      dimensions: "24×12",
-      year: "2025",
-      image: "/images/art1.jpg"
-    },
-    {
-      id: 2,
-      title: "The Softest Flame",
-      medium: "Digital", 
-      dimensions: "24×12",
-      year: "2025",
-      image: "/images/art2.jpg"
-    },
-    {
-      id: 3,
-      title: "Mystic Waters",
-      medium: "Digital",
-      dimensions: "18×24", 
-      year: "2024",
-      image: "/images/art3.jpg"
-    },
-    {
-      id: 4,
-      title: "Dragon's Breath",
-      medium: "Digital",
-      dimensions: "30×20",
-      year: "2024", 
-      image: "/images/art4.jpg"
-    },
-    {
-      id: 5,
-      title: "Cosmic Dreams",
-      medium: "Digital",
-      dimensions: "36×24",
-      year: "2024",
-      image: "/images/art5.jpg"
-    },
-    {
-      id: 6,
-      title: "Forest Whispers",
-      medium: "Digital",
-      dimensions: "20×30",
-      year: "2024",
-      image: "/images/art6.jpg"
-    },
-    {
-      id: 7,
-      title: "Ocean Depths",
-      medium: "Digital",
-      dimensions: "24×18",
-      year: "2023",
-      image: "/images/art7.jpg"
-    },
-    {
-      id: 8,
-      title: "Urban Legends",
-      medium: "Digital",
-      dimensions: "32×20",
-      year: "2023",
-      image: "/images/art8.jpg"
-    },
-    {
-      id: 9,
-      title: "Celestial Bodies",
-      medium: "Digital",
-      dimensions: "28×22",
-      year: "2023",
-      image: "/images/art9.jpg"
-    },
-    {
-      id: 10,
-      title: "Digital Garden",
-      medium: "Digital",
-      dimensions: "26×16",
-      year: "2023",
-      image: "/images/art10.jpg"
-    },
-    {
-      id: 11,
-      title: "Neon Nights",
-      medium: "Digital",
-      dimensions: "30×18",
-      year: "2022",
-      image: "/images/art11.jpg"
-    },
-    {
-      id: 12,
-      title: "Abstract Realms",
-      medium: "Digital",
-      dimensions: "22×28",
-      year: "2022",
-      image: "/images/art12.jpg"
-    },
-    {
-      id: 13,
-      title: "Virtual Landscapes",
-      medium: "Digital",
-      dimensions: "34×20",
-      year: "2022",
-      image: "/images/art13.jpg"
-    },
-    {
-      id: 14,
-      title: "Color Symphony",
-      medium: "Digital",
-      dimensions: "24×32",
-      year: "2021",
-      image: "/images/art14.jpg"
-    }
-  ];
 
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
@@ -307,7 +185,7 @@ export default function Art() {
       <div className="flex items-center justify-center h-[calc(100vh-120px)] px-8 py-8">
         <div 
           ref={scrollContainerRef}
-          className="flex space-x-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none"
+          className="flex items-center gap-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none"
           onMouseDown={handleMouseDown}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
@@ -323,16 +201,14 @@ export default function Art() {
           }}
         >
           {artPieces.map((piece) => (
-            <div key={piece.id} className="flex-shrink-0 w-[90vw] sm:w-[80vw] md:w-[70vw] lg:w-[60vw] xl:w-[1280px] max-w-[1280px]">
-              <div className="relative w-full h-[60vh] md:h-[70vh] bg-gray-200 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
-                <Image
-                  src={piece.image}
-                  alt={piece.title}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 640px) 90vw, (max-width: 768px) 80vw, (max-width: 1024px) 70vw, (max-width: 1280px) 60vw, 1280px"
-                />
-              </div>
+            <div key={piece.id} className="flex-shrink-0 flex flex-col">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={piece.image}
+                alt={piece.title}
+                draggable={false}
+                className="mb-4 block h-[calc(100vh-180px)] w-auto rounded-lg"
+              />
               
               <div className="space-y-1">
                 <h3 className="text-lg font-bold font-inter" style={{ color: '#73168C' }}>

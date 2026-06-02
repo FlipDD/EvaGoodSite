@@ -1,0 +1,20 @@
+{
+  "pieces": [
+    {
+      "id": 1,
+      "title": "Girly Gurl",
+      "medium": "Digital",
+      "dimensions": "24×12",
+      "year": "2026",
+      "image": "/images/art/girlygurl.png"
+    },
+    {
+      "id": 2,
+      "title": "Drake",
+      "medium": "Digital",
+      "dimensions": "24×128",
+      "year": "2025",
+      "image": "/images/art/drake.png"
+    }
+  ]
+}

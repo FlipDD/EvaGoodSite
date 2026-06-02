@@ -1,0 +1,83 @@
+import Image from 'next/image';
+
+export function ContactSection() {
+  return (
+    <section
+      id="contact"
+      className="relative min-h-dvh snap-start snap-always flex items-center pl-8 md:pl-56 pr-8 py-8"
+      style={{ backgroundColor: 'var(--background)' }}
+    >
+      <div className="flex flex-col lg:flex-row w-full gap-8 items-center">
+        <div className="w-full lg:w-2/5">
+          <div className="w-full aspect-[4/5] max-h-[70dvh] bg-gray-300 rounded-lg" />
+        </div>
+
+        <div className="w-full lg:w-3/5 flex flex-col justify-center">
+          <div className="mb-6">
+            <p className="text-base text-gray-800 font-inter leading-relaxed max-w-md">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+              incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+              exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <button
+              type="button"
+              className="px-6 py-3 rounded-lg text-white font-bold font-inter text-sm"
+              style={{ backgroundColor: '#73168C' }}
+            >
+              CV
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center space-x-3">
+              <div className="w-5 h-5 rounded-full border-2 border-gray-400 flex items-center justify-center">
+                <div className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+              </div>
+              <span className="text-base font-inter" style={{ color: '#73168C' }}>
+                yeye.ohno
+              </span>
+            </div>
+
+            <div className="flex items-center space-x-3">
+              <svg
+                className="w-5 h-5 shrink-0"
+                style={{ color: '#73168C' }}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              <a
+                href="mailto:yeyeohnoye@gmail.com"
+                className="text-base font-inter hover:opacity-80"
+                style={{ color: '#73168C' }}
+              >
+                yeyeohnoye@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute bottom-4 right-4 w-32 h-32 pointer-events-none">
+        <Image
+          src="/images/yeyeolho.svg"
+          alt=""
+          fill
+          className="object-contain"
+          aria-hidden
+        />
+      </div>
+    </section>
+  );
+}

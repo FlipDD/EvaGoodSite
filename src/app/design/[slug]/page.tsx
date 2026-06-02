@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import projectContent from '@/data/project-content.json';
+import { HeaderNav } from '@/components/SiteNav';
 
 interface ProjectPageProps {
   params: Promise<{
@@ -21,46 +21,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
-      {/* Header */}
-      <div className="w-full px-4 py-4 flex justify-between items-center" style={{ backgroundColor: 'var(--background)' }}>
-        {/* Logo */}
-        <div className="relative w-40 h-16">
-          <Image
-            src="/images/yeyelogo.svg"
-            alt="Yé-Yé Logo"
-            fill
-            className="object-contain"
-          />
-        </div>
-
-        {/* Navigation */}
-        <div className="flex space-x-8">
-          <Link 
-            href="/design" 
-            className="font-inter text-3xl font-medium nav-button"
-          >
-            design
-          </Link>
-          <Link 
-            href="/art" 
-            className="font-inter text-3xl font-medium nav-button"
-          >
-            art
-          </Link>
-          <Link 
-            href="/shop" 
-            className="font-inter text-3xl font-medium nav-button"
-          >
-            shop
-          </Link>
-          <Link 
-            href="/contact" 
-            className="font-inter text-3xl font-medium nav-button"
-          >
-            contact
-          </Link>
-        </div>
-      </div>
+      <HeaderNav />
 
       {/* Project Content */}
       <div className="flex flex-col md:flex-row md:h-screen">

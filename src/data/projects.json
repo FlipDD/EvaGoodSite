@@ -2,9 +2,12 @@
   "projects": [
     {
       "id": 0,
+      "slug": "periferias",
       "title": "PERIFERIAS",
+      "type": "EDITORIAL",
       "category": "editorial design",
-      "image": "/images/periferias-preview.jpg",
+      "year": "2025",
+      "image": "/images/design/periferias.png",
       "description": "Editorial design and publication layout",
       "previewImages": [
         "/images/periferias-1.jpg",
@@ -14,9 +17,12 @@
     },
     {
       "id": 1,
+      "slug": "tomas-mateus",
       "title": "TOMÁS MATEUS",
+      "type": "WEBSITE",
       "category": "website design",
-      "image": "/images/tomas-mateus-preview.jpg",
+      "year": "2025",
+      "image": "/images/design/tom.png",
       "description": "A modern website design for a creative professional",
       "previewImages": [
         "/images/tomas-mateus-1.jpg",
@@ -26,27 +32,43 @@
     },
     {
       "id": 2,
-      "title": "BLOOM HIVE",
+      "slug": "resonance",
+      "title": "RESONANCE",
+      "type": "BRAND IDENTITY",
       "category": "brand identity",
-      "image": "/images/bloom-hive-preview.jpg",
-      "description": "Complete brand identity system for a creative agency",
-      "previewImages": [
-        "/images/bloom-hive-1.jpg",
-        "/images/bloom-hive-2.jpg",
-        "/images/bloom-hive-3.jpg"
-      ]
+      "year": "2025",
+      "image": "/images/design/resonance.png",
+      "description": "Brand identity and visual system"
     },
     {
       "id": 3,
-      "title": "JOYN",
-      "category": "brand identity",
-      "image": "/images/ljoyn-preview.jpg",
-      "description": "Brand identity and visual system for a lifestyle brand",
-      "previewImages": [
-        "/images/ljoyn-1.jpg",
-        "/images/ljoyn-2.jpg",
-        "/images/ljoyn-3.jpg"
-      ]
+      "slug": "a",
+      "title": "A",
+      "type": "a",
+      "category": "a",
+      "year": "2025",
+      "image": "/images/design/a.png",
+      "description": "Brand identity and visual system"
+    },
+    {
+      "id": 4,
+      "slug": "b",
+      "title": "B",
+      "type": "b",
+      "category": "b",
+      "year": "2025",
+      "image": "/images/design/b.png",
+      "description": "Brand identity and visual system"
+    },
+    {
+      "id": 5,
+      "slug": "c",
+      "title": "C",
+      "type": "c",
+      "category": "c",
+      "year": "2025",
+      "image": "/images/design/c.png",
+      "description": "Brand identity and visual system"
     }
   ]
 }

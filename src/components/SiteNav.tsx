@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToSection, type SectionId } from '@/lib/sections';
 
+export const SITE_HEADER_HEIGHT = '4.5rem';
+
 type NavItem = {
   section: SectionId;
   label: string;
@@ -88,13 +90,11 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 function NavSquareButton({
-  section,
   label,
   icon,
   isActive,
   onClick,
 }: {
-  section: SectionId;
   label: string;
   icon: React.ReactNode;
   isActive: boolean;
@@ -140,45 +140,61 @@ function NavSquareLink({
   );
 }
 
+export function SiteHeader() {
+  return (
+    <header
+      className="fixed inset-x-0 top-0 z-[100] flex items-center justify-between px-8 py-4"
+      style={{ backgroundColor: 'var(--background)' }}
+    >
+      <Link href="/#home" className="relative block h-12 w-40 shrink-0">
+        <Image
+          src="/images/yeyelogo.svg"
+          alt="Yé-Yé Logo"
+          fill
+          className="object-contain object-left"
+          priority
+        />
+      </Link>
+
+      <button
+        type="button"
+        id="site-header-action"
+        aria-label="Open menu"
+        className="nav-square-btn nav-square-btn-inactive flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-200"
+      >
+        <svg
+          className="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden
+        >
+          <circle cx="6" cy="12" r="1.5" />
+          <circle cx="12" cy="12" r="1.5" />
+          <circle cx="18" cy="12" r="1.5" />
+        </svg>
+      </button>
+    </header>
+  );
+}
+
 export function SidebarNav() {
   const activeSection = useActiveSection();
 
   return (
-    <nav className="fixed left-8 top-8 z-50" aria-label="Main">
-      <div className="mb-8">
-        <button
-          type="button"
-          onClick={() => scrollToSection('home')}
-          className="relative block h-16 w-48"
-          aria-label="Go to home"
-        >
-          <Image
-            src="/images/yeyelogo.svg"
-            alt="Yé-Yé Logo"
-            fill
-            className="object-contain object-left"
-          />
-        </button>
-        <p
-          className="font-inter mt-2"
-          style={{ fontSize: '24px', color: '#afada0' }}
-        >
-          designer and visual artist
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        {NAV_ITEMS.map(({ section, label, icon }) => (
-          <NavSquareButton
-            key={section}
-            section={section}
-            label={label}
-            icon={icon}
-            isActive={activeSection === section}
-            onClick={() => scrollToSection(section)}
-          />
-        ))}
-      </div>
+    <nav
+      className="fixed left-8 z-50 flex flex-col gap-2"
+      style={{ top: `calc(${SITE_HEADER_HEIGHT} + 1.5rem)` }}
+      aria-label="Main"
+    >
+      {NAV_ITEMS.map(({ section, label, icon }) => (
+        <NavSquareButton
+          key={section}
+          label={label}
+          icon={icon}
+          isActive={activeSection === section}
+          onClick={() => scrollToSection(section)}
+        />
+      ))}
     </nav>
   );
 }
@@ -187,29 +203,18 @@ export function HeaderNav() {
   const activeSection = useActiveSection();
 
   return (
-    <header className="flex w-full items-center justify-between px-4 py-4">
-      <Link href="/#home" className="relative block h-16 w-40">
-        <Image
-          src="/images/yeyelogo.svg"
-          alt="Yé-Yé Logo"
-          fill
-          className="object-contain"
-        />
-      </Link>
-
-      <div className="flex gap-2">
-        {NAV_ITEMS.filter(({ section }) => section !== 'home').map(
-          ({ section, label, icon }) => (
-            <NavSquareLink
-              key={section}
-              section={section}
-              label={label}
-              icon={icon}
-              isActive={activeSection === section}
-            />
-          )
-        )}
-      </div>
-    </header>
+    <div className="flex justify-end gap-2 px-4 pb-4 pt-2">
+      {NAV_ITEMS.filter(({ section }) => section !== 'home').map(
+        ({ section, label, icon }) => (
+          <NavSquareLink
+            key={section}
+            section={section}
+            label={label}
+            icon={icon}
+            isActive={activeSection === section}
+          />
+        )
+      )}
+    </div>
   );
 }

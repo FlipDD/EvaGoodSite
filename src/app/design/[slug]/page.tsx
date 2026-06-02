@@ -22,8 +22,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
       <HeaderNav />
-
-      {/* Project Content */}
       <div className="flex flex-col md:flex-row md:h-screen">
         {/* Left Column - Text Content (1/3 width) */}
         <div className="w-full md:w-1/3 px-8 py-12 flex flex-col">

@@ -7,7 +7,9 @@ import artData from '@/data/art.json';
 const artPieces: ArtPiece[] = artData.pieces;
 
 export function ArtSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const isVisibleRef = useRef(false);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
   const scrollLeftRef = useRef(0);
@@ -26,7 +28,13 @@ export function ArtSection() {
   }, []);
 
   const startAutoScroll = useCallback(() => {
-    if (isDraggingRef.current || isAutoScrollingRef.current) return;
+    if (
+      !isVisibleRef.current ||
+      isDraggingRef.current ||
+      isAutoScrollingRef.current
+    ) {
+      return;
+    }
 
     isAutoScrollingRef.current = true;
     let scrollPosition = scrollContainerRef.current?.scrollLeft || 0;
@@ -35,7 +43,11 @@ export function ArtSection() {
       : 0;
 
     const autoScroll = () => {
-      if (!scrollContainerRef.current || isDraggingRef.current) {
+      if (
+        !scrollContainerRef.current ||
+        !isVisibleRef.current ||
+        isDraggingRef.current
+      ) {
         isAutoScrollingRef.current = false;
         return;
       }
@@ -55,9 +67,10 @@ export function ArtSection() {
 
   const resetAutoScrollTimer = useCallback(() => {
     stopAutoScroll();
+    if (!isVisibleRef.current) return;
 
     autoScrollTimeoutRef.current = setTimeout(() => {
-      if (!isDraggingRef.current) {
+      if (!isDraggingRef.current && isVisibleRef.current) {
         startAutoScroll();
       }
     }, 3000);
@@ -95,20 +108,30 @@ export function ArtSection() {
   };
 
   useEffect(() => {
-    resetAutoScrollTimer();
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+
+        if (entry.isIntersecting) {
+          resetAutoScrollTimer();
+        } else {
+          stopAutoScroll();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(section);
 
     return () => {
+      observer.disconnect();
+      isVisibleRef.current = false;
       stopAutoScroll();
     };
   }, [resetAutoScrollTimer, stopAutoScroll]);
-
-  const handleMouseEnter = () => {
-    stopAutoScroll();
-  };
-
-  const handleMouseLeave = () => {
-    resetAutoScrollTimer();
-  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     if (!scrollContainerRef.current) return;
@@ -128,11 +151,14 @@ export function ArtSection() {
 
   const handleTouchEnd = () => {
     isDraggingRef.current = false;
-    resetAutoScrollTimer();
+    if (isVisibleRef.current) {
+      resetAutoScrollTimer();
+    }
   };
 
   return (
     <section
+      ref={sectionRef}
       id="art"
       className="min-h-dvh snap-start snap-always flex items-center pl-8 md:pl-56 pr-8 py-8"
       style={{ backgroundColor: 'var(--background)' }}
@@ -141,8 +167,6 @@ export function ArtSection() {
         ref={scrollContainerRef}
         className="flex items-center gap-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
         onMouseDown={handleMouseDown}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -160,7 +184,7 @@ export function ArtSection() {
               src={piece.image}
               alt={piece.title}
               draggable={false}
-              className="mb-4 block h-[calc(100dvh-4rem)] w-auto rounded-lg"
+              className="mb-4 block h-[calc(90dvh-4rem)] w-auto rounded-lg"
             />
 
             <div className="space-y-1">

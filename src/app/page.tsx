@@ -8,6 +8,8 @@ import { ArtSection } from '@/components/sections/ArtSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { SECTION_IDS, type SectionId } from '@/lib/sections';
 
+const DESIGN_GRID_SCROLL_KEY = 'design-grid-scroll-top';
+
 function scrollToHashSection() {
   const hash = window.location.hash.replace('#', '') as SectionId;
   if (SECTION_IDS.includes(hash)) {
@@ -24,6 +26,28 @@ export default function Home() {
     const onHashChange = () => scrollToHashSection();
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+
+    const savedScrollTop = window.sessionStorage.getItem(DESIGN_GRID_SCROLL_KEY);
+    if (savedScrollTop === null) return;
+
+    const scrollTop = Number(savedScrollTop);
+    if (!Number.isFinite(scrollTop)) {
+      window.sessionStorage.removeItem(DESIGN_GRID_SCROLL_KEY);
+      return;
+    }
+
+    // Wait for the grid to mount before restoring its internal scroll position.
+    const frame = window.requestAnimationFrame(() => {
+      main.scrollTop = scrollTop;
+      window.sessionStorage.removeItem(DESIGN_GRID_SCROLL_KEY);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

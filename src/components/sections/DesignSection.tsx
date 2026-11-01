@@ -5,6 +5,7 @@ import { projects } from '@/lib/projects';
 import type { Project } from '@/types/project';
 
 const GALLERY_GAP = 'clamp(8px, 1vw, 20px)';
+const DESIGN_GRID_SCROLL_KEY = 'design-grid-scroll-top';
 
 function DesignGridTile({
   item,
@@ -58,6 +59,11 @@ export function DesignSection() {
   const router = useRouter();
 
   const handleClick = (item: Project) => {
+    const main = document.getElementById('design')?.closest('main');
+    if (main) {
+      window.sessionStorage.setItem(DESIGN_GRID_SCROLL_KEY, String(main.scrollTop));
+    }
+
     router.push(`/design/${item.slug}`);
   };
 

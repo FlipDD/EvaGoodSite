@@ -106,11 +106,11 @@ function NavSquareButton({
       onClick={onClick}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn flex h-12 w-12 items-center justify-center rounded-2xl transition-colors duration-200 ${
+      className={`nav-square-btn flex h-[60px] w-[60px] items-center justify-center rounded-[20px] transition-colors duration-200 ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
-      {icon}
+      <span className="scale-125">{icon}</span>
     </button>
   );
 }
@@ -196,7 +196,7 @@ export function SidebarNav() {
 
   return (
     <nav
-      className="fixed left-8 z-50 flex flex-col gap-2"
+      className="fixed left-8 z-50 flex flex-col gap-2.5"
       style={{ top: 'calc(var(--site-header-height) + 1.5rem)' }}
       aria-label="Main"
     >

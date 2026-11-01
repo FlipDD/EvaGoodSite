@@ -70,31 +70,31 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         <div className="min-h-0 md:flex-1 md:overflow-y-auto">
           <h1
             className="mb-0 font-inter text-6xl font-bold"
-            style={{ color: '#73168C', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
+            style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
           >
             {project.title}
           </h1>
           <p
             aria-live="polite"
             className={`mb-0 mt-8 font-inter text-lg leading-relaxed text-justify transition-opacity duration-150 ${textVisible ? 'opacity-100' : 'opacity-0'}`}
-            style={{ color: '#73168C' }}
+            style={{ color: '#180F2A' }}
           >
             {bodyText}
           </p>
         </div>
         <div className="mt-8 shrink-0 space-y-1">
           {project.client && (
-            <p className="font-inter text-lg" style={{ color: '#73168C' }}>
+            <p className="font-inter text-lg" style={{ color: '#180F2A' }}>
               Client: {project.client}
             </p>
           )}
           {project.service && (
-            <p className="font-inter text-lg" style={{ color: '#73168C' }}>
+            <p className="font-inter text-lg" style={{ color: '#180F2A' }}>
               Service: {project.service}
             </p>
           )}
           {project.date && (
-            <p className="font-inter text-lg" style={{ color: '#73168C' }}>
+            <p className="font-inter text-lg" style={{ color: '#180F2A' }}>
               Date: {project.date}
             </p>
           )}

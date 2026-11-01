@@ -66,7 +66,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
   return (
     <div className="flex flex-col md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
-      <aside className="flex w-full flex-col px-8 py-12 md:min-h-0 md:w-1/3">
+      <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3">
         <div className="min-h-0 md:flex-1 md:overflow-y-auto">
           <h1
             className="mb-0 font-inter text-6xl font-bold"
@@ -76,7 +76,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           </h1>
           <p
             aria-live="polite"
-            className={`mb-0 mt-8 font-inter text-lg leading-relaxed text-justify transition-opacity duration-150 ${textVisible ? 'opacity-100' : 'opacity-0'}`}
+            className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left transition-opacity duration-150 sm:mt-8 sm:text-lg sm:text-justify ${textVisible ? 'opacity-100' : 'opacity-0'}`}
             style={{ color: '#180F2A' }}
           >
             {bodyText}
@@ -84,17 +84,17 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </div>
         <div className="mt-8 shrink-0 space-y-1">
           {project.client && (
-            <p className="font-inter text-lg" style={{ color: '#180F2A' }}>
+            <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
               Client: {project.client}
             </p>
           )}
           {project.service && (
-            <p className="font-inter text-lg" style={{ color: '#180F2A' }}>
+            <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
               Service: {project.service}
             </p>
           )}
           {project.date && (
-            <p className="font-inter text-lg" style={{ color: '#180F2A' }}>
+            <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
               Date: {project.date}
             </p>
           )}
@@ -102,7 +102,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       </aside>
 
       <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
-        <div className="space-y-8 p-8">
+        <div className="space-y-5 p-4 sm:space-y-8 sm:p-8">
           {project.images.map((image, index) => (
             <div key={image.src} className="w-full" data-image-index={index}>
               <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">

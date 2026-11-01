@@ -106,7 +106,7 @@ function NavSquareButton({
       onClick={onClick}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn flex h-[60px] w-[60px] items-center justify-center rounded-[20px] transition-colors duration-200 ${
+      className={`nav-square-btn flex h-11 w-11 items-center justify-center rounded-2xl transition-colors duration-200 sm:h-[60px] sm:w-[60px] sm:rounded-[20px] ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
@@ -143,12 +143,12 @@ function NavSquareLink({
 export function SiteHeader() {
   return (
     <header
-      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-10"
+      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-4 sm:px-10"
       style={{
         backgroundColor: '#ffffff',
       }}
     >
-      <Link href="/#home" className="relative block h-[43.5px] w-[147.75px] shrink-0">
+      <Link href="/#home" className="relative block h-9 w-28 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
         <Image
           src="/images/yeyelogo.svg"
           alt="Yé-Yé Logo"
@@ -158,13 +158,13 @@ export function SiteHeader() {
         />
       </Link>
 
-      <div className="flex shrink-0 items-center gap-10">
+      <div className="flex shrink-0 items-center gap-4 sm:gap-10">
         <a
           href="https://www.instagram.com/yeye.ohno/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Yé-Yé on Instagram"
-          className="flex h-[33px] w-[33px] items-center justify-center text-[#e8e6dc] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C]"
+          className="flex h-7 w-7 items-center justify-center text-[#e8e6dc] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C] sm:h-[33px] sm:w-[33px]"
         >
           <svg className="h-full w-full" viewBox="0 0 24 24" fill="none" aria-hidden>
             <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="currentColor" strokeWidth="1.5" />
@@ -175,7 +175,7 @@ export function SiteHeader() {
         <Link
           href="/#home"
           aria-label="Home"
-          className="flex h-[58.5px] w-[58.5px] shrink-0 items-center justify-center rounded-xl bg-[#73168C] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#73168C] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C] sm:h-[58.5px] sm:w-[58.5px]"
         >
           <Image
             src="/images/yeyeolho.svg"
@@ -196,8 +196,7 @@ export function SidebarNav() {
 
   return (
     <nav
-      className="fixed left-8 z-50 flex flex-col gap-2.5"
-      style={{ top: 'calc(var(--site-header-height) + 1.5rem)' }}
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 rounded-2xl border border-black/5 bg-[#EEEDE4]/90 p-2 shadow-lg backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-8 sm:top-[calc(var(--site-header-height)_+_1.5rem)] sm:flex-col sm:justify-start sm:gap-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none"
       aria-label="Main"
     >
       {NAV_ITEMS.map(({ section, label, icon }) => (

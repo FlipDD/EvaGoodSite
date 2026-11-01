@@ -6,6 +6,12 @@
   --site-header-height: 5rem;
 }
 
+@media (max-width: 639px) {
+  :root {
+    --site-header-height: 4rem;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -136,5 +142,16 @@ body {
 .nav-square-btn-inactive:hover {
   background-color: #dedcd2;
   color: #73168c;
+}
+
+@media (hover: none) {
+  .design-tile-gradient {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .design-tile-meta {
+    translate: 0 0;
+  }
 }
 

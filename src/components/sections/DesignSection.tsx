@@ -32,11 +32,11 @@ function DesignGridTile({
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[41.25%] -translate-y-full bg-gradient-to-b from-white/85 via-white/40 to-transparent opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+        className="design-tile-gradient pointer-events-none absolute inset-x-0 top-0 z-[5] h-[41.25%] -translate-y-full bg-gradient-to-b from-white/85 via-white/40 to-transparent opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
       />
 
       <div
-        className="pointer-events-none absolute right-[5.3%] top-0 z-10 h-[27.5%] w-[51.2%] overflow-hidden rounded-b-[12px]"
+        className="design-tile-meta pointer-events-none absolute right-[5.3%] top-0 z-10 h-[27.5%] w-[51.2%] -translate-y-full overflow-hidden rounded-b-[12px]"
         aria-hidden
       >
         <div
@@ -70,14 +70,16 @@ export function DesignSection() {
   return (
     <section
       id="design"
-      className="relative z-10 box-border min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always pl-[clamp(24px,18vw,346px)] pr-[clamp(16px,2.1vw,40px)] pt-[clamp(24px,3.75vw,72px)] pb-8"
+      className="relative z-10 box-border min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always pl-4 pr-4 pt-6 pb-24 sm:pl-[clamp(24px,18vw,346px)] sm:pr-[clamp(16px,2.1vw,40px)] sm:pt-[clamp(24px,3.75vw,72px)] sm:pb-8"
     >
       <div
-        className="grid grid-cols-2 items-start"
+        className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-[clamp(8px,1vw,20px)]"
         style={{ columnGap: GALLERY_GAP, rowGap: GALLERY_GAP }}
       >
         {projects.map((item) => (
-          <DesignGridTile key={item.id} item={item} onSelect={handleClick} />
+          <div key={item.id} className="w-full">
+            <DesignGridTile item={item} onSelect={handleClick} />
+          </div>
         ))}
       </div>
     </section>

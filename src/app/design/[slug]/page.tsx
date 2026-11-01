@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div
-      className="relative min-h-screen pt-[var(--site-header-height)]"
+      className="relative h-screen overflow-y-auto pt-[var(--site-header-height)] md:overflow-hidden"
       style={{ backgroundColor: 'var(--background)' }}
     >
       <HeaderNav />

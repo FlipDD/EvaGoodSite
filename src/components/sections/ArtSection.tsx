@@ -12,6 +12,8 @@ export function ArtSection() {
   const isVisibleRef = useRef(false);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
+  const startYRef = useRef(0);
+  const touchDirectionRef = useRef<'horizontal' | 'vertical' | null>(null);
   const scrollLeftRef = useRef(0);
   const animationFrameRef = useRef<number | undefined>(undefined);
   const autoScrollTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
@@ -136,21 +138,30 @@ export function ArtSection() {
   const handleTouchStart = (e: React.TouchEvent) => {
     if (!scrollContainerRef.current) return;
     stopAutoScroll();
-    isDraggingRef.current = true;
     startXRef.current = e.touches[0].pageX - scrollContainerRef.current.offsetLeft;
+    startYRef.current = e.touches[0].pageY;
+    touchDirectionRef.current = null;
     scrollLeftRef.current = scrollContainerRef.current.scrollLeft;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (!scrollContainerRef.current || !isDraggingRef.current) return;
+    if (!scrollContainerRef.current) return;
+    const deltaX = e.touches[0].pageX - startXRef.current - scrollContainerRef.current.offsetLeft;
+    const deltaY = e.touches[0].pageY - startYRef.current;
+
+    if (!touchDirectionRef.current && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 8) {
+      touchDirectionRef.current = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
+      isDraggingRef.current = touchDirectionRef.current === 'horizontal';
+    }
+
+    if (touchDirectionRef.current !== 'horizontal' || !isDraggingRef.current) return;
     e.preventDefault();
-    const x = e.touches[0].pageX - scrollContainerRef.current.offsetLeft;
-    const walk = x - startXRef.current;
-    scrollContainerRef.current.scrollLeft = scrollLeftRef.current - walk;
+    scrollContainerRef.current.scrollLeft = scrollLeftRef.current - deltaX;
   };
 
   const handleTouchEnd = () => {
     isDraggingRef.current = false;
+    touchDirectionRef.current = null;
     if (isVisibleRef.current) {
       resetAutoScrollTimer();
     }
@@ -160,7 +171,7 @@ export function ArtSection() {
     <section
       ref={sectionRef}
       id="art"
-      className="relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col py-4 pl-8 md:pl-56 pr-8"
+      className="relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col py-4 pb-24 pl-4 pr-4 md:pb-4 md:pl-56 md:pr-8"
     >
       <div
         ref={scrollContainerRef}
@@ -173,7 +184,7 @@ export function ArtSection() {
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',
           WebkitOverflowScrolling: 'touch',
-          touchAction: 'none',
+          touchAction: 'pan-y',
         }}
       >
         {artPieces.map((piece) => (

@@ -65,9 +65,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   const bodyText = project.images[displayedImage]?.text || project.description;
 
   return (
-    <div className="flex flex-col md:h-screen md:flex-row">
-      <div className="flex w-full flex-col px-8 py-12 md:w-1/3">
-        <div className="mb-8">
+    <div className="flex flex-col md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
+      <aside className="flex w-full flex-col px-8 py-12 md:min-h-0 md:w-1/3">
+        <div className="min-h-0 md:flex-1 md:overflow-y-auto">
           <h1
             className="mb-0 font-inter text-6xl font-bold"
             style={{ color: '#73168C', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
@@ -81,26 +81,25 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           >
             {bodyText}
           </p>
-          <div className="mt-8 space-y-1">
-            {project.client && (
-              <p className="font-inter text-lg" style={{ color: '#73168C' }}>
-                Client: {project.client}
-              </p>
-            )}
-            {project.service && (
-              <p className="font-inter text-lg" style={{ color: '#73168C' }}>
-                Service: {project.service}
-              </p>
-            )}
-            {project.date && (
-              <p className="font-inter text-lg" style={{ color: '#73168C' }}>
-                Date: {project.date}
-              </p>
-            )}
-          </div>
         </div>
-        <div className="flex-1" />
-      </div>
+        <div className="mt-8 shrink-0 space-y-1">
+          {project.client && (
+            <p className="font-inter text-lg" style={{ color: '#73168C' }}>
+              Client: {project.client}
+            </p>
+          )}
+          {project.service && (
+            <p className="font-inter text-lg" style={{ color: '#73168C' }}>
+              Service: {project.service}
+            </p>
+          )}
+          {project.date && (
+            <p className="font-inter text-lg" style={{ color: '#73168C' }}>
+              Date: {project.date}
+            </p>
+          )}
+        </div>
+      </aside>
 
       <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
         <div className="space-y-8 p-8">

@@ -33,7 +33,7 @@ export function HomeSection() {
       id="home"
       className="relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
-      <div className="absolute bottom-0 right-0 w-[70%] h-[70%]">
+      <div className="absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] right-0 h-[60%] w-[88%] sm:bottom-0 sm:h-[70%] sm:w-[70%]">
         <div className="relative w-full h-full">
           <Image
             src="/images/yeyeolho-base.svg"

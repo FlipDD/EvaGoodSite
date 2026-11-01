@@ -9,15 +9,18 @@
       "images": [
         {
           "src": "/images/periferias-1.jpg",
-          "alt": "PERIFERIAS cover design"
+          "alt": "PERIFERIAS cover design",
+          "text": "A identidade visual da 13.ª edição do Festival Internacional de Cine(ma) de Marvão e Valência de Alcántara parte da ideia de que a periferia é algo vivo, crescente e em transformação."
         },
         {
           "src": "/images/periferias-2.jpg",
-          "alt": "PERIFERIAS interior layout"
+          "alt": "PERIFERIAS interior layout",
+          "text": "Em vez de ver estes lugares como margens sem vida, como tantas vezes são retratados nos discursos mais estereotipados, olhámos para eles como matéria viva: territórios em constante movimento, onde há cultura, força e criatividade."
         },
         {
           "src": "/images/periferias-3.jpg",
-          "alt": "PERIFERIAS typography"
+          "alt": "PERIFERIAS typography",
+          "text": "A textura, que evoca o granito comum a Marvão e Valência de Alcántara, simboliza o chão partilhado e a ligação entre margens que, apesar de periféricas, estão no centro de muitas outras histórias."
         }
       ]
     },
@@ -30,15 +33,18 @@
       "images": [
         {
           "src": "/images/tomas-mateus-1.jpg",
-          "alt": "TOMÁS MATEUS homepage"
+          "alt": "TOMÁS MATEUS homepage",
+          "text": "A modern website design for a creative professional."
         },
         {
           "src": "/images/tomas-mateus-2.jpg",
-          "alt": "TOMÁS MATEUS portfolio"
+          "alt": "TOMÁS MATEUS portfolio",
+          "text": "The project creates a comprehensive digital presence to showcase the client's work and expertise in a clean, professional way."
         },
         {
           "src": "/images/tomas-mateus-3.jpg",
-          "alt": "TOMÁS MATEUS mobile"
+          "alt": "TOMÁS MATEUS mobile",
+          "text": "A minimalist approach keeps the experience clear across devices, with a focus on usability and mobile responsiveness."
         }
       ]
     },
@@ -51,15 +57,18 @@
       "images": [
         {
           "src": "/images/bloom-hive-1.jpg",
-          "alt": "BLOOM HIVE logo"
+          "alt": "BLOOM HIVE logo",
+          "text": "A complete brand identity system for a creative agency."
         },
         {
           "src": "/images/bloom-hive-2.jpg",
-          "alt": "BLOOM HIVE business cards"
+          "alt": "BLOOM HIVE business cards",
+          "text": "The identity includes logo design, brand guidelines, business cards, letterhead, and digital assets."
         },
         {
           "src": "/images/bloom-hive-3.jpg",
-          "alt": "BLOOM HIVE brand guidelines"
+          "alt": "BLOOM HIVE brand guidelines",
+          "text": "Bold typography and vibrant color express the agency's innovative approach and creative energy."
         }
       ]
     },
@@ -72,15 +81,18 @@
       "images": [
         {
           "src": "/images/ljoyn-1.jpg",
-          "alt": "JOYN logo design"
+          "alt": "JOYN logo design",
+          "text": "A brand identity and visual system for a lifestyle brand."
         },
         {
           "src": "/images/ljoyn-2.jpg",
-          "alt": "JOYN packaging"
+          "alt": "JOYN packaging",
+          "text": "The work builds a cohesive brand experience across packaging and other physical touchpoints."
         },
         {
           "src": "/images/ljoyn-3.jpg",
-          "alt": "JOYN digital"
+          "alt": "JOYN digital",
+          "text": "Simplicity and elegance carry the identity into digital applications and connect it with its audience."
         }
       ]
     }

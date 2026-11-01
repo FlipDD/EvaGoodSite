@@ -1,7 +1,8 @@
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import projectContent from '@/data/project-content.json';
 import { HeaderNav } from '@/components/SiteNav';
+import { ProjectDetailContent } from '@/components/ProjectDetailContent';
+import type { ProjectDetails } from '@/components/ProjectDetailContent';
 
 interface ProjectPageProps {
   params: Promise<{
@@ -13,7 +14,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   
   // Get project content from the JSON file
-  const project = projectContent.projects[slug as keyof typeof projectContent.projects];
+  const project = projectContent.projects[slug as keyof typeof projectContent.projects] as
+    | ProjectDetails
+    | undefined;
 
   if (!project) {
     notFound();
@@ -25,66 +28,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       style={{ backgroundColor: 'var(--background)' }}
     >
       <HeaderNav />
-      <div className="flex flex-col md:flex-row md:h-screen">
-        {/* Left Column - Text Content (1/3 width) */}
-        <div className="w-full md:w-1/3 px-8 py-12 flex flex-col">
-          {/* Project Header */}
-          <div className="mb-8">
-            <h1 
-              className="text-6xl font-bold font-inter mb-0"
-              style={{ 
-                color: '#73168C',
-                fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)'
-              }}
-            >
-              {project.title}
-            </h1>
-            <p className="font-inter text-lg leading-relaxed mt-8 mb-0 text-justify" style={{ color: '#73168C' }}>
-              {project.description}
-            </p>
-            <div className="space-y-1 mt-8">
-              {project.client && (
-                <p className="font-inter text-lg" style={{ color: '#73168C' }}>
-                  Client: {project.client}
-                </p>
-              )}
-              {project.service && (
-                <p className="font-inter text-lg" style={{ color: '#73168C' }}>
-                  Service: {project.service}
-                </p>
-              )}
-              {project.date && (
-                <p className="font-inter text-lg" style={{ color: '#73168C' }}>
-                  Date: {project.date}
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Spacer to push content if needed */}
-          <div className="flex-1" />
-        </div>
-
-        {/* Right Column - Scrollable Images (2/3 width) */}
-        <div className="w-full md:w-2/3 md:overflow-y-auto">
-          <div className="p-8 space-y-8">
-            {project.images.map((image: { src: string; alt: string }, index: number) => (
-              <div key={index} className="w-full">
-                <div className="bg-gray-200 rounded-lg overflow-hidden border-2 border-white shadow-lg">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    width={800}
-                    height={600}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-                {/* caption removed from data */}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <ProjectDetailContent project={project} />
     </div>
   );
 }

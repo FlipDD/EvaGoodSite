@@ -143,10 +143,12 @@ function NavSquareLink({
 export function SiteHeader() {
   return (
     <header
-      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-8"
-      style={{ backgroundColor: 'var(--background)' }}
+      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-10"
+      style={{
+        backgroundColor: '#ffffff',
+      }}
     >
-      <Link href="/#home" className="relative block h-12 w-40 shrink-0">
+      <Link href="/#home" className="relative block h-[43.5px] w-[147.75px] shrink-0">
         <Image
           src="/images/yeyelogo.svg"
           alt="Yé-Yé Logo"
@@ -156,23 +158,35 @@ export function SiteHeader() {
         />
       </Link>
 
-      <button
-        type="button"
-        id="site-header-action"
-        aria-label="Open menu"
-        className="nav-square-btn nav-square-btn-inactive flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-200"
-      >
-        <svg
-          className="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden
+      <div className="flex shrink-0 items-center gap-10">
+        <a
+          href="https://www.instagram.com/yeye.ohno/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Yé-Yé on Instagram"
+          className="flex h-[33px] w-[33px] items-center justify-center text-[#e8e6dc] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C]"
         >
-          <circle cx="6" cy="12" r="1.5" />
-          <circle cx="12" cy="12" r="1.5" />
-          <circle cx="18" cy="12" r="1.5" />
-        </svg>
-      </button>
+          <svg className="h-full w-full" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="18" cy="6" r="1.15" fill="currentColor" />
+          </svg>
+        </a>
+        <Link
+          href="/#home"
+          aria-label="Home"
+          className="flex h-[58.5px] w-[58.5px] shrink-0 items-center justify-center rounded-xl bg-[#73168C] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C]"
+        >
+          <Image
+            src="/images/yeyeolho.svg"
+            alt=""
+            width={43.5}
+            height={27}
+            className="h-[27px] w-[43.5px] object-contain brightness-0 invert"
+            aria-hidden
+          />
+        </Link>
+      </div>
     </header>
   );
 }

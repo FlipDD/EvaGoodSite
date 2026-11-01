@@ -160,8 +160,7 @@ export function ArtSection() {
     <section
       ref={sectionRef}
       id="art"
-      className="box-border flex h-full min-h-0 snap-start snap-always flex-col py-4 pl-8 md:pl-56 pr-8"
-      style={{ backgroundColor: 'var(--background)' }}
+      className="relative z-10 box-border flex h-full min-h-0 snap-start snap-always flex-col py-4 pl-8 md:pl-56 pr-8"
     >
       <div
         ref={scrollContainerRef}

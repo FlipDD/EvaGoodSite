@@ -92,8 +92,7 @@ export function DesignSection() {
   return (
     <section
       id="design"
-      className="box-border flex h-full min-h-full snap-start snap-always flex-col pl-[clamp(24px,18vw,346px)] pr-[clamp(16px,2.1vw,40px)] pt-[clamp(24px,3.75vw,72px)]"
-      style={{ backgroundColor: 'var(--background)' }}
+      className="relative z-10 box-border flex h-full min-h-full snap-start snap-always flex-col pl-[clamp(24px,18vw,346px)] pr-[clamp(16px,2.1vw,40px)] pt-[clamp(24px,3.75vw,72px)]"
     >
       <div
         ref={scrollRef}

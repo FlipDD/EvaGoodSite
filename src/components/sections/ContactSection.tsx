@@ -4,8 +4,12 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-full h-full snap-start snap-always flex items-center pl-8 md:pl-56 pr-8 py-8"
-      style={{ backgroundColor: 'var(--background)' }}
+      className="relative z-10 min-h-full h-full snap-start snap-always flex items-center border-t border-[#d8d6ca] pl-8 md:pl-56 pr-8 py-8"
+      style={{
+        backgroundColor: '#f4f6da',
+        backgroundImage:
+          'radial-gradient(ellipse 55% 65% at 100% 0%, rgba(180, 237, 128, 0.9) 0%, rgba(180, 237, 128, 0) 100%), radial-gradient(ellipse 58% 78% at 0% 4%, rgba(226, 181, 224, 0.8) 0%, rgba(226, 181, 224, 0) 100%), radial-gradient(ellipse 67% 60% at 90% 100%, rgba(144, 225, 202, 0.76) 0%, rgba(144, 225, 202, 0) 100%)',
+      }}
     >
       <div className="flex flex-col lg:flex-row w-full gap-8 items-center">
         <div className="w-full lg:w-2/5">

@@ -4,8 +4,7 @@ export function HomeSection() {
   return (
     <section
       id="home"
-      className="relative h-full min-h-full snap-start snap-always"
-      style={{ backgroundColor: 'var(--background)' }}
+      className="relative z-10 h-full min-h-full snap-start snap-always"
     >
       <div className="absolute bottom-0 right-0 w-[70%] h-[70%]">
         <div className="relative w-full h-full">

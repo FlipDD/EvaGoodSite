@@ -4,7 +4,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 min-h-full h-full snap-start snap-always flex items-center border-t border-[#d8d6ca] pl-8 md:pl-56 pr-8 py-8"
+      className="relative z-10 min-h-[calc(100dvh_-_var(--site-header-height))] h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex items-center border-t border-[#d8d6ca] pl-8 md:pl-56 pr-8 py-8"
       style={{
         backgroundColor: '#f4f6da',
         backgroundImage:

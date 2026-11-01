@@ -1,7 +1,6 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef } from 'react';
 import { projects } from '@/lib/projects';
 import type { Project } from '@/types/project';
 
@@ -57,38 +56,6 @@ function DesignGridTile({
 
 export function DesignSection() {
   const router = useRouter();
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scroller = scrollRef.current;
-    if (!scroller) return;
-
-    const onWheel = (event: WheelEvent) => {
-      const { scrollTop, scrollHeight, clientHeight } = scroller;
-      const atBottom = scrollTop + clientHeight >= scrollHeight - 2;
-      const atTop = scrollTop <= 2;
-
-      if (event.deltaY > 0 && atBottom) {
-        const art = document.getElementById('art');
-        if (art) {
-          event.preventDefault();
-          art.scrollIntoView({ behavior: 'smooth' });
-        }
-        return;
-      }
-
-      if (event.deltaY < 0 && atTop) {
-        const home = document.getElementById('home');
-        if (home) {
-          event.preventDefault();
-          home.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    };
-
-    scroller.addEventListener('wheel', onWheel, { passive: false });
-    return () => scroller.removeEventListener('wheel', onWheel);
-  }, []);
 
   const handleClick = (item: Project) => {
     router.push(`/design/${item.slug}`);
@@ -97,21 +64,15 @@ export function DesignSection() {
   return (
     <section
       id="design"
-      className="relative z-10 box-border flex h-full min-h-full snap-start snap-always flex-col pl-[clamp(24px,18vw,346px)] pr-[clamp(16px,2.1vw,40px)] pt-[clamp(24px,3.75vw,72px)]"
+      className="relative z-10 box-border min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always pl-[clamp(24px,18vw,346px)] pr-[clamp(16px,2.1vw,40px)] pt-[clamp(24px,3.75vw,72px)] pb-8"
     >
       <div
-        ref={scrollRef}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain"
-        style={{ scrollbarWidth: 'thin' }}
+        className="grid grid-cols-2 items-start"
+        style={{ columnGap: GALLERY_GAP, rowGap: GALLERY_GAP }}
       >
-        <div
-          className="grid grid-cols-2 items-start"
-          style={{ columnGap: GALLERY_GAP, rowGap: GALLERY_GAP }}
-        >
-          {projects.map((item) => (
-            <DesignGridTile key={item.id} item={item} onSelect={handleClick} />
-          ))}
-        </div>
+        {projects.map((item) => (
+          <DesignGridTile key={item.id} item={item} onSelect={handleClick} />
+        ))}
       </div>
     </section>
   );

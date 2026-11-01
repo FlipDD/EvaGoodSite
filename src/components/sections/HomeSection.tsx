@@ -31,7 +31,7 @@ export function HomeSection() {
   return (
     <section
       id="home"
-      className="relative z-10 h-full min-h-full snap-start snap-always"
+      className="relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
       <div className="absolute bottom-0 right-0 w-[70%] h-[70%]">
         <div className="relative w-full h-full">

@@ -3,6 +3,7 @@
 :root {
   --background: #EEEDE4;
   --foreground: #171717;
+  --site-header-height: 5rem;
 }
 
 @theme inline {

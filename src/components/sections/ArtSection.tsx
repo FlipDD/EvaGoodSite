@@ -160,12 +160,12 @@ export function ArtSection() {
     <section
       ref={sectionRef}
       id="art"
-      className="min-h-dvh snap-start snap-always flex items-center pl-8 md:pl-56 pr-8 py-8"
+      className="box-border flex h-full min-h-0 snap-start snap-always flex-col py-4 pl-8 md:pl-56 pr-8"
       style={{ backgroundColor: 'var(--background)' }}
     >
       <div
         ref={scrollContainerRef}
-        className="flex items-center gap-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
+        className="flex min-h-0 flex-1 items-stretch gap-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
@@ -178,16 +178,21 @@ export function ArtSection() {
         }}
       >
         {artPieces.map((piece) => (
-          <div key={piece.id} className="flex-shrink-0 flex flex-col">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={piece.image}
-              alt={piece.title}
-              draggable={false}
-              className="mb-4 block h-[calc(90dvh-4rem)] w-auto rounded-lg"
-            />
+          <div
+            key={piece.id}
+            className="flex h-full min-h-0 w-fit flex-shrink-0 flex-col"
+          >
+            <div className="flex min-h-0 flex-1 items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={piece.image}
+                alt={piece.title}
+                draggable={false}
+                className="block max-h-full w-auto max-w-none rounded-lg object-contain"
+              />
+            </div>
 
-            <div className="space-y-1">
+            <div className="mt-2 shrink-0 space-y-1">
               <h3 className="text-lg font-bold font-inter" style={{ color: '#73168C' }}>
                 {piece.title}
               </h3>

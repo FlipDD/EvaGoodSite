@@ -28,7 +28,7 @@ export default function Home() {
     <>
       <SidebarNav />
       <main
-        className="h-dvh overflow-y-auto snap-y snap-mandatory"
+        className="mt-[var(--site-header-height)] h-[calc(100dvh-var(--site-header-height))] overflow-y-auto snap-y snap-mandatory"
         style={{ backgroundColor: 'var(--background)' }}
       >
         <HomeSection />

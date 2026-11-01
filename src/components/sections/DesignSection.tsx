@@ -170,7 +170,7 @@ export function DesignSection() {
     <section
       ref={sectionRef}
       id="design"
-      className="box-border flex h-dvh min-h-dvh snap-start snap-always flex-col pl-8 md:pl-56 pr-2 py-0"
+      className="box-border flex h-full min-h-full snap-start snap-always flex-col pl-8 md:pl-56 pr-2 py-0"
       style={{ backgroundColor: 'var(--background)' }}
     >
       <div

@@ -4,7 +4,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-dvh snap-start snap-always flex items-center pl-8 md:pl-56 pr-8 py-8"
+      className="relative min-h-full h-full snap-start snap-always flex items-center pl-8 md:pl-56 pr-8 py-8"
       style={{ backgroundColor: 'var(--background)' }}
     >
       <div className="flex flex-col lg:flex-row w-full gap-8 items-center">

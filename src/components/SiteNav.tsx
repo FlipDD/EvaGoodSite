@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToSection, type SectionId } from '@/lib/sections';
 
-export const SITE_HEADER_HEIGHT = '4.5rem';
+export const SITE_HEADER_HEIGHT = 'var(--site-header-height)';
 
 type NavItem = {
   section: SectionId;
@@ -143,7 +143,7 @@ function NavSquareLink({
 export function SiteHeader() {
   return (
     <header
-      className="fixed inset-x-0 top-0 z-[100] flex items-center justify-between px-8 py-4"
+      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-8"
       style={{ backgroundColor: 'var(--background)' }}
     >
       <Link href="/#home" className="relative block h-12 w-40 shrink-0">
@@ -183,7 +183,7 @@ export function SidebarNav() {
   return (
     <nav
       className="fixed left-8 z-50 flex flex-col gap-2"
-      style={{ top: `calc(${SITE_HEADER_HEIGHT} + 1.5rem)` }}
+      style={{ top: 'calc(var(--site-header-height) + 1.5rem)' }}
       aria-label="Main"
     >
       {NAV_ITEMS.map(({ section, label, icon }) => (

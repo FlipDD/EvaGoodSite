@@ -20,7 +20,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="min-h-screen relative" style={{ backgroundColor: 'var(--background)' }}>
+    <div
+      className="relative min-h-screen pt-[var(--site-header-height)]"
+      style={{ backgroundColor: 'var(--background)' }}
+    >
       <HeaderNav />
       <div className="flex flex-col md:flex-row md:h-screen">
         {/* Left Column - Text Content (1/3 width) */}

@@ -31,6 +31,11 @@ function DesignGridTile({
       />
 
       <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[41.25%] -translate-y-full bg-gradient-to-b from-white/85 via-white/40 to-transparent opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+      />
+
+      <div
         className="pointer-events-none absolute right-[5.3%] top-0 z-10 h-[27.5%] w-[51.2%] overflow-hidden rounded-b-[12px]"
         aria-hidden
       >

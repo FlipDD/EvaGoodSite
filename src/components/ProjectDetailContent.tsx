@@ -65,59 +65,97 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   const bodyText = project.images[displayedImage]?.text || project.description;
 
   return (
-    <div className="flex flex-col md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
-      <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3">
-        <div className="min-h-0 md:flex-1 md:overflow-y-auto">
-          <h1
-            className="mb-0 font-inter text-6xl font-bold"
-            style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
-          >
-            {project.title}
-          </h1>
-          <p
-            aria-live="polite"
-            className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left transition-opacity duration-150 sm:mt-8 sm:text-lg sm:text-justify ${textVisible ? 'opacity-100' : 'opacity-0'}`}
-            style={{ color: '#180F2A' }}
-          >
-            {bodyText}
-          </p>
-        </div>
-        <div className="mt-8 shrink-0 space-y-1">
-          {project.client && (
-            <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-              Client: {project.client}
-            </p>
-          )}
-          {project.service && (
-            <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-              Service: {project.service}
-            </p>
-          )}
-          {project.date && (
-            <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-              Date: {project.date}
-            </p>
-          )}
-        </div>
-      </aside>
+    <>
+      <div className="px-5 pb-6 pt-6 sm:px-8 md:hidden">
+        <h1
+          className="font-inter text-4xl font-bold leading-tight sm:text-5xl"
+          style={{ color: '#180F2A' }}
+        >
+          {project.title}
+        </h1>
+      </div>
 
-      <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
-        <div className="space-y-5 p-4 sm:space-y-8 sm:p-8">
-          {project.images.map((image, index) => (
-            <div key={image.src} className="w-full" data-image-index={index}>
-              <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={800}
-                  height={600}
-                  className="h-auto w-full object-cover"
-                />
-              </div>
+      <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-8 md:hidden">
+        {project.images.map((image, index) => (
+          <section key={image.src} className="space-y-4">
+            {(image.text || (index === 0 && project.description)) && (
+              <p className="font-inter text-base leading-relaxed text-left sm:text-lg" style={{ color: '#180F2A' }}>
+                {image.text || project.description}
+              </p>
+            )}
+            <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={800}
+                height={600}
+                className="h-auto w-full object-cover"
+              />
             </div>
-          ))}
+          </section>
+        ))}
+
+        <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+          {project.client && <p>Client: {project.client}</p>}
+          {project.service && <p>Service: {project.service}</p>}
+          {project.date && <p>Date: {project.date}</p>}
         </div>
       </div>
-    </div>
+
+      <div className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
+        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3">
+          <div className="min-h-0 md:flex-1 md:overflow-y-auto">
+            <h1
+              className="mb-0 font-inter text-6xl font-bold"
+              style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
+            >
+              {project.title}
+            </h1>
+            <p
+              aria-live="polite"
+              className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left transition-opacity duration-150 sm:mt-8 sm:text-lg sm:text-justify ${textVisible ? 'opacity-100' : 'opacity-0'}`}
+              style={{ color: '#180F2A' }}
+            >
+              {bodyText}
+            </p>
+          </div>
+          <div className="mt-8 shrink-0 space-y-1">
+            {project.client && (
+              <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+                Client: {project.client}
+              </p>
+            )}
+            {project.service && (
+              <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+                Service: {project.service}
+              </p>
+            )}
+            {project.date && (
+              <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+                Date: {project.date}
+              </p>
+            )}
+          </div>
+        </aside>
+
+        <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
+          <div className="space-y-5 p-4 sm:space-y-8 sm:p-8">
+            {project.images.map((image, index) => (
+              <div key={image.src} className="w-full" data-image-index={index}>
+                <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={800}
+                    height={600}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

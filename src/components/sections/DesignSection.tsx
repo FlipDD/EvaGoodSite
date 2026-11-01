@@ -36,11 +36,11 @@ function DesignGridTile({
       />
 
       <div
-        className="design-tile-meta pointer-events-none absolute right-[5.3%] top-0 z-10 h-[27.5%] w-[51.2%] -translate-y-full overflow-hidden rounded-b-[12px]"
+        className="pointer-events-none absolute right-[5.3%] top-0 z-10 h-[27.5%] w-[51.2%] overflow-hidden rounded-b-[12px]"
         aria-hidden
       >
         <div
-          className="flex h-full w-full -translate-y-full flex-col justify-end gap-2 rounded-t-none rounded-b-[12px] bg-white p-[3.5%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+          className="design-tile-meta-panel flex h-full w-full -translate-y-full flex-col justify-end gap-2 rounded-t-none rounded-b-[12px] bg-white p-[3.5%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
         >
           <div className="flex items-start justify-between gap-4 font-inter text-[clamp(8px,0.75vw,14px)] uppercase tracking-wide text-black">
             <span>{item.type}</span>

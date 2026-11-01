@@ -1,99 +1,66 @@
 {
   "projects": {
+    "salt-studio": {
+      "title": "salt studio.",
+      "client": "salt studio.",
+      "service": "Brand Creation",
+      "date": "2025",
+      "description": "Uma pitada pode fazer toda a diferença. O salt studio. foca-se na criação e produção de conteúdos, com especial foco na restauração. Do naming à estratégia de comunicação, a marca foi construída em torno de uma ideia: o sal como ingrediente capaz de transformar o resultado.",
+      "images": [
+        {
+          "src": "/images/design/projects/salt-studio/salt-studio_title.png",
+          "alt": "Salt Studio identity cover featuring food photography and the studio wordmark",
+          "text": "O nome Salt nasce da ideia de acrescentar às marcas a pitada que lhes falta. Esta metáfora orienta o posicionamento e o tom de comunicação do estúdio, dando origem à expressão «A pitada certa transforma marcas»."
+        }
+      ]
+    },
     "periferias": {
       "title": "PERIFERIAS FESTIVAL DE CINE(MA)",
       "client": "Periferias",
-      "service": "Editorial Design",
+      "service": "Visual Identity",
       "date": "2025",
-      "description": "A identidade Visual da 13ª do Festival Internacional de Cine(ma) de Marvão E/Y Valencia de Alcántara parte da ideia de que a periferia é algo vivo, crescente e em transformação. Em vez de ver estes lugares como margem sem vida, como tantas vezes são retratados nos discursos mais estereotipados, olhámos para eles como matéria viva, territórios em constante movimento, onde há cultura, força e criatividade. Através da textura qye se assemelha ao granito, que é um elemento comum entre Marvão e Valência de Alcántara, que simboliza o chão partilhado e a ligação entre margens que, apesar de periféricas, estão no centro de muitas outras histórias.",
+      "description": "Periferia, não como margem, mas como força em movimento. Na sua 13.ª edição, o Festival percorreu 15 localidades periféricas, entre Portugal e Espanha. A identidade visual nasce da geografia e das características destes territórios, traduzidas numa linguagem gráfica orgânica, expressiva e em constante transformação.",
       "images": [
-        {
-          "src": "/images/periferias-1.jpg",
-          "alt": "PERIFERIAS cover design",
-          "text": "A identidade visual da 13.ª edição do Festival Internacional de Cine(ma) de Marvão e Valência de Alcántara parte da ideia de que a periferia é algo vivo, crescente e em transformação."
-        },
-        {
-          "src": "/images/periferias-2.jpg",
-          "alt": "PERIFERIAS interior layout",
-          "text": "Em vez de ver estes lugares como margens sem vida, como tantas vezes são retratados nos discursos mais estereotipados, olhámos para eles como matéria viva: territórios em constante movimento, onde há cultura, força e criatividade."
-        },
-        {
-          "src": "/images/periferias-3.jpg",
-          "alt": "PERIFERIAS typography",
-          "text": "A textura, que evoca o granito comum a Marvão e Valência de Alcántara, simboliza o chão partilhado e a ligação entre margens que, apesar de periféricas, estão no centro de muitas outras histórias."
-        }
+        {"src": "/images/design/projects/periferias/periferias_title.png", "alt": "Periferias Festival visual identity cover", "text": "Periferia, não como margem, mas como força em movimento. Na sua 13.ª edição, o Festival percorreu 15 localidades periféricas, entre Portugal e Espanha."},
+        {"src": "/images/design/projects/periferias/periferias-2.png", "alt": "Periferias festival campaign poster and visual system", "text": "A identidade visual nasce da geografia e das características destes territórios, traduzidas numa linguagem gráfica orgânica, expressiva e em constante transformação."},
+        {"src": "/images/design/projects/periferias/periferias-3.png", "alt": "Periferias festival graphic textures and poster details", "text": "Formas, texturas e composições gráficas evocam os territórios que ligam Marvão e Valência de Alcántara."},
+        {"src": "/images/design/projects/periferias/periferias-4.png", "alt": "Periferias festival graphic identity applications", "text": "A identidade foi desenvolvida para se adaptar a diferentes formatos e suportes, da comunicação digital aos materiais físicos do festival."},
+        {"src": "/images/design/projects/periferias/periferias-5.png", "alt": "Periferias festival editorial and promotional materials", "text": "As formas e composições gráficas assumem novas configurações em cada aplicação, mantendo uma linguagem visual coesa e reconhecível."},
+        {"src": "/images/design/projects/periferias/periferias-6.png", "alt": "Periferias festival printed collateral and event materials", "text": "Uma identidade que ultrapassa o suporte gráfico e passa a fazer parte da experiência do festival."},
+        {"src": "/images/design/projects/periferias/periferias-7.png", "alt": "Periferias festival apparel and identity application", "text": "Uma linguagem visual orgânica e expressiva acompanha o festival nos seus diferentes momentos e suportes."},
+        {"src": "/images/design/projects/periferias/periferias-8.png", "alt": "Periferias festival campaign graphic", "text": "A identidade mantém-se reconhecível enquanto se transforma de aplicação para aplicação."}
       ]
     },
-    "tomas-mateus": {
-      "title": "TOMÁS MATEUS",
-      "client": "Tomás Mateus",
-      "service": "Website Design",
-      "date": "",
-      "description": "A modern website design for a creative professional. This project involved creating a comprehensive digital presence that showcases the client's work and expertise in a clean, professional manner. The website features a minimalist design approach with focus on user experience and mobile responsiveness.",
+    "kix-visuals": {
+      "title": "KIX VISUALS",
+      "client": "KIX Visuals",
+      "service": "Brand Creation",
+      "date": "2025",
+      "description": "KIX Visuals is a video production company that collaborates with brands and businesses to create audiovisual content. The identity was built around the idea of giving the studio a distinctive personality, combining custom lettering with a mascot that becomes part of the brand itself.",
       "images": [
-        {
-          "src": "/images/tomas-mateus-1.jpg",
-          "alt": "TOMÁS MATEUS homepage",
-          "text": "A modern website design for a creative professional."
-        },
-        {
-          "src": "/images/tomas-mateus-2.jpg",
-          "alt": "TOMÁS MATEUS portfolio",
-          "text": "The project creates a comprehensive digital presence to showcase the client's work and expertise in a clean, professional way."
-        },
-        {
-          "src": "/images/tomas-mateus-3.jpg",
-          "alt": "TOMÁS MATEUS mobile",
-          "text": "A minimalist approach keeps the experience clear across devices, with a focus on usability and mobile responsiveness."
-        }
+        {"src": "/images/design/projects/kix-visuals/kix-visuals_title.png", "alt": "KIX Visuals brand identity cover", "text": "KIX Visuals is a video production company that collaborates with brands and businesses to create audiovisual content. The identity gives the studio a distinctive personality."},
+        {"src": "/images/design/projects/kix-visuals/kix-visuals-2.png", "alt": "KIX Visuals custom wordmark and mascot", "text": "The custom KIX lettering forms the foundation of the visual identity. Its curves and distinctive cuts were explored to develop a mascot that lives within the logo and as a standalone character."},
+        {"src": "/images/design/projects/kix-visuals/kix-visuals-3.png", "alt": "KIX Visuals graphic shapes derived from the lettering", "text": "The mascot grows from the curves and cuts of the KIX letters, bringing the custom lettering to life."},
+        {"src": "/images/design/projects/kix-visuals/kix-visuals-4.png", "alt": "KIX Visuals brand graphic compositions", "text": "The same shapes are enlarged, cropped and rearranged into graphic compositions, extending the identity beyond the lettering."},
+        {"src": "/images/design/projects/kix-visuals/kix-visuals-5.png", "alt": "KIX Visuals audiovisual production work", "text": "The identity combines custom lettering with a character that gives the studio a distinctive personality."},
+        {"src": "/images/design/projects/kix-visuals/kix-visuals-6.png", "alt": "KIX Visuals branded apparel application", "text": "The mascot also works independently, carrying the identity across different applications."}
       ]
     },
-    "bloom-hive": {
-      "title": "BLOOM HIVE",
-      "client": "Bloom Hive",
-      "service": "Brand Identity",
-      "date": "",
-      "description": "Complete brand identity system for a creative agency. This comprehensive project included logo design, brand guidelines, business cards, letterhead, and digital assets. The brand identity reflects the agency's innovative approach and creative energy through bold typography and vibrant color schemes.",
+    "resonance": {
+      "title": "RESONANCE MUSIC LABEL",
+      "client": "Resonance Music Label",
+      "service": "Brand Creation",
+      "date": "2025",
+      "description": "Resonance Music Label nasce entre o clássico e o moderno. A identidade acompanha esse equilíbrio. Contida, mas instável. Tipografia livre, fora da grelha. Em adaptação constante. Um sistema que responde. E prolonga a música para além do som.",
       "images": [
-        {
-          "src": "/images/bloom-hive-1.jpg",
-          "alt": "BLOOM HIVE logo",
-          "text": "A complete brand identity system for a creative agency."
-        },
-        {
-          "src": "/images/bloom-hive-2.jpg",
-          "alt": "BLOOM HIVE business cards",
-          "text": "The identity includes logo design, brand guidelines, business cards, letterhead, and digital assets."
-        },
-        {
-          "src": "/images/bloom-hive-3.jpg",
-          "alt": "BLOOM HIVE brand guidelines",
-          "text": "Bold typography and vibrant color express the agency's innovative approach and creative energy."
-        }
-      ]
-    },
-    "joyn": {
-      "title": "JOYN",
-      "client": "Joyn",
-      "service": "Brand Identity",
-      "date": "",
-      "description": "Brand identity and visual system for a lifestyle brand. This project focused on creating a cohesive brand experience across all touchpoints, from packaging design to digital applications. The brand identity emphasizes simplicity, elegance, and modern aesthetics that resonate with the target audience.",
-      "images": [
-        {
-          "src": "/images/ljoyn-1.jpg",
-          "alt": "JOYN logo design",
-          "text": "A brand identity and visual system for a lifestyle brand."
-        },
-        {
-          "src": "/images/ljoyn-2.jpg",
-          "alt": "JOYN packaging",
-          "text": "The work builds a cohesive brand experience across packaging and other physical touchpoints."
-        },
-        {
-          "src": "/images/ljoyn-3.jpg",
-          "alt": "JOYN digital",
-          "text": "Simplicity and elegance carry the identity into digital applications and connect it with its audience."
-        }
+        {"src": "/images/design/projects/resonance/resonance_title.png", "alt": "Resonance Music Label identity cover", "text": "Resonance Music Label nasce entre o clássico e o moderno. A identidade acompanha esse equilíbrio: contida, mas instável."},
+        {"src": "/images/design/projects/resonance/resonance-2.png", "alt": "Resonance Music Label wordmark and typography", "text": "A identidade parte de uma tipografia serifada com uma composição livre, fora da grelha, onde as letras criam uma sensação de ressonância."},
+        {"src": "/images/design/projects/resonance/resonance-3.png", "alt": "Resonance Music Label typographic studies", "text": "A tipografia livre adapta-se constantemente, respondendo à música e prolongando-a para além do som."},
+        {"src": "/images/design/projects/resonance/resonance-4.png", "alt": "Resonance Music Label graphic system", "text": "Letras e formas relacionam-se para criar um sistema visual em adaptação constante."},
+        {"src": "/images/design/projects/resonance/resonance-5.png", "alt": "Resonance Music Label orange graphic application", "text": "A linguagem gráfica expande-se em composições que dão presença visual à música."},
+        {"src": "/images/design/projects/resonance/resonance-6.png", "alt": "Resonance Music Label music and identity applications", "text": "A identidade atravessa diferentes formatos, mantendo o equilíbrio entre o clássico e o contemporâneo."},
+        {"src": "/images/design/projects/resonance/resonance-7.png", "alt": "Resonance Music Label album artwork applications", "text": "Um sistema que responde à música e prolonga a sua presença para além do som."},
+        {"src": "/images/design/projects/resonance/resonance-8.png", "alt": "Resonance Music Label printed identity application", "text": "A identidade mantém-se flexível e reconhecível em cada aplicação."}
       ]
     }
   }

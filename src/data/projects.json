@@ -2,73 +2,47 @@
   "projects": [
     {
       "id": 0,
-      "slug": "periferias",
-      "title": "PERIFERIAS",
-      "type": "EDITORIAL",
-      "category": "editorial design",
+      "slug": "salt-studio",
+      "title": "SALT STUDIO.",
+      "type": "BRAND CREATION",
+      "category": "brand creation",
       "year": "2025",
-      "image": "/images/design/periferias.png",
-      "description": "Editorial design and publication layout",
-      "previewImages": [
-        "/images/periferias-1.jpg",
-        "/images/periferias-2.jpg",
-        "/images/periferias-3.jpg"
-      ]
+      "image": "/images/design/projects/salt-studio/salt-studio_title.png",
+      "description": "A pitada certa transforma marcas.",
+      "previewImages": ["/images/design/projects/salt-studio/salt-studio_title.png"]
     },
     {
       "id": 1,
-      "slug": "tomas-mateus",
-      "title": "TOMÁS MATEUS",
-      "type": "WEBSITE",
-      "category": "website design",
+      "slug": "periferias",
+      "title": "PERIFERIAS",
+      "type": "VISUAL IDENTITY",
+      "category": "visual identity",
       "year": "2025",
-      "image": "/images/design/tom.png",
-      "description": "A modern website design for a creative professional",
-      "previewImages": [
-        "/images/tomas-mateus-1.jpg",
-        "/images/tomas-mateus-2.jpg",
-        "/images/tomas-mateus-3.jpg"
-      ]
+      "image": "/images/design/projects/periferias/periferias_title.png",
+      "description": "A visual identity in motion, shaped by the territories and communities of the Periferias Festival.",
+      "previewImages": ["/images/design/projects/periferias/periferias_title.png"]
     },
     {
       "id": 2,
-      "slug": "resonance",
-      "title": "RESONANCE",
-      "type": "BRAND IDENTITY",
-      "category": "brand identity",
+      "slug": "kix-visuals",
+      "title": "KIX VISUALS",
+      "type": "BRAND CREATION",
+      "category": "brand creation",
       "year": "2025",
-      "image": "/images/design/resonance.png",
-      "description": "Brand identity and visual system"
+      "image": "/images/design/projects/kix-visuals/kix-visuals_title.png",
+      "description": "Custom lettering and a character give this video production studio a distinctive visual identity.",
+      "previewImages": ["/images/design/projects/kix-visuals/kix-visuals_title.png"]
     },
     {
       "id": 3,
-      "slug": "a",
-      "title": "A",
-      "type": "a",
-      "category": "a",
+      "slug": "resonance",
+      "title": "RESONANCE",
+      "type": "BRAND CREATION",
+      "category": "brand creation",
       "year": "2025",
-      "image": "/images/design/a.png",
-      "description": "Brand identity and visual system"
-    },
-    {
-      "id": 4,
-      "slug": "b",
-      "title": "B",
-      "type": "b",
-      "category": "b",
-      "year": "2025",
-      "image": "/images/design/b.png",
-      "description": "Brand identity and visual system"
-    },
-    {
-      "id": 5,
-      "slug": "c",
-      "title": "C",
-      "type": "c",
-      "category": "c",
-      "year": "2025",
-      "image": "/images/design/c.png",
-      "description": "Brand identity and visual system"
+      "image": "/images/design/projects/resonance/resonance_title.png",
+      "description": "A flexible identity for an alternative music label, balancing classical forms with contemporary sound.",
+      "previewImages": ["/images/design/projects/resonance/resonance_title.png"]
     }
   ]
 }

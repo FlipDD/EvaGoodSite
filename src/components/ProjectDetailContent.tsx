@@ -89,6 +89,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                 alt={image.alt}
                 width={800}
                 height={600}
+                sizes="(min-width: 768px) 66vw, 100vw"
+                quality={85}
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -148,6 +150,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                     alt={image.alt}
                     width={800}
                     height={600}
+                    sizes="(min-width: 768px) 66vw, 100vw"
+                    quality={85}
                     className="h-auto w-full object-cover"
                   />
                 </div>

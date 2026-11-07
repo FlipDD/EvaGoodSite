@@ -1,48 +1,11 @@
 {
   "projects": [
-    {
-      "id": 0,
-      "slug": "salt-studio",
-      "title": "SALT STUDIO.",
-      "type": "BRAND CREATION",
-      "category": "brand creation",
-      "year": "2025",
-      "image": "/images/design/projects/salt-studio/salt-studio_title.png",
-      "description": "A pitada certa transforma marcas.",
-      "previewImages": ["/images/design/projects/salt-studio/salt-studio_title.png"]
-    },
-    {
-      "id": 1,
-      "slug": "periferias",
-      "title": "PERIFERIAS",
-      "type": "VISUAL IDENTITY",
-      "category": "visual identity",
-      "year": "2025",
-      "image": "/images/design/projects/periferias/periferias_title.png",
-      "description": "A visual identity in motion, shaped by the territories and communities of the Periferias Festival.",
-      "previewImages": ["/images/design/projects/periferias/periferias_title.png"]
-    },
-    {
-      "id": 2,
-      "slug": "kix-visuals",
-      "title": "KIX VISUALS",
-      "type": "BRAND CREATION",
-      "category": "brand creation",
-      "year": "2025",
-      "image": "/images/design/projects/kix-visuals/kix-visuals_title.png",
-      "description": "Custom lettering and a character give this video production studio a distinctive visual identity.",
-      "previewImages": ["/images/design/projects/kix-visuals/kix-visuals_title.png"]
-    },
-    {
-      "id": 3,
-      "slug": "resonance",
-      "title": "RESONANCE",
-      "type": "BRAND CREATION",
-      "category": "brand creation",
-      "year": "2025",
-      "image": "/images/design/projects/resonance/resonance_title.png",
-      "description": "A flexible identity for an alternative music label, balancing classical forms with contemporary sound.",
-      "previewImages": ["/images/design/projects/resonance/resonance_title.png"]
-    }
+    { "id": 0, "slug": "salt-studio", "title": "SALT STUDIO.", "type": "BRAND CREATION", "category": "brand creation", "year": "2025", "image": "/images/design/saltstudio.jpg", "description": "A pitada certa transforma marcas.", "previewImages": ["/images/design/saltstudio.jpg"] },
+    { "id": 1, "slug": "periferias", "title": "PERIFERIAS", "type": "VISUAL IDENTITY", "category": "visual identity", "year": "2025", "image": "/images/design/Periferias.jpg", "description": "A visual identity in motion, shaped by the territories and communities of the Periferias Festival.", "previewImages": ["/images/design/Periferias.jpg"] },
+    { "id": 2, "slug": "kix-visuals", "title": "KIX VISUALS", "type": "BRAND CREATION", "category": "brand creation", "year": "2025", "image": "/images/design/kixvisuals.jpg", "description": "Custom lettering and a character give this video production studio a distinctive visual identity.", "previewImages": ["/images/design/kixvisuals.jpg"] },
+    { "id": 3, "slug": "resonance", "title": "RESONANCE", "type": "BRAND CREATION", "category": "brand creation", "year": "2025", "image": "/images/design/Resonance.jpg", "description": "A flexible identity for an alternative music label, balancing classical forms with contemporary sound.", "previewImages": ["/images/design/Resonance.jpg"] },
+    { "id": 4, "slug": "joyn", "title": "JOYN", "type": "BRAND CREATION", "category": "brand creation", "year": "2025", "image": "/images/design/JOYN.jpg", "description": "JOYN visual identity and brand applications.", "previewImages": ["/images/design/JOYN.jpg"] },
+    { "id": 5, "slug": "bloomhive", "title": "BLOOM HIVE", "type": "BRAND CREATION", "category": "brand creation", "year": "2025", "image": "/images/design/bloomhive.jpg", "description": "Bloom Hive visual identity and brand applications.", "previewImages": ["/images/design/bloomhive.jpg"] },
+    { "id": 6, "slug": "situacoes-delicadas", "title": "SITUAÇÕES DELICADAS", "type": "BRAND CREATION", "category": "brand creation", "year": "2025", "image": "/images/design/situações delicadas.jpg", "description": "Situações Delicadas visual identity and brand applications.", "previewImages": ["/images/design/situações delicadas.jpg"] }
   ]
 }

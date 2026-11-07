@@ -1,66 +1,112 @@
 {
   "projects": {
     "salt-studio": {
-      "title": "salt studio.",
-      "client": "salt studio.",
-      "service": "Brand Creation",
-      "date": "2025",
-      "description": "Uma pitada pode fazer toda a diferença. O salt studio. foca-se na criação e produção de conteúdos, com especial foco na restauração. Do naming à estratégia de comunicação, a marca foi construída em torno de uma ideia: o sal como ingrediente capaz de transformar o resultado.",
+      "title": "salt studio.", "client": "salt studio.", "service": "Brand Creation", "date": "2025",
+      "description": "O Salt Studio acrescenta \u00e0s marcas a pitada que lhes falta. Esta ideia orienta o posicionamento e o tom de comunica\u00e7\u00e3o do est\u00fadio.",
       "images": [
-        {
-          "src": "/images/design/projects/salt-studio/salt-studio_title.png",
-          "alt": "Salt Studio identity cover featuring food photography and the studio wordmark",
-          "text": "O nome Salt nasce da ideia de acrescentar às marcas a pitada que lhes falta. Esta metáfora orienta o posicionamento e o tom de comunicação do estúdio, dando origem à expressão «A pitada certa transforma marcas»."
-        }
+        { "src": "/images/design/projects/salt studio/saltstudio._1.jpg", "alt": "Salt Studio brand identity" },
+        { "src": "/images/design/projects/salt studio/saltstudio._2.jpg", "alt": "Salt Studio brand identity application" },
+        { "src": "/images/design/projects/salt studio/saltstudio._mockup_1.jpg", "alt": "Salt Studio packaging mockup" },
+        { "src": "/images/design/projects/salt studio/saltstudio._mockup_2.jpg", "alt": "Salt Studio brand mockup" },
+        { "src": "/images/design/projects/salt studio/saltstudio._mockup_3.jpg", "alt": "Salt Studio brand mockup" },
+        { "src": "/images/design/projects/salt studio/saltstudio._mockup_4.jpg", "alt": "Salt Studio brand mockup" },
+        { "src": "/images/design/projects/salt studio/saltstudio._mockup_5.jpg", "alt": "Salt Studio brand mockup" },
+        { "src": "/images/design/projects/salt studio/saltstudio._mockup_6.jpg", "alt": "Salt Studio brand mockup" },
+        { "src": "/images/design/projects/salt studio/saltstudio._mockup_7.jpg", "alt": "Salt Studio brand mockup" }
       ]
     },
     "periferias": {
-      "title": "PERIFERIAS FESTIVAL DE CINE(MA)",
-      "client": "Periferias",
-      "service": "Visual Identity",
-      "date": "2025",
-      "description": "Periferia, não como margem, mas como força em movimento. Na sua 13.ª edição, o Festival percorreu 15 localidades periféricas, entre Portugal e Espanha. A identidade visual nasce da geografia e das características destes territórios, traduzidas numa linguagem gráfica orgânica, expressiva e em constante transformação.",
+      "title": "PERIFERIAS FESTIVAL DE CINE(MA)", "client": "Periferias", "service": "Visual Identity", "date": "2025",
+      "description": "A identidade visual nasce da geografia e das caracter\u00edsticas dos territ\u00f3rios percorridos pelo Festival Periferias, traduzidas numa linguagem gr\u00e1fica org\u00e2nica e em constante transforma\u00e7\u00e3o.",
       "images": [
-        {"src": "/images/design/projects/periferias/periferias_title.png", "alt": "Periferias Festival visual identity cover", "text": "Periferia, não como margem, mas como força em movimento. Na sua 13.ª edição, o Festival percorreu 15 localidades periféricas, entre Portugal e Espanha."},
-        {"src": "/images/design/projects/periferias/periferias-2.png", "alt": "Periferias festival campaign poster and visual system", "text": "A identidade visual nasce da geografia e das características destes territórios, traduzidas numa linguagem gráfica orgânica, expressiva e em constante transformação."},
-        {"src": "/images/design/projects/periferias/periferias-3.png", "alt": "Periferias festival graphic textures and poster details", "text": "Formas, texturas e composições gráficas evocam os territórios que ligam Marvão e Valência de Alcántara."},
-        {"src": "/images/design/projects/periferias/periferias-4.png", "alt": "Periferias festival graphic identity applications", "text": "A identidade foi desenvolvida para se adaptar a diferentes formatos e suportes, da comunicação digital aos materiais físicos do festival."},
-        {"src": "/images/design/projects/periferias/periferias-5.png", "alt": "Periferias festival editorial and promotional materials", "text": "As formas e composições gráficas assumem novas configurações em cada aplicação, mantendo uma linguagem visual coesa e reconhecível."},
-        {"src": "/images/design/projects/periferias/periferias-6.png", "alt": "Periferias festival printed collateral and event materials", "text": "Uma identidade que ultrapassa o suporte gráfico e passa a fazer parte da experiência do festival."},
-        {"src": "/images/design/projects/periferias/periferias-7.png", "alt": "Periferias festival apparel and identity application", "text": "Uma linguagem visual orgânica e expressiva acompanha o festival nos seus diferentes momentos e suportes."},
-        {"src": "/images/design/projects/periferias/periferias-8.png", "alt": "Periferias festival campaign graphic", "text": "A identidade mantém-se reconhecível enquanto se transforma de aplicação para aplicação."}
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Inspo_3.jpg", "alt": "Periferias festival visual inspiration" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Inspo_4.jpg", "alt": "Periferias festival visual inspiration" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Mapa_5.jpg", "alt": "Map of the Periferias festival territory" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Mockup_6.jpg", "alt": "Periferias festival identity mockup" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Mockup_7.jpg", "alt": "Periferias festival identity mockup" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Mockup_8.jpg", "alt": "Periferias festival identity mockup" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Mockup_9.jpg", "alt": "Periferias festival identity mockup" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Outdoor_1.jpg", "alt": "Periferias festival outdoor campaign" },
+        { "src": "/images/design/projects/PERIFERIAS/Periferias_Outdoor_2.jpg", "alt": "Periferias festival outdoor campaign" }
       ]
     },
     "kix-visuals": {
-      "title": "KIX VISUALS",
-      "client": "KIX Visuals",
-      "service": "Brand Creation",
-      "date": "2025",
-      "description": "KIX Visuals is a video production company that collaborates with brands and businesses to create audiovisual content. The identity was built around the idea of giving the studio a distinctive personality, combining custom lettering with a mascot that becomes part of the brand itself.",
+      "title": "KIX VISUALS", "client": "KIX Visuals", "service": "Brand Creation", "date": "2025",
+      "description": "KIX Visuals is a video production company. Custom lettering and a mascot give the studio a distinctive personality across its visual identity.",
       "images": [
-        {"src": "/images/design/projects/kix-visuals/kix-visuals_title.png", "alt": "KIX Visuals brand identity cover", "text": "KIX Visuals is a video production company that collaborates with brands and businesses to create audiovisual content. The identity gives the studio a distinctive personality."},
-        {"src": "/images/design/projects/kix-visuals/kix-visuals-2.png", "alt": "KIX Visuals custom wordmark and mascot", "text": "The custom KIX lettering forms the foundation of the visual identity. Its curves and distinctive cuts were explored to develop a mascot that lives within the logo and as a standalone character."},
-        {"src": "/images/design/projects/kix-visuals/kix-visuals-3.png", "alt": "KIX Visuals graphic shapes derived from the lettering", "text": "The mascot grows from the curves and cuts of the KIX letters, bringing the custom lettering to life."},
-        {"src": "/images/design/projects/kix-visuals/kix-visuals-4.png", "alt": "KIX Visuals brand graphic compositions", "text": "The same shapes are enlarged, cropped and rearranged into graphic compositions, extending the identity beyond the lettering."},
-        {"src": "/images/design/projects/kix-visuals/kix-visuals-5.png", "alt": "KIX Visuals audiovisual production work", "text": "The identity combines custom lettering with a character that gives the studio a distinctive personality."},
-        {"src": "/images/design/projects/kix-visuals/kix-visuals-6.png", "alt": "KIX Visuals branded apparel application", "text": "The mascot also works independently, carrying the identity across different applications."}
+        { "src": "/images/design/projects/KIX/kix visuals_1.jpg", "alt": "KIX Visuals identity" },
+        { "src": "/images/design/projects/KIX/kix visuals_2.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_3.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_4.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_5.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_6.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_7.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_8.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_9.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/kix visuals_10.jpg", "alt": "KIX Visuals brand application" },
+        { "src": "/images/design/projects/KIX/Rectangle 185.jpg", "alt": "KIX Visuals brand application" }
       ]
     },
     "resonance": {
-      "title": "RESONANCE MUSIC LABEL",
-      "client": "Resonance Music Label",
-      "service": "Brand Creation",
-      "date": "2025",
-      "description": "Resonance Music Label nasce entre o clássico e o moderno. A identidade acompanha esse equilíbrio. Contida, mas instável. Tipografia livre, fora da grelha. Em adaptação constante. Um sistema que responde. E prolonga a música para além do som.",
+      "title": "RESONANCE MUSIC LABEL", "client": "Resonance Music Label", "service": "Brand Creation", "date": "2025",
+      "description": "Resonance Music Label nasce entre o cl\u00e1ssico e o moderno. A identidade combina uma tipografia livre com um sistema visual flex\u00edvel que prolonga a m\u00fasica para al\u00e9m do som.",
       "images": [
-        {"src": "/images/design/projects/resonance/resonance_title.png", "alt": "Resonance Music Label identity cover", "text": "Resonance Music Label nasce entre o clássico e o moderno. A identidade acompanha esse equilíbrio: contida, mas instável."},
-        {"src": "/images/design/projects/resonance/resonance-2.png", "alt": "Resonance Music Label wordmark and typography", "text": "A identidade parte de uma tipografia serifada com uma composição livre, fora da grelha, onde as letras criam uma sensação de ressonância."},
-        {"src": "/images/design/projects/resonance/resonance-3.png", "alt": "Resonance Music Label typographic studies", "text": "A tipografia livre adapta-se constantemente, respondendo à música e prolongando-a para além do som."},
-        {"src": "/images/design/projects/resonance/resonance-4.png", "alt": "Resonance Music Label graphic system", "text": "Letras e formas relacionam-se para criar um sistema visual em adaptação constante."},
-        {"src": "/images/design/projects/resonance/resonance-5.png", "alt": "Resonance Music Label orange graphic application", "text": "A linguagem gráfica expande-se em composições que dão presença visual à música."},
-        {"src": "/images/design/projects/resonance/resonance-6.png", "alt": "Resonance Music Label music and identity applications", "text": "A identidade atravessa diferentes formatos, mantendo o equilíbrio entre o clássico e o contemporâneo."},
-        {"src": "/images/design/projects/resonance/resonance-7.png", "alt": "Resonance Music Label album artwork applications", "text": "Um sistema que responde à música e prolonga a sua presença para além do som."},
-        {"src": "/images/design/projects/resonance/resonance-8.png", "alt": "Resonance Music Label printed identity application", "text": "A identidade mantém-se flexível e reconhecível em cada aplicação."}
+        { "src": "/images/design/projects/Resonance/Resonance_1.jpg", "alt": "Resonance Music Label identity" },
+        { "src": "/images/design/projects/Resonance/Resonance_2.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_3.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_4.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_5.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_6.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_7.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_8.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_9.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_10.jpg", "alt": "Resonance Music Label brand application" },
+        { "src": "/images/design/projects/Resonance/Resonance_11.jpg", "alt": "Resonance Music Label brand application" }
+      ]
+    },
+    "joyn": {
+      "title": "JOYN", "client": "JOYN", "service": "Brand Creation", "date": "2025",
+      "description": "JOYN visual identity and brand applications.",
+      "images": [
+        { "src": "/images/design/projects/JOYN/JOYN_1.jpg", "alt": "JOYN identity" },
+        { "src": "/images/design/projects/JOYN/JOYN_2.jpg", "alt": "JOYN brand application" },
+        { "src": "/images/design/projects/JOYN/JOYN_3.jpg", "alt": "JOYN brand application" },
+        { "src": "/images/design/projects/JOYN/JOYN_4.jpg", "alt": "JOYN brand application" },
+        { "src": "/images/design/projects/JOYN/JOYN_5.jpg", "alt": "JOYN brand application" },
+        { "src": "/images/design/projects/JOYN/JOYN_6.jpg", "alt": "JOYN brand application" },
+        { "src": "/images/design/projects/JOYN/JOYN_7.jpg", "alt": "JOYN brand application" }
+      ]
+    },
+    "bloomhive": {
+      "title": "BLOOM HIVE", "client": "Bloom Hive", "service": "Brand Creation", "date": "2025",
+      "description": "Bloom Hive visual identity and brand applications.",
+      "images": [
+        { "src": "/images/design/projects/BloomHive/bloom hive_1.jpg", "alt": "Bloom Hive identity" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_2.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_3.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_4.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_5.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_6.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_7.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_8.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_9.jpg", "alt": "Bloom Hive brand application" },
+        { "src": "/images/design/projects/BloomHive/bloom hive_10.jpg", "alt": "Bloom Hive brand application" }
+      ]
+    },
+    "situacoes-delicadas": {
+      "title": "SITUA\u00c7\u00d5ES DELICADAS", "client": "Situa\u00e7\u00f5es Delicadas", "service": "Brand Creation", "date": "2025",
+      "description": "Identidade visual e aplica\u00e7\u00f5es da marca Situa\u00e7\u00f5es Delicadas.",
+      "images": [
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_1.jpg", "alt": "Situa\u00e7\u00f5es Delicadas identity" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_2.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_3.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_4.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_5.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_6.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_7.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_8.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_9.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" },
+        { "src": "/images/design/projects/situac\u0327o\u0303es delicadas/situa\u00e7\u00f5es delicadas_10.jpg", "alt": "Situa\u00e7\u00f5es Delicadas brand application" }
       ]
     }
   }

@@ -96,9 +96,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         ))}
 
         <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-          {project.client && <p>Client: {project.client}</p>}
-          {project.service && <p>Service: {project.service}</p>}
-          {project.date && <p>Date: {project.date}</p>}
+          {project.client && <p><b>Client:</b> {project.client}</p>}
+          {project.service && <p><b>Service:</b> {project.service}</p>}
+          {project.date && <p><b>Date:</b> {project.date}</p>}
         </div>
       </div>
 
@@ -122,17 +122,17 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           <div className="mt-8 shrink-0 space-y-1">
             {project.client && (
               <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-                Client: {project.client}
+                <b>Client:</b> {project.client}
               </p>
             )}
             {project.service && (
               <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-                Service: {project.service}
+                <b>Service:</b> {project.service}
               </p>
             )}
             {project.date && (
               <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-                Date: {project.date}
+                <b>Date:</b> {project.date}
               </p>
             )}
           </div>

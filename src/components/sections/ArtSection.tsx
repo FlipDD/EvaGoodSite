@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect, useCallback } from 'react';
+import { useRef, useEffect, useCallback, useState } from 'react';
 import { ArtPiece } from '@/types/art';
 import artData from '@/data/art.json';
 
@@ -18,6 +18,17 @@ export function ArtSection() {
   const animationFrameRef = useRef<number | undefined>(undefined);
   const autoScrollTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const isAutoScrollingRef = useRef(false);
+  const isSliderOpenRef = useRef(false);
+  const [activeSlide, setActiveSlide] = useState<number | null>(null);
+  const [zoomScale, setZoomScale] = useState(1);
+  const [zoomOffset, setZoomOffset] = useState({ x: 0, y: 0 });
+  const zoomScaleRef = useRef(1);
+  const isPinchingRef = useRef(false);
+  const pinchStartDistanceRef = useRef(0);
+  const pinchStartScaleRef = useRef(1);
+  const lastTapTimeRef = useRef(0);
+  const panStartRef = useRef<{ x: number; y: number; offsetX: number; offsetY: number } | null>(null);
+  const sliderImageRef = useRef<HTMLImageElement>(null);
 
   const stopAutoScroll = useCallback(() => {
     if (autoScrollTimeoutRef.current) {
@@ -33,6 +44,7 @@ export function ArtSection() {
     if (
       !isVisibleRef.current ||
       isDraggingRef.current ||
+      isSliderOpenRef.current ||
       isAutoScrollingRef.current
     ) {
       return;
@@ -167,6 +179,112 @@ export function ArtSection() {
     }
   };
 
+  const openSlider = (index: number) => {
+    stopAutoScroll();
+    isSliderOpenRef.current = true;
+    setActiveSlide(index);
+  };
+
+  const closeSlider = useCallback(() => {
+    isSliderOpenRef.current = false;
+    setActiveSlide(null);
+    if (isVisibleRef.current) resetAutoScrollTimer();
+  }, [resetAutoScrollTimer]);
+
+  const moveSlide = useCallback((direction: -1 | 1) => {
+    setActiveSlide((current) => {
+      if (current === null) return current;
+      return (current + direction + artPieces.length) % artPieces.length;
+    });
+  }, []);
+
+  const setZoom = useCallback((scale: number) => {
+    const boundedScale = Math.min(4, Math.max(1, scale));
+    zoomScaleRef.current = boundedScale;
+    setZoomScale(boundedScale);
+    if (boundedScale === 1) setZoomOffset({ x: 0, y: 0 });
+  }, []);
+
+  const handleSliderImageTouchStart = (event: React.TouchEvent<HTMLImageElement>) => {
+    if (event.touches.length > 1) {
+      const [first, second] = Array.from(event.touches);
+      pinchStartDistanceRef.current = Math.hypot(
+        second.clientX - first.clientX,
+        second.clientY - first.clientY
+      );
+      pinchStartScaleRef.current = zoomScaleRef.current;
+      isPinchingRef.current = true;
+      return;
+    }
+
+    const touch = event.touches[0];
+    panStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      offsetX: zoomOffset.x,
+      offsetY: zoomOffset.y,
+    };
+  };
+
+  const handleSliderImageTouchMove = (event: React.TouchEvent<HTMLImageElement>) => {
+    if (event.touches.length > 1 && pinchStartDistanceRef.current > 0) {
+      event.preventDefault();
+      const [first, second] = Array.from(event.touches);
+      const distance = Math.hypot(
+        second.clientX - first.clientX,
+        second.clientY - first.clientY
+      );
+      setZoom(pinchStartScaleRef.current * (distance / pinchStartDistanceRef.current));
+      return;
+    }
+
+    if (zoomScaleRef.current <= 1 || !panStartRef.current || !sliderImageRef.current) return;
+    const touch = event.touches[0];
+    const bounds = sliderImageRef.current.getBoundingClientRect();
+    const maxX = Math.max(0, (bounds.width - window.innerWidth * 0.82) / 2);
+    const maxY = Math.max(0, (bounds.height - window.innerHeight * 0.82) / 2);
+    const offsetX = panStartRef.current.offsetX + touch.clientX - panStartRef.current.x;
+    const offsetY = panStartRef.current.offsetY + touch.clientY - panStartRef.current.y;
+    setZoomOffset({
+      x: Math.min(maxX, Math.max(-maxX, offsetX)),
+      y: Math.min(maxY, Math.max(-maxY, offsetY)),
+    });
+  };
+
+  const handleSliderImageTouchEnd = () => {
+    if (isPinchingRef.current) return;
+    if (zoomScaleRef.current > 1) return;
+
+    const now = Date.now();
+    if (now - lastTapTimeRef.current < 320) {
+      lastTapTimeRef.current = 0;
+      setZoom(2.5);
+    } else {
+      lastTapTimeRef.current = now;
+    }
+  };
+
+  useEffect(() => {
+    if (activeSlide === null) return;
+
+    zoomScaleRef.current = 1;
+    setZoomScale(1);
+    setZoomOffset({ x: 0, y: 0 });
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeSlider();
+      if (event.key === 'ArrowLeft') moveSlide(-1);
+      if (event.key === 'ArrowRight') moveSlide(1);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeSlide, closeSlider, moveSlide]);
+
   return (
     <section
       ref={sectionRef}
@@ -187,18 +305,32 @@ export function ArtSection() {
           touchAction: 'pan-y',
         }}
       >
-        {artPieces.map((piece) => (
+        {artPieces.map((piece, index) => (
           <div
             key={piece.id}
             className="flex h-full min-h-0 w-fit flex-shrink-0 flex-col"
           >
             <div className="flex min-h-0 flex-1 items-center justify-center">
+              <button
+                type="button"
+                onClick={() => openSlider(index)}
+                aria-label={`Open ${piece.title} in the image slider`}
+                className="block h-full max-w-full cursor-zoom-in md:hidden"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={piece.image}
+                  alt={piece.title}
+                  draggable={false}
+                  className="block max-h-full w-auto max-w-none rounded-lg object-contain"
+                />
+              </button>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={piece.image}
                 alt={piece.title}
                 draggable={false}
-                className="block max-h-full w-auto max-w-none rounded-lg object-contain"
+                className="hidden max-h-full w-auto max-w-none rounded-lg object-contain md:block"
               />
             </div>
 
@@ -213,6 +345,91 @@ export function ArtSection() {
           </div>
         ))}
       </div>
+
+      {activeSlide !== null && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-md md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${artPieces[activeSlide].title} image slider`}
+          onClick={closeSlider}
+          onTouchStart={(event) => {
+            startXRef.current = event.touches[0].clientX;
+          }}
+          onTouchEnd={(event) => {
+            if (isPinchingRef.current) {
+              isPinchingRef.current = false;
+              pinchStartDistanceRef.current = 0;
+              return;
+            }
+            if (zoomScaleRef.current > 1) return;
+            const deltaX = event.changedTouches[0].clientX - startXRef.current;
+            if (Math.abs(deltaX) > 48) moveSlide(deltaX < 0 ? 1 : -1);
+          }}
+          style={{ touchAction: 'pan-y' }}
+        >
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              closeSlider();
+            }}
+            aria-label="Close image slider"
+            className="absolute right-4 top-4 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/70 text-3xl font-light leading-none text-white shadow-lg"
+          >
+            ×
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              moveSlide(-1);
+            }}
+            aria-label="Previous artwork"
+            className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-3xl text-white"
+          >
+            ‹
+          </button>
+
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={artPieces[activeSlide].image}
+            alt={artPieces[activeSlide].title}
+            ref={sliderImageRef}
+            className="max-h-[82dvh] max-w-[82vw] select-none object-contain"
+            draggable={false}
+            onTouchStart={handleSliderImageTouchStart}
+            onTouchMove={handleSliderImageTouchMove}
+            onTouchEnd={handleSliderImageTouchEnd}
+            onClick={(event) => event.stopPropagation()}
+            onDoubleClick={() => setZoom(zoomScaleRef.current > 1 ? 1 : 2.5)}
+            style={{
+              transform: `translate(${zoomOffset.x}px, ${zoomOffset.y}px) scale(${zoomScale})`,
+              transformOrigin: 'center',
+              transition: isPinchingRef.current ? 'none' : 'transform 120ms ease-out',
+              touchAction: 'none',
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              moveSlide(1);
+            }}
+            aria-label="Next artwork"
+            className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-3xl text-white"
+          >
+            ›
+          </button>
+
+          <p className="absolute bottom-5 left-0 right-0 text-center font-inter text-sm text-white">
+            {artPieces[activeSlide].title} · {activeSlide + 1} / {artPieces.length}
+            <span className="ml-2 text-white/70">{zoomScale > 1 ? 'Pinch to zoom · drag to move' : 'Pinch or double-tap to zoom'}</span>
+          </p>
+        </div>
+      )}
 
       <style jsx>{`
         .scrollbar-hide::-webkit-scrollbar {

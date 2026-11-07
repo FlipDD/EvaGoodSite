@@ -9,11 +9,22 @@ export interface ProjectDetails {
   service: string;
   date: string;
   description: string;
+  texts?: string[];
   images: {
     src: string;
     alt: string;
     text?: string;
+    textIndex?: number;
   }[];
+}
+
+function getImageText(project: ProjectDetails, imageIndex: number) {
+  const image = project.images[imageIndex];
+  if (typeof image?.textIndex === 'number') {
+    return project.texts?.[image.textIndex] || image.text || project.description;
+  }
+
+  return image?.text || project.description;
 }
 
 export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
@@ -53,6 +64,15 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   useEffect(() => {
     if (activeImage === displayedImage) return;
 
+    const currentText = getImageText(project, displayedImage);
+    const nextText = getImageText(project, activeImage);
+
+    if (currentText === nextText) {
+      setDisplayedImage(activeImage);
+      setTextVisible(true);
+      return;
+    }
+
     setTextVisible(false);
     const timeout = window.setTimeout(() => {
       setDisplayedImage(activeImage);
@@ -62,7 +82,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
     return () => window.clearTimeout(timeout);
   }, [activeImage, displayedImage]);
 
-  const bodyText = project.images[displayedImage]?.text || project.description;
+  const bodyText = getImageText(project, displayedImage);
 
   return (
     <>
@@ -78,9 +98,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-8 md:hidden">
         {project.images.map((image, index) => (
           <section key={image.src} className="space-y-4">
-            {(image.text || (index === 0 && project.description)) && (
+            {(image.text || typeof image.textIndex === 'number' || (index === 0 && project.description)) && (
               <p className="font-inter text-base leading-relaxed text-left sm:text-lg" style={{ color: '#180F2A' }}>
-                {image.text || project.description}
+                {getImageText(project, index)}
               </p>
             )}
             <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">

@@ -133,6 +133,18 @@ body {
   animation: cloud-drift-two 42s ease-in-out infinite alternate;
 }
 
+.landing-gradient::before {
+  background:
+    radial-gradient(ellipse 36% 29% at 90% 13%, rgba(104, 207, 194, 0.26), transparent 90%),
+    radial-gradient(ellipse 42% 34% at 96% 86%, rgba(226, 181, 224, 0.3), transparent 90%);
+}
+
+.landing-gradient::after {
+  background:
+    radial-gradient(ellipse 34% 26% at 85% 49%, rgba(205, 235, 157, 0.2), transparent 92%),
+    radial-gradient(ellipse 28% 24% at 100% 70%, rgba(226, 181, 224, 0.18), transparent 92%);
+}
+
 @keyframes cloud-drift-one {
   0% { transform: translate3d(-8%, -5%, 0) scale(1); }
   50% { transform: translate3d(6%, 5%, 0) scale(1.14); }

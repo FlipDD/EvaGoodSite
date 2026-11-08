@@ -8,6 +8,17 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 
 const artPieces: ArtPiece[] = artData.pieces;
 
+function getArtLoopWidth(container: HTMLElement) {
+  const loopStart = container.querySelector<HTMLElement>('[data-loop-start]');
+  if (!loopStart) return 0;
+  return loopStart.getBoundingClientRect().left - container.getBoundingClientRect().left + container.scrollLeft;
+}
+
+function normalizeArtLoopPosition(position: number, loopWidth: number) {
+  if (loopWidth <= 0) return position;
+  return ((position % loopWidth) + loopWidth) % loopWidth;
+}
+
 export function ArtSection() {
   const { locale } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
@@ -54,11 +65,6 @@ export function ArtSection() {
     }
 
     isAutoScrollingRef.current = true;
-    let scrollPosition = scrollContainerRef.current?.scrollLeft || 0;
-    const maxScroll = scrollContainerRef.current?.scrollWidth
-      ? scrollContainerRef.current.scrollWidth - scrollContainerRef.current.clientWidth
-      : 0;
-
     const autoScroll = () => {
       if (
         !scrollContainerRef.current ||
@@ -69,13 +75,9 @@ export function ArtSection() {
         return;
       }
 
-      scrollPosition += 0.5;
-
-      if (scrollPosition >= maxScroll) {
-        scrollPosition = 0;
-      }
-
-      scrollContainerRef.current.scrollLeft = scrollPosition;
+      const container = scrollContainerRef.current;
+      const loopWidth = getArtLoopWidth(container);
+      container.scrollLeft = normalizeArtLoopPosition(container.scrollLeft + 0.5, loopWidth);
       animationFrameRef.current = requestAnimationFrame(autoScroll);
     };
 
@@ -99,16 +101,20 @@ export function ArtSection() {
     e.preventDefault();
     stopAutoScroll();
     isDraggingRef.current = true;
-    startXRef.current = e.pageX - scrollContainerRef.current.offsetLeft;
-    scrollLeftRef.current = scrollContainerRef.current.scrollLeft;
+    let lastX = e.pageX - scrollContainerRef.current.offsetLeft;
 
     const handleMouseMove = (moveEvent: MouseEvent) => {
       if (!scrollContainerRef.current || !isDraggingRef.current) return;
       moveEvent.preventDefault();
 
       const x = moveEvent.pageX - scrollContainerRef.current.offsetLeft;
-      const walk = x - startXRef.current;
-      scrollContainerRef.current.scrollLeft = scrollLeftRef.current - walk;
+      const walk = x - lastX;
+      lastX = x;
+      const loopWidth = getArtLoopWidth(scrollContainerRef.current);
+      scrollContainerRef.current.scrollLeft = normalizeArtLoopPosition(
+        scrollContainerRef.current.scrollLeft - walk,
+        loopWidth
+      );
     };
 
     const handleMouseUp = () => {
@@ -150,19 +156,28 @@ export function ArtSection() {
     };
   }, [resetAutoScrollTimer, stopAutoScroll]);
 
+  const handleLoopScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const loopWidth = getArtLoopWidth(container);
+    const nextPosition = normalizeArtLoopPosition(container.scrollLeft, loopWidth);
+    if (Math.abs(nextPosition - container.scrollLeft) > 1) container.scrollLeft = nextPosition;
+  };
+
   const handleTouchStart = (e: React.TouchEvent) => {
     if (!scrollContainerRef.current) return;
     stopAutoScroll();
-    startXRef.current = e.touches[0].pageX - scrollContainerRef.current.offsetLeft;
-    startYRef.current = e.touches[0].pageY;
+    startXRef.current = e.touches[0].clientX;
+    startYRef.current = e.touches[0].clientY;
     touchDirectionRef.current = null;
     scrollLeftRef.current = scrollContainerRef.current.scrollLeft;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (!scrollContainerRef.current) return;
-    const deltaX = e.touches[0].pageX - startXRef.current - scrollContainerRef.current.offsetLeft;
-    const deltaY = e.touches[0].pageY - startYRef.current;
+    const touch = e.touches[0];
+    const deltaX = touch.clientX - startXRef.current;
+    const deltaY = touch.clientY - startYRef.current;
 
     if (!touchDirectionRef.current && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 8) {
       touchDirectionRef.current = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
@@ -171,7 +186,12 @@ export function ArtSection() {
 
     if (touchDirectionRef.current !== 'horizontal' || !isDraggingRef.current) return;
     e.preventDefault();
-    scrollContainerRef.current.scrollLeft = scrollLeftRef.current - deltaX;
+    const loopWidth = getArtLoopWidth(scrollContainerRef.current);
+    const nextPosition = normalizeArtLoopPosition(scrollLeftRef.current - deltaX, loopWidth);
+    scrollContainerRef.current.scrollLeft = nextPosition;
+    startXRef.current = touch.clientX;
+    startYRef.current = touch.clientY;
+    scrollLeftRef.current = nextPosition;
   };
 
   const handleTouchEnd = () => {
@@ -297,6 +317,7 @@ export function ArtSection() {
       <div
         ref={scrollContainerRef}
         className="flex min-h-0 flex-1 items-stretch gap-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
+        onScroll={handleLoopScroll}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
@@ -308,50 +329,64 @@ export function ArtSection() {
           touchAction: 'pan-y',
         }}
       >
-        {artPieces.map((piece, index) => (
-          <ScrollReveal
-            key={piece.id}
-            className="flex h-full min-h-0 w-fit flex-shrink-0 flex-col"
-            delay={Math.min(index * 75, 300)}
-          >
-            <div className="flex min-h-0 flex-1 items-center justify-center">
-              <button
-                type="button"
-                onClick={() => openSlider(index)}
-                aria-label={locale === 'pt' ? `Abrir ${piece.title} na galeria` : `Open ${piece.title} in the image slider`}
-                className="block h-full max-w-full cursor-zoom-in md:hidden"
+        {[0, 1].flatMap((cycle) => artPieces.map((piece, index) => {
+          const isClone = cycle > 0;
+          return (
+            <div
+              key={`${piece.id}-${cycle}`}
+              data-loop-start={cycle === 1 && index === 0 ? '' : undefined}
+              aria-hidden={isClone || undefined}
+              className="flex h-full min-h-0 w-fit flex-shrink-0"
+            >
+              <ScrollReveal
+                className="flex h-full min-h-0 w-fit flex-shrink-0 flex-col"
+                delay={isClone ? 0 : Math.min(index * 75, 300)}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={piece.image}
-                  alt={piece.title}
-                  draggable={false}
-                  loading="lazy"
-                  decoding="async"
-                  className="block max-h-full w-auto max-w-none rounded-lg object-contain"
-                />
-              </button>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={piece.image}
-                alt={piece.title}
-                draggable={false}
-                loading="lazy"
-                decoding="async"
-                className="hidden max-h-full w-auto max-w-none rounded-lg object-contain md:block"
-              />
-            </div>
+                <div className="flex min-h-0 flex-1 items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={() => openSlider(index)}
+                    tabIndex={isClone ? -1 : undefined}
+                    aria-label={locale === 'pt' ? `Abrir ${piece.title} na galeria` : `Open ${piece.title} in the image slider`}
+                    className="block h-full max-w-full cursor-zoom-in md:hidden"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={piece.image}
+                      alt={piece.title}
+                      width={piece.imageWidth}
+                      height={piece.imageHeight}
+                      draggable={false}
+                      loading="lazy"
+                      decoding="async"
+                      className="block max-h-full w-auto max-w-none rounded-lg object-contain"
+                    />
+                  </button>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={piece.image}
+                    alt={piece.title}
+                    width={piece.imageWidth}
+                    height={piece.imageHeight}
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    className="hidden max-h-full w-auto max-w-none rounded-lg object-contain md:block"
+                  />
+                </div>
 
-            <div className="mt-2 shrink-0 space-y-1">
-              <h3 className="text-lg font-bold font-inter" style={{ color: '#73168C' }}>
-                {piece.title}
-              </h3>
-              <p className="text-sm font-inter" style={{ color: '#73168C' }}>
-                {piece.medium}, {piece.dimensions}, {piece.year}
-              </p>
+                <div className="mt-2 shrink-0 space-y-1">
+                  <h3 className="text-lg font-bold font-inter" style={{ color: '#73168C' }}>
+                    {piece.title}
+                  </h3>
+                  <p className="text-sm font-inter" style={{ color: '#73168C' }}>
+                    {piece.medium}, {piece.dimensions}, {piece.year}
+                  </p>
+                </div>
+              </ScrollReveal>
             </div>
-          </ScrollReveal>
-        ))}
+          );
+        }))}
       </div>
 
       {activeSlide !== null && (

@@ -6,7 +6,9 @@
       "medium": "Digital",
       "dimensions": "24×12",
       "year": "2026",
-      "image": "/images/art/girlygurl.png"
+      "image": "/images/art/girlygurl.png",
+      "imageWidth": 489,
+      "imageHeight": 695
     },
     {
       "id": 2,
@@ -14,7 +16,9 @@
       "medium": "Digital",
       "dimensions": "24×128",
       "year": "2025",
-      "image": "/images/art/drake.png"
+      "image": "/images/art/drake.png",
+      "imageWidth": 1958,
+      "imageHeight": 696
     }
   ]
 }

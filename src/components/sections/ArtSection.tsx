@@ -4,6 +4,7 @@ import { useRef, useEffect, useCallback, useState } from 'react';
 import { ArtPiece } from '@/types/art';
 import artData from '@/data/art.json';
 import { useLocale } from '@/lib/locale';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 const artPieces: ArtPiece[] = artData.pieces;
 
@@ -308,9 +309,10 @@ export function ArtSection() {
         }}
       >
         {artPieces.map((piece, index) => (
-          <div
+          <ScrollReveal
             key={piece.id}
             className="flex h-full min-h-0 w-fit flex-shrink-0 flex-col"
+            delay={Math.min(index * 75, 300)}
           >
             <div className="flex min-h-0 flex-1 items-center justify-center">
               <button
@@ -344,13 +346,13 @@ export function ArtSection() {
                 {piece.medium}, {piece.dimensions}, {piece.year}
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         ))}
       </div>
 
       {activeSlide !== null && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-md md:hidden"
+          className="gallery-dialog-enter fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-md md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label={locale === 'pt' ? `Galeria de ${artPieces[activeSlide].title}` : `${artPieces[activeSlide].title} image slider`}

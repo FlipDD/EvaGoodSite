@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { projects } from '@/lib/projects';
 import type { Project } from '@/types/project';
 import { useLocale } from '@/lib/locale';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 const GALLERY_GAP = 'clamp(8px, 1vw, 20px)';
 const DESIGN_GRID_SCROLL_KEY = 'design-grid-scroll-top';
@@ -84,9 +85,9 @@ export function DesignSection() {
         style={{ columnGap: GALLERY_GAP, rowGap: GALLERY_GAP }}
       >
         {projects.map((item) => (
-          <div key={item.id} className="w-full">
+          <ScrollReveal key={item.id} className="w-full" delay={Math.min((item.id % 4) * 70, 210)}>
             <DesignGridTile item={item} locale={locale} onSelect={handleClick} />
-          </div>
+          </ScrollReveal>
         ))}
       </div>
     </section>

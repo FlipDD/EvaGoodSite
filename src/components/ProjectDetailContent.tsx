@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from '@/lib/locale';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export interface ProjectDetails {
   title: string;
@@ -98,7 +99,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
   return (
     <>
-      <div className="px-5 pb-6 pt-6 sm:px-8 md:hidden">
+      <ScrollReveal className="px-5 pb-6 pt-6 sm:px-8 md:hidden">
         <h1
           className="font-inter text-4xl font-bold leading-tight sm:text-5xl"
           style={{ color: '#180F2A' }}
@@ -107,11 +108,11 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
             <span className="block" key={`${line}-${index}`}>{line}</span>
           ))}
         </h1>
-      </div>
+      </ScrollReveal>
 
       <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-8 md:hidden">
         {localizedProject.images.map((image, index) => (
-          <section key={image.src} className="space-y-4">
+          <ScrollReveal key={image.src} className="space-y-4" delay={Math.min((index % 4) * 70, 210)}>
             {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (
               <p className="font-inter text-base leading-relaxed text-left sm:text-lg" style={{ color: '#180F2A' }}>
                 {getImageText(localizedProject, index)}
@@ -128,7 +129,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                 className="h-auto w-full object-cover"
               />
             </div>
-          </section>
+          </ScrollReveal>
         ))}
 
         <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
@@ -138,7 +139,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </div>
       </div>
 
-      <div className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
+      <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
         <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pb-4">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
@@ -184,8 +185,12 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
           <div className="space-y-5 p-4 sm:space-y-8 sm:p-8">
             {(localizedProject.imageRows ?? localizedProject.images.map((_, index) => [index])).map((row, rowIndex) => (
-              <div
+              <ScrollReveal
                 key={`row-${rowIndex}`}
+                className="w-full"
+                delay={Math.min((rowIndex % 3) * 70, 140)}
+              >
+              <div
                 className="grid gap-3 sm:gap-5"
                 style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
               >
@@ -194,7 +199,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                   if (!image) return null;
                   return (
                     <div key={image.src} className="w-full" data-image-index={index}>
-                      <div className="overflow-hidden rounded-lg bg-gray-200">
+                      <div className="group overflow-hidden rounded-lg bg-gray-200">
                         <Image
                           src={image.src}
                           alt={image.alt}
@@ -206,17 +211,18 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                               ? '(min-width: 768px) 33vw, 50vw'
                               : '(min-width: 768px) 22vw, 33vw'}
                           quality={85}
-                          className="h-auto w-full object-cover"
+                          className="h-auto w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] motion-reduce:transform-none"
                         />
                       </div>
                     </div>
                   );
                 })}
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </>
   );
 }

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { useLocale } from '@/lib/locale';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export function ContactSection() {
   const { locale } = useLocale();
@@ -13,7 +14,7 @@ export function ContactSection() {
           'radial-gradient(ellipse 55% 65% at 100% 0%, rgba(180, 237, 128, 0.9) 0%, rgba(180, 237, 128, 0) 100%), radial-gradient(ellipse 58% 78% at 0% 4%, rgba(226, 181, 224, 0.8) 0%, rgba(226, 181, 224, 0) 100%), radial-gradient(ellipse 67% 60% at 90% 100%, rgba(144, 225, 202, 0.76) 0%, rgba(144, 225, 202, 0) 100%)',
       }}
     >
-      <div className="flex w-full flex-col items-center gap-6 sm:gap-8 lg:flex-row">
+      <ScrollReveal className="flex w-full flex-col items-center gap-6 sm:gap-8 lg:flex-row">
         <div className="w-full lg:w-2/5">
           <div className="mx-auto aspect-square w-full max-w-[35dvh] rounded-lg bg-gray-300 lg:mx-0 lg:aspect-[4/5] lg:max-h-[70dvh] lg:max-w-none" />
         </div>
@@ -71,7 +72,7 @@ export function ContactSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
 
       <div className="absolute bottom-4 right-4 w-32 h-32 pointer-events-none">
         <Image

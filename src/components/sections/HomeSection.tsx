@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export function HomeSection() {
   const pupilRef = useRef<SVGPathElement>(null);
@@ -34,6 +35,7 @@ export function HomeSection() {
       className="relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
       <div className="absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] right-0 h-[60%] w-[88%] sm:bottom-0 sm:h-[70%] sm:w-[70%]">
+        <ScrollReveal className="h-full w-full">
         <div className="relative w-full h-full">
           <Image
             src="/images/yeyeolho-base.svg"
@@ -63,6 +65,7 @@ export function HomeSection() {
             />
           </svg>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

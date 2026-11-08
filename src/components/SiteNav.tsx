@@ -127,7 +127,7 @@ function NavSquareLink({
       href={`/#${section}`}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn flex h-12 w-12 items-center justify-center rounded-2xl transition-colors duration-200 ${
+      className={`nav-square-btn flex h-12 w-12 items-center justify-center rounded-2xl transition-[color,background-color,transform,box-shadow] duration-300 ease-out hover:scale-110 hover:shadow-lg focus-visible:scale-110 focus-visible:shadow-lg motion-reduce:transform-none ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >

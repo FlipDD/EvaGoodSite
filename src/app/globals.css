@@ -179,18 +179,18 @@ body {
 }
 
 .nav-square-btn-active {
-  background-color: #73168c;
-  color: #eeede4;
+  background-color: #dda2ec;
+  color: #000000;
 }
 
 .nav-square-btn-inactive {
-  background-color: #e8e6dc;
-  color: #c8c4b8;
+  background-color: transparent;
+  color: #000000;
 }
 
 .nav-square-btn-inactive:hover {
-  background-color: #dedcd2;
-  color: #73168c;
+  background-color: transparent;
+  color: #000000;
 }
 
 @media (hover: none) {

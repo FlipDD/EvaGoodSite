@@ -83,13 +83,18 @@ function NavSquareButton({
   label,
   icon,
   isActive,
+  rotateLeft,
   onClick,
 }: {
   label: string;
   icon: React.ReactNode;
   isActive: boolean;
+  rotateLeft: boolean;
   onClick: () => void;
 }) {
+  const rotationClass = rotateLeft
+    ? 'group-hover:-rotate-[10deg] group-focus-visible:-rotate-[10deg]'
+    : 'group-hover:rotate-[10deg] group-focus-visible:rotate-[10deg]';
   return (
     <button
       type="button"
@@ -100,7 +105,9 @@ function NavSquareButton({
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
-      <span className="scale-125">{icon}</span>
+      <span className={`scale-125 transition-transform duration-300 ease-out ${rotationClass} motion-reduce:transition-none`}>
+        {icon}
+      </span>
       <span
         aria-hidden
         className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 scale-95 whitespace-nowrap rounded-lg bg-[#1B102B] px-3 py-2 font-inter text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none sm:bottom-auto sm:left-full sm:top-[calc(50%_-_1rem)] sm:mb-0 sm:ml-3 sm:translate-x-0 sm:translate-y-1 sm:group-hover:translate-y-0 sm:group-focus-visible:translate-y-0"
@@ -116,22 +123,29 @@ function NavSquareLink({
   label,
   icon,
   isActive,
+  rotateLeft,
 }: {
   section: SectionId;
   label: string;
   icon: React.ReactNode;
   isActive: boolean;
+  rotateLeft: boolean;
 }) {
+  const rotationClass = rotateLeft
+    ? 'group-hover:-rotate-[10deg] group-focus-visible:-rotate-[10deg]'
+    : 'group-hover:rotate-[10deg] group-focus-visible:rotate-[10deg]';
   return (
     <Link
       href={`/#${section}`}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn flex h-12 w-12 items-center justify-center rounded-2xl transition-[color,background-color,transform,box-shadow] duration-300 ease-out hover:scale-110 hover:shadow-lg focus-visible:scale-110 focus-visible:shadow-lg motion-reduce:transform-none ${
+      className={`nav-square-btn group flex h-12 w-12 items-center justify-center rounded-2xl transition-[color,background-color,transform,box-shadow] duration-300 ease-out hover:scale-110 hover:shadow-lg focus-visible:scale-110 focus-visible:shadow-lg motion-reduce:transform-none ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
-      {icon}
+      <span className={`transition-transform duration-300 ease-out ${rotationClass} motion-reduce:transition-none`}>
+        {icon}
+      </span>
     </Link>
   );
 }
@@ -186,19 +200,20 @@ export function SidebarNav() {
   const activeSection = useActiveSection();
   const { locale } = useLocale();
   const labels = locale === 'pt' ? ['Início', 'Design', 'Arte', 'Contacto'] : ['Home', 'Design', 'Art', 'Contact'];
-  const items = (['home', 'design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index] }));
+  const items = (['home', 'design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index], rotateLeft: index % 2 === 0 }));
 
   return (
     <nav
       className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 rounded-2xl border border-black/5 bg-[#EEEDE4]/90 p-2 shadow-lg backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-8 sm:top-[calc(var(--site-header-height)_+_1.5rem)] sm:flex-col sm:justify-start sm:gap-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none"
       aria-label={locale === 'pt' ? 'Navegação principal' : 'Main navigation'}
     >
-      {items.map(({ section, label, icon }) => (
+      {items.map(({ section, label, icon, rotateLeft }) => (
         <NavSquareButton
           key={section}
           label={label}
           icon={icon}
           isActive={activeSection === section}
+          rotateLeft={rotateLeft}
           onClick={() => scrollToSection(section)}
         />
       ))}
@@ -210,18 +225,19 @@ export function HeaderNav() {
   const activeSection = useActiveSection();
   const { locale } = useLocale();
   const labels = locale === 'pt' ? ['Início', 'Design', 'Arte', 'Contacto'] : ['Home', 'Design', 'Art', 'Contact'];
-  const items = (['home', 'design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index] }));
+  const items = (['design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index + 1], icon: NAV_ICONS[index + 1], rotateLeft: index % 2 === 0 }));
 
   return (
     <div className="flex justify-end gap-2 px-4 pb-4 pt-2">
-      {items.filter(({ section }) => section !== 'home').map(
-        ({ section, label, icon }) => (
+      {items.map(
+        ({ section, label, icon, rotateLeft }) => (
           <NavSquareLink
             key={section}
             section={section}
             label={label}
             icon={icon}
             isActive={activeSection === section}
+            rotateLeft={rotateLeft}
           />
         )
       )}

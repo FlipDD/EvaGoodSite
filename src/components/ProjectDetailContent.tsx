@@ -11,6 +11,7 @@ export interface ProjectDetails {
   date: string;
   description: string;
   texts?: string[];
+  imageRows?: number[][];
   translations?: Record<'en' | 'pt', { description: string; texts: string[] }>;
   images: {
     src: string;
@@ -177,19 +178,31 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
         <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
           <div className="space-y-5 p-4 sm:space-y-8 sm:p-8">
-            {localizedProject.images.map((image, index) => (
-              <div key={image.src} className="w-full" data-image-index={index}>
-                <div className="overflow-hidden rounded-lg bg-gray-200">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    width={800}
-                    height={600}
-                    sizes="(min-width: 768px) 66vw, 100vw"
-                    quality={85}
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
+            {(localizedProject.imageRows ?? localizedProject.images.map((_, index) => [index])).map((row, rowIndex) => (
+              <div
+                key={`row-${rowIndex}`}
+                className="grid gap-3 sm:gap-5"
+                style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
+              >
+                {row.map((index) => {
+                  const image = localizedProject.images[index];
+                  if (!image) return null;
+                  return (
+                    <div key={image.src} className="w-full" data-image-index={index}>
+                      <div className="overflow-hidden rounded-lg bg-gray-200">
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={800}
+                          height={600}
+                          sizes="(min-width: 768px) 22vw, 50vw"
+                          quality={85}
+                          className="h-auto w-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             ))}
           </div>

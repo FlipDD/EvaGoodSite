@@ -43,7 +43,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   const imageScrollerRef = useRef<HTMLDivElement>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [displayedImage, setDisplayedImage] = useState(0);
-  const [textVisible, setTextVisible] = useState(true);
+  const [textPhase, setTextPhase] = useState<'visible' | 'exit'>('visible');
 
   useEffect(() => {
     const scroller = imageScrollerRef.current;
@@ -81,15 +81,15 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
     if (currentText === nextText) {
       setDisplayedImage(activeImage);
-      setTextVisible(true);
+      setTextPhase('visible');
       return;
     }
 
-    setTextVisible(false);
+    setTextPhase('exit');
     const timeout = window.setTimeout(() => {
       setDisplayedImage(activeImage);
-      setTextVisible(true);
-    }, 100);
+      setTextPhase('visible');
+    }, 150);
 
     return () => window.clearTimeout(timeout);
   }, [activeImage, displayedImage, localizedProject]);
@@ -151,7 +151,12 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
             </h1>
             <p
               aria-live="polite"
-              className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left transition-opacity duration-150 sm:mt-8 sm:text-lg ${textVisible ? 'opacity-100' : 'opacity-0'}`}
+              key={bodyText}
+              className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left sm:mt-8 sm:text-lg ${
+                textPhase === 'exit'
+                  ? 'opacity-0 transition-opacity duration-150'
+                  : 'project-description-enter'
+              }`}
               style={{ color: '#180F2A' }}
             >
               {bodyText}

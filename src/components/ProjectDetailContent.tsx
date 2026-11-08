@@ -75,6 +75,23 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   }, [localizedProject]);
 
   useEffect(() => {
+    const routeWheelToProjectImages = (event: WheelEvent) => {
+      if (!window.matchMedia('(min-width: 768px)').matches || !imageScrollerRef.current) return;
+      if (event.target instanceof Node && imageScrollerRef.current.contains(event.target)) return;
+      if (event.deltaY === 0) return;
+
+      event.preventDefault();
+      const scroller = imageScrollerRef.current;
+      if (!scroller) return;
+      const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroller.clientHeight : 1;
+      scroller.scrollBy({ top: event.deltaY * multiplier, behavior: 'auto' });
+    };
+
+    window.addEventListener('wheel', routeWheelToProjectImages, { capture: true, passive: false });
+    return () => window.removeEventListener('wheel', routeWheelToProjectImages, true);
+  }, []);
+
+  useEffect(() => {
     if (activeImage === displayedImage) return;
 
     const currentText = getImageText(localizedProject, displayedImage);

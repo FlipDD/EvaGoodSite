@@ -114,7 +114,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                 {getImageText(localizedProject, index)}
               </p>
             )}
-            <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">
+            <div className="overflow-hidden rounded-lg bg-gray-200 shadow-lg">
               <Image
                 src={image.src}
                 alt={image.alt}
@@ -175,7 +175,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           <div className="space-y-5 p-4 sm:space-y-8 sm:p-8">
             {localizedProject.images.map((image, index) => (
               <div key={image.src} className="w-full" data-image-index={index}>
-                <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">
+                <div className="overflow-hidden rounded-lg bg-gray-200 shadow-lg">
                   <Image
                     src={image.src}
                     alt={image.alt}

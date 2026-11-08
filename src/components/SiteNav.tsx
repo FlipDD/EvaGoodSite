@@ -105,7 +105,7 @@ function NavSquareButton({
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
-      <span className={`scale-125 transition-transform duration-300 ease-out ${rotationClass} motion-reduce:transition-none`}>
+      <span className={`scale-125 transition-transform duration-300 ease-out ${rotationClass} group-hover:scale-[1.40625] group-focus-visible:scale-[1.40625] motion-reduce:transition-none`}>
         {icon}
       </span>
       <span
@@ -143,7 +143,7 @@ function NavSquareLink({
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
-      <span className={`transition-transform duration-300 ease-out ${rotationClass} motion-reduce:transition-none`}>
+      <span className={`transition-transform duration-300 ease-out ${rotationClass} group-hover:scale-[1.125] group-focus-visible:scale-[1.125] motion-reduce:transition-none`}>
         {icon}
       </span>
     </Link>

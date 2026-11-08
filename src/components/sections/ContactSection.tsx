@@ -27,25 +27,23 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div className="mb-6">
-            <button
-              type="button"
-              className="px-6 py-3 rounded-lg text-white font-bold font-inter text-sm"
-              style={{ backgroundColor: '#73168C' }}
-            >
-              CV
-            </button>
-          </div>
-
           <div className="space-y-3">
-            <div className="flex items-center space-x-3">
-              <div className="w-5 h-5 rounded-full border-2 border-gray-400 flex items-center justify-center">
-                <div className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
-              </div>
+            <a
+              href="https://www.instagram.com/yeye.ohno/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yé-Yé on Instagram"
+              className="flex items-center space-x-3 hover:opacity-80"
+            >
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="#73168C" strokeWidth="1.5" />
+                <circle cx="12" cy="12" r="5" stroke="#73168C" strokeWidth="1.5" />
+                <circle cx="18" cy="6" r="1.15" fill="#73168C" />
+              </svg>
               <span className="text-base font-inter" style={{ color: '#73168C' }}>
                 yeye.ohno
               </span>
-            </div>
+            </a>
 
             <div className="flex items-center space-x-3">
               <svg

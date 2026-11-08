@@ -96,11 +96,17 @@ function NavSquareButton({
       onClick={onClick}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn flex h-11 w-11 items-center justify-center rounded-2xl transition-colors duration-200 sm:h-[60px] sm:w-[60px] sm:rounded-[20px] ${
+      className={`nav-square-btn group relative flex h-11 w-11 items-center justify-center rounded-2xl transition-[color,background-color,transform,box-shadow] duration-300 ease-out hover:z-20 hover:scale-110 hover:shadow-lg focus-visible:z-20 focus-visible:scale-110 focus-visible:shadow-lg motion-reduce:transform-none sm:h-[60px] sm:w-[60px] sm:rounded-[20px] ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
       <span className="scale-125">{icon}</span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 scale-95 whitespace-nowrap rounded-lg bg-[#1B102B] px-3 py-2 font-inter text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none sm:bottom-auto sm:left-full sm:top-[calc(50%_-_1rem)] sm:mb-0 sm:ml-3 sm:translate-x-0 sm:translate-y-1 sm:group-hover:translate-y-0 sm:group-focus-visible:translate-y-0"
+      >
+        {label}
+      </span>
     </button>
   );
 }

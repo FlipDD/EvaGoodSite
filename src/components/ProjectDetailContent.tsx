@@ -146,7 +146,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
             </h1>
             <p
               aria-live="polite"
-              className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left transition-opacity duration-150 sm:mt-8 sm:text-lg sm:text-justify ${textVisible ? 'opacity-100' : 'opacity-0'}`}
+              className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left transition-opacity duration-150 sm:mt-8 sm:text-lg ${textVisible ? 'opacity-100' : 'opacity-0'}`}
               style={{ color: '#180F2A' }}
             >
               {bodyText}

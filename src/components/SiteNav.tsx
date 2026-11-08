@@ -177,20 +177,6 @@ export function SiteHeader() {
             <circle cx="18" cy="6" r="1.15" fill="currentColor" />
           </svg>
         </a>
-        <Link
-          href="/#home"
-          aria-label="Home"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#73168C] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C] sm:h-[58.5px] sm:w-[58.5px]"
-        >
-          <Image
-            src="/images/yeyeolho.svg"
-            alt=""
-            width={43.5}
-            height={27}
-            className="h-[27px] w-[43.5px] object-contain brightness-0 invert"
-            aria-hidden
-          />
-        </Link>
       </div>
     </header>
   );

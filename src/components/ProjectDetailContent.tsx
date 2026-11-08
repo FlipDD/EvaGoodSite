@@ -138,7 +138,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       </div>
 
       <div className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
-        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3">
+        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pb-4">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
               className="mb-0 font-inter text-6xl font-bold"
@@ -156,7 +156,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
               {bodyText}
             </p>
           </div>
-          <div className="mt-8 shrink-0 space-y-1">
+          <div className="mt-8 shrink-0 space-y-1 md:mt-auto">
             {localizedProject.client && (
               <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
                 <b>{labels.client}:</b> {localizedProject.client}

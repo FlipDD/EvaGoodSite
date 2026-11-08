@@ -102,8 +102,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           className="font-inter text-4xl font-bold leading-tight sm:text-5xl"
           style={{ color: '#180F2A' }}
         >
-          {localizedProject.title.trim().split(/\s+/).map((word, index) => (
-            <span className="block" key={`${word}-${index}`}>{word}</span>
+          {localizedProject.title.split('\n').map((line, index) => (
+            <span className="block" key={`${line}-${index}`}>{line}</span>
           ))}
         </h1>
       </div>
@@ -144,8 +144,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
               className="mb-0 font-inter text-6xl font-bold"
               style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
             >
-              {localizedProject.title.trim().split(/\s+/).map((word, index) => (
-                <span className="block" key={`${word}-${index}`}>{word}</span>
+              {localizedProject.title.split('\n').map((line, index) => (
+                <span className="block" key={`${line}-${index}`}>{line}</span>
               ))}
             </h1>
             <p

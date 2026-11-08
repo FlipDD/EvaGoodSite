@@ -4,14 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToSection, type SectionId } from '@/lib/sections';
+import { useLocale } from '@/lib/locale';
 
 export const SITE_HEADER_HEIGHT = 'var(--site-header-height)';
-
-type NavItem = {
-  section: SectionId;
-  label: string;
-  icon: React.ReactNode;
-};
 
 function HomeIcon() {
   return (
@@ -82,12 +77,7 @@ function ContactIcon() {
   );
 }
 
-const NAV_ITEMS: NavItem[] = [
-  { section: 'home', label: 'Home', icon: <HomeIcon /> },
-  { section: 'design', label: 'Design', icon: <DesignIcon /> },
-  { section: 'art', label: 'Art', icon: <ArtIcon /> },
-  { section: 'contact', label: 'Contact', icon: <ContactIcon /> },
-];
+const NAV_ICONS = [<HomeIcon key="home" />, <DesignIcon key="design" />, <ArtIcon key="art" />, <ContactIcon key="contact" />];
 
 function NavSquareButton({
   label,
@@ -141,6 +131,7 @@ function NavSquareLink({
 }
 
 export function SiteHeader() {
+  const { locale, setLocale } = useLocale();
   return (
     <header
       className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-4 sm:px-10"
@@ -158,7 +149,15 @@ export function SiteHeader() {
         />
       </Link>
 
-      <div className="flex shrink-0 items-center gap-4 sm:gap-10">
+      <div className="flex shrink-0 items-center gap-3 sm:gap-8">
+        <button
+          type="button"
+          onClick={() => setLocale(locale === 'en' ? 'pt' : 'en')}
+          aria-label={locale === 'en' ? 'Mudar idioma para português' : 'Change language to English'}
+          className="rounded-full border border-[#73168C]/20 px-3 py-2 font-inter text-xs font-bold tracking-wide text-[#73168C] transition-colors hover:bg-[#73168C]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73168C]"
+        >
+          {locale === 'en' ? 'PT' : 'EN'}
+        </button>
         <a
           href="https://www.instagram.com/yeye.ohno/"
           target="_blank"
@@ -193,13 +192,16 @@ export function SiteHeader() {
 
 export function SidebarNav() {
   const activeSection = useActiveSection();
+  const { locale } = useLocale();
+  const labels = locale === 'pt' ? ['Início', 'Design', 'Arte', 'Contacto'] : ['Home', 'Design', 'Art', 'Contact'];
+  const items = (['home', 'design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index] }));
 
   return (
     <nav
       className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 rounded-2xl border border-black/5 bg-[#EEEDE4]/90 p-2 shadow-lg backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-8 sm:top-[calc(var(--site-header-height)_+_1.5rem)] sm:flex-col sm:justify-start sm:gap-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none"
-      aria-label="Main"
+      aria-label={locale === 'pt' ? 'Navegação principal' : 'Main navigation'}
     >
-      {NAV_ITEMS.map(({ section, label, icon }) => (
+      {items.map(({ section, label, icon }) => (
         <NavSquareButton
           key={section}
           label={label}
@@ -214,10 +216,13 @@ export function SidebarNav() {
 
 export function HeaderNav() {
   const activeSection = useActiveSection();
+  const { locale } = useLocale();
+  const labels = locale === 'pt' ? ['Início', 'Design', 'Arte', 'Contacto'] : ['Home', 'Design', 'Art', 'Contact'];
+  const items = (['home', 'design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index] }));
 
   return (
     <div className="flex justify-end gap-2 px-4 pb-4 pt-2">
-      {NAV_ITEMS.filter(({ section }) => section !== 'home').map(
+      {items.filter(({ section }) => section !== 'home').map(
         ({ section, label, icon }) => (
           <NavSquareLink
             key={section}

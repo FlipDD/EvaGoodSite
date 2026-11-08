@@ -3,23 +3,29 @@
 import { useRouter } from 'next/navigation';
 import { projects } from '@/lib/projects';
 import type { Project } from '@/types/project';
+import { useLocale } from '@/lib/locale';
 
 const GALLERY_GAP = 'clamp(8px, 1vw, 20px)';
 const DESIGN_GRID_SCROLL_KEY = 'design-grid-scroll-top';
 
 function DesignGridTile({
   item,
+  locale,
   onSelect,
 }: {
   item: Project;
+  locale: 'en' | 'pt';
   onSelect: (item: Project) => void;
 }) {
+  const type = locale === 'pt'
+    ? item.type.replace('BRAND CREATION', 'CRIAÇÃO DE MARCA').replace('VISUAL IDENTITY', 'IDENTIDADE VISUAL')
+    : item.type;
   return (
     <button
       type="button"
       onClick={() => onSelect(item)}
       className="group relative block w-full cursor-pointer overflow-hidden rounded-[16px] border-0 p-0 text-left leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-      aria-label={`View ${item.title}`}
+      aria-label={locale === 'pt' ? `Ver ${item.title}` : `View ${item.title}`}
       style={{ aspectRatio: '757.57 / 653.71' }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -43,7 +49,7 @@ function DesignGridTile({
           className="design-tile-meta-panel flex h-full w-full -translate-y-full flex-col justify-end gap-2 rounded-t-none rounded-b-[12px] bg-white p-[3.5%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
         >
           <div className="flex items-start justify-between gap-4 font-inter text-[clamp(8px,0.75vw,14px)] uppercase tracking-wide text-black">
-            <span>{item.type}</span>
+            <span>{type}</span>
             <span>{item.year}</span>
           </div>
           <p className="text-center font-inter text-[clamp(14px,2.1vw,40px)] font-bold uppercase leading-[1.05] text-black">
@@ -57,6 +63,7 @@ function DesignGridTile({
 
 export function DesignSection() {
   const router = useRouter();
+  const { locale } = useLocale();
 
   const handleClick = (item: Project) => {
     const main = document.getElementById('design')?.closest('main');
@@ -78,7 +85,7 @@ export function DesignSection() {
       >
         {projects.map((item) => (
           <div key={item.id} className="w-full">
-            <DesignGridTile item={item} onSelect={handleClick} />
+            <DesignGridTile item={item} locale={locale} onSelect={handleClick} />
           </div>
         ))}
       </div>

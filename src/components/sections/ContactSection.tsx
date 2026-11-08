@@ -1,6 +1,8 @@
 import Image from 'next/image';
+import { useLocale } from '@/lib/locale';
 
 export function ContactSection() {
+  const { locale } = useLocale();
   return (
     <section
       id="contact"
@@ -19,9 +21,9 @@ export function ContactSection() {
         <div className="flex w-full flex-col justify-center lg:w-3/5">
           <div className="mb-6">
             <p className="text-base text-gray-800 font-inter leading-relaxed max-w-md">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-              incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-              exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              {locale === 'pt'
+                ? 'Designer e artista visual. Para projetos, colaborações ou outras questões, entre em contacto.'
+                : 'Designer and visual artist. For projects, collaborations or any other enquiries, get in touch.'}
             </p>
           </div>
 

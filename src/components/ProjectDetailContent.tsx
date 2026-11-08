@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocale } from '@/lib/locale';
 
 export interface ProjectDetails {
   title: string;
@@ -10,6 +11,7 @@ export interface ProjectDetails {
   date: string;
   description: string;
   texts?: string[];
+  translations?: Record<'en' | 'pt', { description: string; texts: string[] }>;
   images: {
     src: string;
     alt: string;
@@ -28,6 +30,15 @@ function getImageText(project: ProjectDetails, imageIndex: number) {
 }
 
 export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
+  const { locale } = useLocale();
+  const translation = project.translations?.[locale];
+  const localizedProject = useMemo(
+    () => translation
+      ? { ...project, description: translation.description, texts: translation.texts }
+      : project,
+    [project, translation]
+  );
+  const labels = locale === 'pt' ? { client: 'Cliente', service: 'Serviço', date: 'Data' } : { client: 'Client', service: 'Service', date: 'Date' };
   const imageScrollerRef = useRef<HTMLDivElement>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [displayedImage, setDisplayedImage] = useState(0);
@@ -59,13 +70,13 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
     scroller.querySelectorAll('[data-image-index]').forEach((slide) => observer.observe(slide));
     return () => observer.disconnect();
-  }, [project.images.length]);
+  }, [localizedProject]);
 
   useEffect(() => {
     if (activeImage === displayedImage) return;
 
-    const currentText = getImageText(project, displayedImage);
-    const nextText = getImageText(project, activeImage);
+    const currentText = getImageText(localizedProject, displayedImage);
+    const nextText = getImageText(localizedProject, activeImage);
 
     if (currentText === nextText) {
       setDisplayedImage(activeImage);
@@ -80,9 +91,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
     }, 100);
 
     return () => window.clearTimeout(timeout);
-  }, [activeImage, displayedImage]);
+  }, [activeImage, displayedImage, localizedProject]);
 
-  const bodyText = getImageText(project, displayedImage);
+  const bodyText = getImageText(localizedProject, displayedImage);
 
   return (
     <>
@@ -91,16 +102,16 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           className="font-inter text-4xl font-bold leading-tight sm:text-5xl"
           style={{ color: '#180F2A' }}
         >
-          {project.title}
+          {localizedProject.title}
         </h1>
       </div>
 
       <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-8 md:hidden">
-        {project.images.map((image, index) => (
+        {localizedProject.images.map((image, index) => (
           <section key={image.src} className="space-y-4">
-            {(image.text || typeof image.textIndex === 'number' || (index === 0 && project.description)) && (
+            {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (
               <p className="font-inter text-base leading-relaxed text-left sm:text-lg" style={{ color: '#180F2A' }}>
-                {getImageText(project, index)}
+                {getImageText(localizedProject, index)}
               </p>
             )}
             <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">
@@ -118,9 +129,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         ))}
 
         <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-          {project.client && <p><b>Client:</b> {project.client}</p>}
-          {project.service && <p><b>Service:</b> {project.service}</p>}
-          {project.date && <p><b>Date:</b> {project.date}</p>}
+          {localizedProject.client && <p><b>{labels.client}:</b> {localizedProject.client}</p>}
+          {localizedProject.service && <p><b>{labels.service}:</b> {localizedProject.service}</p>}
+          {localizedProject.date && <p><b>{labels.date}:</b> {localizedProject.date}</p>}
         </div>
       </div>
 
@@ -131,7 +142,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
               className="mb-0 font-inter text-6xl font-bold"
               style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
             >
-              {project.title}
+              {localizedProject.title}
             </h1>
             <p
               aria-live="polite"
@@ -142,19 +153,19 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
             </p>
           </div>
           <div className="mt-8 shrink-0 space-y-1">
-            {project.client && (
+            {localizedProject.client && (
               <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-                <b>Client:</b> {project.client}
+                <b>{labels.client}:</b> {localizedProject.client}
               </p>
             )}
-            {project.service && (
+            {localizedProject.service && (
               <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-                <b>Service:</b> {project.service}
+                <b>{labels.service}:</b> {localizedProject.service}
               </p>
             )}
-            {project.date && (
+            {localizedProject.date && (
               <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
-                <b>Date:</b> {project.date}
+                <b>{labels.date}:</b> {localizedProject.date}
               </p>
             )}
           </div>
@@ -162,7 +173,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
         <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
           <div className="space-y-5 p-4 sm:space-y-8 sm:p-8">
-            {project.images.map((image, index) => (
+            {localizedProject.images.map((image, index) => (
               <div key={image.src} className="w-full" data-image-index={index}>
                 <div className="overflow-hidden rounded-lg border-2 border-white bg-gray-200 shadow-lg">
                   <Image

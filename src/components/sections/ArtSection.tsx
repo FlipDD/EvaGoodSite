@@ -3,10 +3,12 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { ArtPiece } from '@/types/art';
 import artData from '@/data/art.json';
+import { useLocale } from '@/lib/locale';
 
 const artPieces: ArtPiece[] = artData.pieces;
 
 export function ArtSection() {
+  const { locale } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isVisibleRef = useRef(false);
@@ -314,7 +316,7 @@ export function ArtSection() {
               <button
                 type="button"
                 onClick={() => openSlider(index)}
-                aria-label={`Open ${piece.title} in the image slider`}
+                aria-label={locale === 'pt' ? `Abrir ${piece.title} na galeria` : `Open ${piece.title} in the image slider`}
                 className="block h-full max-w-full cursor-zoom-in md:hidden"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -351,7 +353,7 @@ export function ArtSection() {
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-md md:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label={`${artPieces[activeSlide].title} image slider`}
+          aria-label={locale === 'pt' ? `Galeria de ${artPieces[activeSlide].title}` : `${artPieces[activeSlide].title} image slider`}
           onClick={closeSlider}
           onTouchStart={(event) => {
             startXRef.current = event.touches[0].clientX;
@@ -374,7 +376,7 @@ export function ArtSection() {
               event.stopPropagation();
               closeSlider();
             }}
-            aria-label="Close image slider"
+            aria-label={locale === 'pt' ? 'Fechar galeria' : 'Close image slider'}
             className="absolute right-4 top-4 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/70 text-3xl font-light leading-none text-white shadow-lg"
           >
             ×
@@ -386,7 +388,7 @@ export function ArtSection() {
               event.stopPropagation();
               moveSlide(-1);
             }}
-            aria-label="Previous artwork"
+            aria-label={locale === 'pt' ? 'Obra anterior' : 'Previous artwork'}
             className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-3xl text-white"
           >
             ‹
@@ -418,7 +420,7 @@ export function ArtSection() {
               event.stopPropagation();
               moveSlide(1);
             }}
-            aria-label="Next artwork"
+            aria-label={locale === 'pt' ? 'Obra seguinte' : 'Next artwork'}
             className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-3xl text-white"
           >
             ›
@@ -426,7 +428,9 @@ export function ArtSection() {
 
           <p className="absolute bottom-5 left-0 right-0 text-center font-inter text-sm text-white">
             {artPieces[activeSlide].title} · {activeSlide + 1} / {artPieces.length}
-            <span className="ml-2 text-white/70">{zoomScale > 1 ? 'Pinch to zoom · drag to move' : 'Pinch or double-tap to zoom'}</span>
+            <span className="ml-2 text-white/70">{locale === 'pt'
+              ? zoomScale > 1 ? 'Belisque para ampliar · arraste para mover' : 'Belisque ou toque duas vezes para ampliar'
+              : zoomScale > 1 ? 'Pinch to zoom · drag to move' : 'Pinch or double-tap to zoom'}</span>
           </p>
         </div>
       )}

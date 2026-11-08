@@ -326,6 +326,8 @@ export function ArtSection() {
                   src={piece.image}
                   alt={piece.title}
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
                   className="block max-h-full w-auto max-w-none rounded-lg object-contain"
                 />
               </button>
@@ -334,6 +336,8 @@ export function ArtSection() {
                 src={piece.image}
                 alt={piece.title}
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 className="hidden max-h-full w-auto max-w-none rounded-lg object-contain md:block"
               />
             </div>

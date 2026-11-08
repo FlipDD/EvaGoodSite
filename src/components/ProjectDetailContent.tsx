@@ -126,6 +126,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                 height={600}
                 sizes="(min-width: 768px) 66vw, 100vw"
                 quality={85}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -211,6 +213,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                               ? '(min-width: 768px) 33vw, 50vw'
                               : '(min-width: 768px) 22vw, 33vw'}
                           quality={85}
+                          loading="lazy"
+                          decoding="async"
                           className="h-auto w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] motion-reduce:transform-none"
                         />
                       </div>

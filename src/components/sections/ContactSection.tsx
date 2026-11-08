@@ -79,6 +79,7 @@ export function ContactSection() {
           src="/images/yeyeolho.svg"
           alt=""
           fill
+          loading="lazy"
           className="object-contain"
           aria-hidden
         />

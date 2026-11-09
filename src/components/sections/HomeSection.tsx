@@ -6,6 +6,7 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 
 export function HomeSection() {
   const pupilRef = useRef<SVGPathElement>(null);
+  const drawingCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     let animationFrame: number | undefined;
@@ -26,6 +27,89 @@ export function HomeSection() {
     return () => {
       window.removeEventListener('pointermove', lookAtPointer);
       if (animationFrame !== undefined) cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const canvas = drawingCanvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) return;
+
+    const colors = ['#DDA2EC', '#CBED8E', '#97E4BF'];
+    let colorIndex = 0;
+    let drawing = false;
+    let erasing = false;
+
+    const resizeCanvas = () => {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      const previous = document.createElement('canvas');
+      previous.width = canvas.width;
+      previous.height = canvas.height;
+      previous.getContext('2d')?.drawImage(canvas, 0, 0);
+      canvas.width = Math.round(rect.width * ratio);
+      canvas.height = Math.round(rect.height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (previous.width && previous.height) {
+        context.drawImage(previous, 0, 0, previous.width / ratio, previous.height / ratio);
+      }
+    };
+
+    const point = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    };
+
+    const startStroke = (event: PointerEvent) => {
+      if (event.button !== 0 && event.button !== 2) return;
+      event.preventDefault();
+      drawing = event.button === 0;
+      erasing = event.button === 2;
+      if (drawing) {
+        context.globalCompositeOperation = 'source-over';
+        context.strokeStyle = colors[colorIndex];
+        colorIndex = (colorIndex + 1) % colors.length;
+      } else {
+        context.globalCompositeOperation = 'destination-out';
+      }
+      context.lineWidth = erasing ? 30 : 7;
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      const { x, y } = point(event);
+      context.beginPath();
+      context.moveTo(x, y);
+      context.lineTo(x + 0.01, y + 0.01);
+      context.stroke();
+      canvas.setPointerCapture(event.pointerId);
+    };
+
+    const continueStroke = (event: PointerEvent) => {
+      if (!drawing && !erasing) return;
+      const { x, y } = point(event);
+      context.lineTo(x, y);
+      context.stroke();
+    };
+
+    const endStroke = () => {
+      drawing = false;
+      erasing = false;
+      context.closePath();
+      context.globalCompositeOperation = 'source-over';
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    canvas.addEventListener('pointerdown', startStroke);
+    canvas.addEventListener('pointermove', continueStroke);
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+    return () => {
+      window.removeEventListener('resize', resizeCanvas);
+      canvas.removeEventListener('pointerdown', startStroke);
+      canvas.removeEventListener('pointermove', continueStroke);
+      canvas.removeEventListener('pointerup', endStroke);
+      canvas.removeEventListener('pointercancel', endStroke);
     };
   }, []);
 
@@ -67,6 +151,11 @@ export function HomeSection() {
         </div>
         </ScrollReveal>
       </div>
+      <canvas
+        ref={drawingCanvasRef}
+        aria-label="Draw on the landing page with the left mouse button; erase with the right mouse button"
+        className="absolute inset-0 z-20 h-full w-full touch-none"
+      />
     </section>
   );
 }

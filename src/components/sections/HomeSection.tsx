@@ -36,23 +36,73 @@ export function HomeSection() {
     if (!canvas || !context) return;
 
     const colors = ['#DDA2EC', '#CBED8E', '#97E4BF'];
+    type StrokeLayer = { canvas: HTMLCanvasElement; releasedAt?: number };
+    const layers: StrokeLayer[] = [];
     let colorIndex = 0;
-    let drawing = false;
+    let activeLayer: StrokeLayer | undefined;
+    let activeContext: CanvasRenderingContext2D | undefined;
     let erasing = false;
+    let erasePoint: { x: number; y: number } | undefined;
+    let renderFrame: number | undefined;
+
+    const createLayer = () => {
+      const layerCanvas = document.createElement('canvas');
+      layerCanvas.width = canvas.width;
+      layerCanvas.height = canvas.height;
+      return { canvas: layerCanvas };
+    };
+
+    const render = (time: number) => {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      for (let index = layers.length - 1; index >= 0; index -= 1) {
+        const layer = layers[index];
+        let opacity = 1;
+        if (layer.releasedAt !== undefined) {
+          const elapsed = time - layer.releasedAt;
+          opacity = elapsed <= 4000 ? 1 : Math.max(0, 1 - (elapsed - 4000) / 1000);
+          if (opacity === 0) {
+            layers.splice(index, 1);
+            continue;
+          }
+        }
+        context.globalAlpha = opacity;
+        context.drawImage(layer.canvas, 0, 0);
+      }
+      context.globalAlpha = 1;
+      renderFrame = layers.some((layer) => layer.releasedAt !== undefined)
+        ? requestAnimationFrame(render)
+        : undefined;
+    };
+
+    const requestRender = () => {
+      if (renderFrame === undefined) renderFrame = requestAnimationFrame(render);
+    };
 
     const resizeCanvas = () => {
       const rect = canvas.getBoundingClientRect();
       const ratio = window.devicePixelRatio || 1;
-      const previous = document.createElement('canvas');
-      previous.width = canvas.width;
-      previous.height = canvas.height;
-      previous.getContext('2d')?.drawImage(canvas, 0, 0);
+      const oldWidth = canvas.width;
+      const oldHeight = canvas.height;
+      const oldRatio = window.devicePixelRatio || 1;
+      const snapshots = layers.map((layer) => {
+        const snapshot = document.createElement('canvas');
+        snapshot.width = layer.canvas.width;
+        snapshot.height = layer.canvas.height;
+        snapshot.getContext('2d')?.drawImage(layer.canvas, 0, 0);
+        return snapshot;
+      });
       canvas.width = Math.round(rect.width * ratio);
       canvas.height = Math.round(rect.height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (previous.width && previous.height) {
-        context.drawImage(previous, 0, 0, previous.width / ratio, previous.height / ratio);
-      }
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      layers.forEach((layer, index) => {
+        layer.canvas.width = canvas.width;
+        layer.canvas.height = canvas.height;
+        const layerContext = layer.canvas.getContext('2d');
+        layerContext?.setTransform(ratio, 0, 0, ratio, 0, 0);
+        if (oldWidth && oldHeight) layerContext?.drawImage(snapshots[index], 0, 0, oldWidth / oldRatio, oldHeight / oldRatio);
+      });
+      if (activeLayer) activeContext = activeLayer.canvas.getContext('2d') ?? undefined;
+      requestRender();
     };
 
     const point = (event: PointerEvent) => {
@@ -63,38 +113,71 @@ export function HomeSection() {
     const startStroke = (event: PointerEvent) => {
       if (event.button !== 0 && event.button !== 2) return;
       event.preventDefault();
-      drawing = event.button === 0;
+      activeLayer = undefined;
+      activeContext = undefined;
       erasing = event.button === 2;
-      if (drawing) {
-        context.globalCompositeOperation = 'source-over';
-        context.strokeStyle = colors[colorIndex];
+      if (!erasing) {
+        activeLayer = createLayer();
+        layers.unshift(activeLayer);
+        activeContext = activeLayer.canvas.getContext('2d') ?? undefined;
+        if (!activeContext) return;
+        activeContext.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+        activeContext.globalCompositeOperation = 'source-over';
+        activeContext.strokeStyle = colors[colorIndex];
         colorIndex = (colorIndex + 1) % colors.length;
-      } else {
-        context.globalCompositeOperation = 'destination-out';
       }
-      context.lineWidth = erasing ? 30 : 7;
-      context.lineCap = 'round';
-      context.lineJoin = 'round';
       const { x, y } = point(event);
-      context.beginPath();
-      context.moveTo(x, y);
-      context.lineTo(x + 0.01, y + 0.01);
-      context.stroke();
+      erasePoint = { x, y };
+      if (erasing) eraseAt(x, y);
+      else if (activeContext) {
+        activeContext.lineWidth = 7;
+        activeContext.lineCap = 'round';
+        activeContext.lineJoin = 'round';
+        activeContext.beginPath();
+        activeContext.moveTo(x, y);
+        activeContext.lineTo(x + 0.01, y + 0.01);
+        activeContext.stroke();
+        requestRender();
+      }
       canvas.setPointerCapture(event.pointerId);
     };
 
+    const eraseAt = (x: number, y: number) => {
+      for (const layer of layers) {
+        const layerContext = layer.canvas.getContext('2d');
+        if (!layerContext) continue;
+        layerContext.globalCompositeOperation = 'destination-out';
+        layerContext.lineWidth = 30;
+        layerContext.lineCap = 'round';
+        layerContext.beginPath();
+        if (erasePoint) layerContext.moveTo(erasePoint.x, erasePoint.y);
+        else layerContext.moveTo(x, y);
+        layerContext.lineTo(x, y);
+        layerContext.stroke();
+        layerContext.globalCompositeOperation = 'source-over';
+      }
+      erasePoint = { x, y };
+      requestRender();
+    };
+
     const continueStroke = (event: PointerEvent) => {
-      if (!drawing && !erasing) return;
+      if (!activeLayer && !erasing) return;
       const { x, y } = point(event);
-      context.lineTo(x, y);
-      context.stroke();
+      if (erasing) eraseAt(x, y);
+      else if (activeContext) {
+        activeContext.lineTo(x, y);
+        activeContext.stroke();
+        requestRender();
+      }
     };
 
     const endStroke = () => {
-      drawing = false;
+      if (activeLayer) activeLayer.releasedAt = performance.now();
+      activeLayer = undefined;
+      activeContext = undefined;
       erasing = false;
-      context.closePath();
-      context.globalCompositeOperation = 'source-over';
+      erasePoint = undefined;
+      requestRender();
     };
 
     resizeCanvas();
@@ -105,6 +188,7 @@ export function HomeSection() {
     canvas.addEventListener('pointercancel', endStroke);
     canvas.addEventListener('contextmenu', (event) => event.preventDefault());
     return () => {
+      if (renderFrame !== undefined) cancelAnimationFrame(renderFrame);
       window.removeEventListener('resize', resizeCanvas);
       canvas.removeEventListener('pointerdown', startStroke);
       canvas.removeEventListener('pointermove', continueStroke);

@@ -1,3 +1,4 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -42,6 +43,10 @@ body {
 
 .font-inter {
   font-family: "Inter Variable", Arial, Helvetica, sans-serif;
+}
+
+.font-satoshi {
+  font-family: "Satoshi", "Inter Variable", Arial, Helvetica, sans-serif;
 }
 
 @keyframes project-description-enter {

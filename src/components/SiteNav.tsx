@@ -8,76 +8,11 @@ import { useLocale } from '@/lib/locale';
 
 export const SITE_HEADER_HEIGHT = 'var(--site-header-height)';
 
-function HomeIcon() {
-  return (
-    <svg
-      className="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      aria-hidden
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"
-      />
-    </svg>
-  );
-}
-
-function DesignIcon() {
-  return (
-    <svg
-      className="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      aria-hidden
-    >
-      <rect x="4" y="4" width="7" height="7" rx="1.5" />
-      <rect x="13" y="4" width="7" height="7" rx="1.5" />
-      <rect x="4" y="13" width="7" height="7" rx="1.5" />
-      <rect x="13" y="13" width="7" height="7" rx="1.5" />
-    </svg>
-  );
-}
-
-function ArtIcon() {
-  return (
-    <svg
-      className="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      aria-hidden
-    >
-      <rect x="4" y="5" width="16" height="14" rx="2" />
-      <path strokeLinecap="round" d="M8 15l3-3 2 2 3-4 2 3" />
-    </svg>
-  );
-}
-
-function ContactIcon() {
-  return (
-    <svg
-      className="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      aria-hidden
-    >
-      <rect x="4" y="6" width="16" height="12" rx="2" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="m4 7 8 6 8-6" />
-    </svg>
-  );
-}
-
-const NAV_ICONS = [<HomeIcon key="home" />, <DesignIcon key="design" />, <ArtIcon key="art" />, <ContactIcon key="contact" />];
+const NAV_ICONS = [
+  <Image key="design" src="/images/icons/nav-icon-1.png" alt="" width={40} height={40} className="h-7 w-7 sm:h-9 sm:w-9" />,
+  <Image key="art" src="/images/icons/nav-icon-2.png" alt="" width={40} height={40} className="h-7 w-7 sm:h-9 sm:w-9" />,
+  <Image key="contact" src="/images/icons/nav-icon-3.png" alt="" width={40} height={40} className="h-7 w-7 sm:h-9 sm:w-9" />,
+];
 
 function NavSquareButton({
   label,
@@ -101,7 +36,7 @@ function NavSquareButton({
       onClick={onClick}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn group relative flex h-11 w-11 items-center justify-center rounded-2xl transition-[color,background-color,transform,box-shadow] duration-300 ease-out hover:z-20 hover:scale-110 hover:shadow-lg focus-visible:z-20 focus-visible:scale-110 focus-visible:shadow-lg motion-reduce:transform-none sm:h-[60px] sm:w-[60px] sm:rounded-[20px] ${
+      className={`nav-square-btn group relative flex h-11 w-11 items-center justify-center rounded-2xl transition-[color,background-color,transform] duration-300 ease-out hover:z-20 hover:scale-110 focus-visible:z-20 focus-visible:scale-110 motion-reduce:transform-none sm:h-[60px] sm:w-[60px] sm:rounded-[20px] ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
@@ -139,7 +74,7 @@ function NavSquareLink({
       href={`/#${section}`}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn group flex h-12 w-12 items-center justify-center rounded-2xl transition-[color,background-color,transform,box-shadow] duration-300 ease-out hover:scale-110 hover:shadow-lg focus-visible:scale-110 focus-visible:shadow-lg motion-reduce:transform-none ${
+      className={`nav-square-btn group flex h-12 w-12 items-center justify-center rounded-2xl transition-[color,background-color,transform] duration-300 ease-out hover:scale-110 focus-visible:scale-110 motion-reduce:transform-none ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
@@ -199,12 +134,12 @@ export function SiteHeader() {
 export function SidebarNav() {
   const activeSection = useActiveSection();
   const { locale } = useLocale();
-  const labels = locale === 'pt' ? ['Início', 'Design', 'Arte', 'Contacto'] : ['Home', 'Design', 'Art', 'Contact'];
-  const items = (['home', 'design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index], rotateLeft: index % 2 === 0 }));
+  const labels = locale === 'pt' ? ['Design', 'Arte', 'Contacto'] : ['Design', 'Art', 'Contact'];
+  const items = (['design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index], rotateLeft: index % 2 === 0 }));
 
   return (
     <nav
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 rounded-2xl border border-black/5 bg-[#EEEDE4]/90 p-2 shadow-lg backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-8 sm:top-[calc(var(--site-header-height)_+_1.5rem)] sm:flex-col sm:justify-start sm:gap-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 bg-transparent p-2 sm:inset-x-auto sm:bottom-auto sm:left-8 sm:top-[calc(var(--site-header-height)_+_1.5rem)] sm:flex-col sm:justify-start sm:gap-2.5 sm:p-0"
       aria-label={locale === 'pt' ? 'Navegação principal' : 'Main navigation'}
     >
       {items.map(({ section, label, icon, rotateLeft }) => (
@@ -224,8 +159,8 @@ export function SidebarNav() {
 export function HeaderNav() {
   const activeSection = useActiveSection();
   const { locale } = useLocale();
-  const labels = locale === 'pt' ? ['Início', 'Design', 'Arte', 'Contacto'] : ['Home', 'Design', 'Art', 'Contact'];
-  const items = (['design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index + 1], icon: NAV_ICONS[index + 1], rotateLeft: index % 2 === 0 }));
+  const labels = locale === 'pt' ? ['Design', 'Arte', 'Contacto'] : ['Design', 'Art', 'Contact'];
+  const items = (['design', 'art', 'contact'] as SectionId[]).map((section, index) => ({ section, label: labels[index], icon: NAV_ICONS[index], rotateLeft: index % 2 === 0 }));
 
   return (
     <div className="flex justify-end gap-2 px-4 pb-4 pt-2">

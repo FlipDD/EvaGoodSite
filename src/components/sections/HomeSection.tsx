@@ -202,7 +202,11 @@ export function HomeSection() {
       id="home"
       className="relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
-      <div className="absolute bottom-[calc(5rem+env(safe-area-inset-bottom))] right-0 h-[60%] w-[88%] sm:bottom-0 sm:h-[70%] sm:w-[70%]">
+      <h1 className="absolute bottom-[8%] right-[4%] z-10 text-right font-satoshi text-[clamp(1.05rem,1.575vw,1.425rem)] font-normal leading-[1.25] tracking-normal text-[#1B102B]">
+        graphic designer<br />
+        visual artist
+      </h1>
+      <div className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[5%] h-[49.3%] w-[74.8%] sm:bottom-[5%] sm:right-[4%] sm:h-[59.5%] sm:w-[59.5%]">
         <ScrollReveal className="h-full w-full">
         <div className="relative w-full h-full">
           <Image

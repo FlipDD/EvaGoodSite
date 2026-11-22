@@ -218,7 +218,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                   if (!image) return null;
                   return (
                     <div key={image.src} className="w-full" data-image-index={index}>
-                      <div className="group overflow-hidden rounded-lg bg-gray-200">
+                      <div className="overflow-hidden rounded-lg bg-gray-200">
                         <Image
                           src={image.src}
                           alt={image.alt}
@@ -232,7 +232,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                           quality={85}
                           loading="lazy"
                           decoding="async"
-                          className="h-auto w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] motion-reduce:transform-none"
+                          className="h-auto w-full object-cover"
                         />
                       </div>
                     </div>

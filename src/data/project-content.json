@@ -5,6 +5,8 @@
       "client": "salt studio.",
       "service": "Brand Creation",
       "date": "2025",
+      "sector": "",
+      "credits": "",
       "description": "O Salt Studio acrescenta às marcas a pitada que lhes falta. Esta ideia orienta o posicionamento e o tom de comunicação do estúdio.",
       "texts": [
         "O nome Salt nasce da ideia de acrescentar às marcas a pitada que lhes falta.",
@@ -82,6 +84,8 @@
       "client": "Periferias",
       "service": "Visual Identity",
       "date": "2025",
+      "sector": "Test Sector",
+      "credits": "Test Credits",
       "description": "A identidade visual nasce da geografia e das características dos territórios percorridos pelo Festival Periferias, traduzidas numa linguagem gráfica orgânica e em constante transformação.",
       "texts": [
         "Periferia, não como margem, mas como força em movimento. Na sua 13.ª edição, o Festival percorreu 15 localidades entre Portugal e Espanha.",
@@ -163,6 +167,8 @@
       "client": "KIX Visuals",
       "service": "Brand Creation",
       "date": "2025",
+      "sector": "",
+      "credits": "",
       "description": "KIX Visuals is a video production company. Custom lettering and a mascot give the studio a distinctive personality across its visual identity.",
       "texts": [
         "KIX Visuals is a video production company that collaborates with brands and businesses to create audiovisual content.",
@@ -253,6 +259,8 @@
       "client": "Resonance Music Label",
       "service": "Brand Creation",
       "date": "2025",
+      "sector": "",
+      "credits": "",
       "description": "Resonance Music Label nasce entre o clássico e o moderno. A identidade combina uma tipografia livre com um sistema visual flexível que prolonga a música para além do som.",
       "texts": [
         "Resonance Music Label nasce entre o clássico e o moderno. A identidade acompanha esse equilíbrio: contida, mas instável.",
@@ -343,6 +351,8 @@
       "client": "JOYN",
       "service": "Brand Creation",
       "date": "2025",
+      "sector": "",
+      "credits": "",
       "description": "JOYN visual identity and brand applications.",
       "texts": [
         "The JOYN visual identity is introduced through its core design elements.",
@@ -410,6 +420,8 @@
       "client": "Bloom Hive",
       "service": "Brand Creation",
       "date": "2025",
+      "sector": "",
+      "credits": "",
       "description": "Bloom Hive visual identity and brand applications.",
       "texts": [
         "The Bloom Hive visual identity is introduced through its core design elements.",
@@ -492,6 +504,8 @@
       "client": "Situações Delicadas",
       "service": "Brand Creation",
       "date": "2025",
+      "sector": "",
+      "credits": "",
       "description": "Identidade visual e aplicações da marca Situações Delicadas.",
       "texts": [
         "A identidade visual de Situações Delicadas apresenta os elementos centrais da marca.",

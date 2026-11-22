@@ -55,7 +55,7 @@ function DesignGridTile({
             <span>{type}</span>
             <span>{item.year}</span>
           </div>
-          <p className="text-left font-inter text-[clamp(14px,2.1vw,40px)] font-bold lowercase leading-[1.05] text-black">
+          <p className="text-left font-inter text-[clamp(14px,2.1vw,40px)] font-bold lowercase leading-[1.05] tracking-[-0.05em] text-black">
             {item.title}
           </p>
         </div>

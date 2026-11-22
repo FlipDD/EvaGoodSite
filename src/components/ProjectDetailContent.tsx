@@ -53,38 +53,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
     { label: metadataLabels.credits, value: localizedProject.credits },
   ].filter((item) => item.value?.trim());
   const imageScrollerRef = useRef<HTMLDivElement>(null);
-  const projectAsideRef = useRef<HTMLElement>(null);
-  const [metadataBottomOffset, setMetadataBottomOffset] = useState<number | null>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [displayedImage, setDisplayedImage] = useState(0);
   const [textPhase, setTextPhase] = useState<'visible' | 'exit'>('visible');
-
-  useEffect(() => {
-    const scroller = imageScrollerRef.current;
-    const aside = projectAsideRef.current;
-    const firstRow = scroller?.querySelector<HTMLElement>('[data-image-row-index="0"]');
-    if (!scroller || !aside || !firstRow) return;
-
-    const updateOffset = () => {
-      const rowBottom = firstRow.getBoundingClientRect().bottom - scroller.getBoundingClientRect().top + scroller.scrollTop;
-      const paddingBottom = Number.parseFloat(window.getComputedStyle(aside).paddingBottom) || 0;
-      setMetadataBottomOffset(Math.max(0, aside.clientHeight - paddingBottom - rowBottom));
-    };
-
-    const observer = new ResizeObserver(updateOffset);
-    observer.observe(scroller);
-    observer.observe(aside);
-    observer.observe(firstRow);
-    window.addEventListener('resize', updateOffset);
-    updateOffset();
-    const settleTimer = window.setTimeout(updateOffset, 700);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', updateOffset);
-      window.clearTimeout(settleTimer);
-    };
-  }, [localizedProject]);
 
   useEffect(() => {
     const scroller = imageScrollerRef.current;
@@ -167,7 +138,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </h1>
       </ScrollReveal>
 
-      <div className="space-y-8 px-4 sm:space-y-10 sm:px-10 md:hidden">
+      <div className="space-y-8 px-4 pb-4 sm:space-y-10 sm:px-10 sm:pb-10 md:hidden">
         {localizedProject.images.map((image, index) => (
           <ScrollReveal key={image.src} className="space-y-6" delay={Math.min((index % 4) * 70, 210)}>
             {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (
@@ -197,7 +168,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       </div>
 
       <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height))] md:flex-row">
-        <aside ref={projectAsideRef} className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pl-10">
+        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pl-10">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
               className="mb-0 font-inter text-6xl font-bold"
@@ -220,7 +191,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
               {bodyText}
             </p>
           </div>
-          <div className="mt-8 shrink-0 space-y-1 md:mt-auto" style={metadataBottomOffset === null ? undefined : { marginBottom: `${metadataBottomOffset}px` }}>
+          <div className="mt-8 shrink-0 space-y-1 md:mt-auto">
             {metadataItems.map(({ label, value }) => (
               <p key={label} className="font-inter text-[0.85rem] sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
                 <b>{label}:</b> {value}
@@ -239,7 +210,6 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
               >
               <div
                 className="grid gap-3 sm:gap-5"
-                data-image-row-index={rowIndex}
                 style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
               >
                 {row.map((index) => {

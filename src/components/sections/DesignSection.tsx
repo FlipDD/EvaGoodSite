@@ -36,7 +36,7 @@ function DesignGridTile({
         draggable={false}
         loading="lazy"
         decoding="async"
-        className="block h-full w-full object-cover"
+        className="block h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:transform-none"
       />
 
       <div

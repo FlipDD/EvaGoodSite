@@ -51,11 +51,11 @@ function DesignGridTile({
         <div
           className="design-tile-meta-panel flex h-full w-full -translate-y-full flex-col justify-end gap-2 rounded-t-none rounded-b-[12px] bg-white p-[3.5%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
         >
-          <div className="flex items-start justify-between gap-4 font-inter text-[clamp(8px,0.75vw,14px)] uppercase tracking-wide text-black">
+          <div className="flex items-start justify-between gap-4 font-inter text-[clamp(8px,0.75vw,14px)] lowercase tracking-wide text-black">
             <span>{type}</span>
             <span>{item.year}</span>
           </div>
-          <p className="text-center font-inter text-[clamp(14px,2.1vw,40px)] font-bold uppercase leading-[1.05] text-black">
+          <p className="text-left font-inter text-[clamp(14px,2.1vw,40px)] font-bold lowercase leading-[1.05] text-black">
             {item.title}
           </p>
         </div>

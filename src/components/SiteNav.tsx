@@ -9,9 +9,9 @@ import { useLocale } from '@/lib/locale';
 export const SITE_HEADER_HEIGHT = 'var(--site-header-height)';
 
 const NAV_ICONS = [
-  <Image key="design" src="/images/icons/nav-icon-1.png" alt="" width={40} height={40} unoptimized className="h-8 w-8 sm:h-9 sm:w-9" />,
-  <Image key="art" src="/images/icons/nav-icon-2.png" alt="" width={40} height={40} unoptimized className="h-8 w-8 sm:h-9 sm:w-9" />,
-  <Image key="contact" src="/images/icons/nav-icon-3.png" alt="" width={40} height={40} unoptimized className="h-8 w-8 sm:h-9 sm:w-9" />,
+  <Image key="design" src="/images/icons/nav-icon-1.png" alt="" width={40} height={40} unoptimized className="h-12 w-12 sm:h-9 sm:w-9" />,
+  <Image key="art" src="/images/icons/nav-icon-2.png" alt="" width={40} height={40} unoptimized className="h-12 w-12 sm:h-9 sm:w-9" />,
+  <Image key="contact" src="/images/icons/nav-icon-3.png" alt="" width={40} height={40} unoptimized className="h-12 w-12 sm:h-9 sm:w-9" />,
 ];
 
 function NavSquareButton({
@@ -36,7 +36,7 @@ function NavSquareButton({
       onClick={onClick}
       aria-label={label}
       aria-current={isActive ? 'page' : undefined}
-      className={`nav-square-btn group relative flex h-11 w-11 items-center justify-center rounded-2xl transition-[color,background-color,transform] duration-300 ease-out hover:z-20 hover:scale-110 focus-visible:z-20 focus-visible:scale-110 motion-reduce:transform-none sm:h-[60px] sm:w-[60px] sm:rounded-[20px] ${
+      className={`nav-square-btn group relative flex h-16 w-16 items-center justify-center rounded-2xl transition-[color,background-color,transform] duration-300 ease-out hover:z-20 hover:scale-110 focus-visible:z-20 focus-visible:scale-110 motion-reduce:transform-none sm:h-[60px] sm:w-[60px] sm:rounded-[20px] ${
         isActive ? 'nav-square-btn-active' : 'nav-square-btn-inactive'
       }`}
     >
@@ -138,7 +138,7 @@ export function SidebarNav() {
 
   return (
     <nav
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 bg-transparent p-2 sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-[calc(var(--site-header-height)_+_clamp(24px,3.75vw,72px))] sm:flex-col sm:justify-start sm:gap-2.5 sm:p-0"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-center gap-6 bg-transparent p-2 sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-[calc(var(--site-header-height)_+_clamp(24px,3.75vw,72px))] sm:flex-col sm:justify-start sm:gap-2.5 sm:p-0"
       aria-label={locale === 'pt' ? 'Navegação principal' : 'Main navigation'}
     >
       {items.map(({ section, label, icon, rotateLeft }) => (

@@ -9,9 +9,9 @@ import { useLocale } from '@/lib/locale';
 export const SITE_HEADER_HEIGHT = 'var(--site-header-height)';
 
 const NAV_ICONS = [
-  <Image key="design" src="/images/icons/nav-icon-1.png" alt="" width={40} height={40} className="h-7 w-7 sm:h-9 sm:w-9" />,
-  <Image key="art" src="/images/icons/nav-icon-2.png" alt="" width={40} height={40} className="h-7 w-7 sm:h-9 sm:w-9" />,
-  <Image key="contact" src="/images/icons/nav-icon-3.png" alt="" width={40} height={40} className="h-7 w-7 sm:h-9 sm:w-9" />,
+  <Image key="design" src="/images/icons/nav-icon-1.png" alt="" width={40} height={40} unoptimized className="h-8 w-8 sm:h-9 sm:w-9" />,
+  <Image key="art" src="/images/icons/nav-icon-2.png" alt="" width={40} height={40} unoptimized className="h-8 w-8 sm:h-9 sm:w-9" />,
+  <Image key="contact" src="/images/icons/nav-icon-3.png" alt="" width={40} height={40} unoptimized className="h-8 w-8 sm:h-9 sm:w-9" />,
 ];
 
 function NavSquareButton({
@@ -89,12 +89,9 @@ export function SiteHeader() {
   const { locale, setLocale } = useLocale();
   return (
     <header
-      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-4 sm:px-10"
-      style={{
-        backgroundColor: '#ffffff',
-      }}
+      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between bg-transparent px-4 sm:px-10"
     >
-      <Link href="/#home" className="relative block h-9 w-28 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
+      <Link href="/#home" className="relative z-10 block h-9 w-28 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
         <Image
           src="/images/yeyelogo.svg"
           alt="Yé-Yé Logo"
@@ -104,7 +101,7 @@ export function SiteHeader() {
         />
       </Link>
 
-      <div className="flex shrink-0 items-center gap-3 sm:gap-8">
+      <div className="relative z-10 flex shrink-0 items-center gap-3 sm:gap-8">
         <button
           type="button"
           onClick={() => setLocale(locale === 'en' ? 'pt' : 'en')}

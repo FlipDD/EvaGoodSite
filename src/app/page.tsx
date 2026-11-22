@@ -70,21 +70,21 @@ export default function Home() {
 
   return (
     <>
+      <div
+        aria-hidden
+        className="alive-gradient landing-gradient pointer-events-none fixed inset-0 z-0"
+        style={{
+          backgroundColor: '#ffffff',
+          backgroundImage:
+            'radial-gradient(ellipse 70% 34% at 100% 8%, rgba(104, 207, 194, 0.38) 0%, rgba(104, 207, 194, 0) 100%), radial-gradient(ellipse 54% 32% at 92% 52%, rgba(205, 235, 157, 0.22) 0%, rgba(205, 235, 157, 0) 100%), radial-gradient(ellipse 66% 40% at 100% 88%, rgba(226, 181, 224, 0.38) 0%, rgba(226, 181, 224, 0) 100%)',
+        }}
+      />
       <SidebarNav />
       <main
         ref={mainRef}
-        className="relative isolate mt-[var(--site-header-height)] h-[calc(100dvh_-_var(--site-header-height))] overflow-y-auto snap-y snap-mandatory"
+        className="relative z-10 isolate mt-[var(--site-header-height)] h-[calc(100dvh_-_var(--site-header-height))] overflow-y-auto snap-y snap-mandatory"
       >
         <div className="relative">
-          <div
-            aria-hidden
-            className="alive-gradient landing-gradient pointer-events-none absolute inset-0 z-0"
-            style={{
-              backgroundColor: '#ffffff',
-              backgroundImage:
-                'radial-gradient(ellipse 70% 34% at 100% 8%, rgba(104, 207, 194, 0.38) 0%, rgba(104, 207, 194, 0) 100%), radial-gradient(ellipse 54% 32% at 92% 52%, rgba(205, 235, 157, 0.22) 0%, rgba(205, 235, 157, 0) 100%), radial-gradient(ellipse 66% 40% at 100% 88%, rgba(226, 181, 224, 0.38) 0%, rgba(226, 181, 224, 0) 100%)',
-            }}
-          />
           <HomeSection />
           <DesignSection />
           <ArtSection />

@@ -316,7 +316,7 @@ export function ArtSection() {
     >
       <div
         ref={scrollContainerRef}
-        className="flex min-h-0 flex-1 items-center gap-[clamp(8px,2.22vh,16px)] overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
+        className="flex min-h-0 flex-1 items-center gap-2 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
         onScroll={handleLoopScroll}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
@@ -342,7 +342,7 @@ export function ArtSection() {
                 className="flex h-auto w-fit flex-shrink-0 flex-col"
                 delay={isClone ? 0 : Math.min(index * 75, 300)}
               >
-                <div className="flex h-[calc(100dvh_-_var(--site-header-height)_-_10rem)] min-h-0 shrink-0 items-center justify-center md:h-[calc(100dvh_-_var(--site-header-height)_-_6.5rem)]">
+                <div className="flex h-[calc(100dvh_-_var(--site-header-height)_-_14rem)] min-h-0 shrink-0 items-center justify-center md:h-[calc(100dvh_-_var(--site-header-height)_-_11rem)]">
                   <button
                     type="button"
                     onClick={() => openSlider(index)}

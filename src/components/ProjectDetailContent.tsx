@@ -162,7 +162,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           </ScrollReveal>
         ))}
 
-        <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-[0.85rem] sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
+        <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-[0.8rem] sm:text-[0.9rem]" style={{ color: '#180F2A' }}>
           {metadataItems.map(({ label, value }) => <p key={label}><b>{label}:</b> {value}</p>)}
         </div>
       </div>
@@ -193,7 +193,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           </div>
           <div className="mt-8 shrink-0 space-y-1 md:mt-auto">
             {metadataItems.map(({ label, value }) => (
-              <p key={label} className="font-inter text-[0.85rem] sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
+              <p key={label} className="font-inter text-[0.8rem] sm:text-[0.9rem]" style={{ color: '#180F2A' }}>
                 <b>{label}:</b> {value}
               </p>
             ))}

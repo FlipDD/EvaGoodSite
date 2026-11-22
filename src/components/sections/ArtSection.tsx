@@ -316,7 +316,7 @@ export function ArtSection() {
     >
       <div
         ref={scrollContainerRef}
-        className="flex min-h-0 flex-1 items-center gap-2 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
+        className="flex min-h-0 flex-1 items-center gap-2 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full pl-2"
         onScroll={handleLoopScroll}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}

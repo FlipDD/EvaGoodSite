@@ -116,7 +116,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
   return (
     <>
-      <ScrollReveal className="px-5 pb-6 pt-6 sm:px-8 md:hidden">
+      <ScrollReveal className="px-4 pb-6 pt-6 sm:px-10 md:hidden">
         <h1
           className="font-inter text-4xl font-bold leading-tight sm:text-5xl"
           style={{ color: '#180F2A' }}
@@ -127,7 +127,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </h1>
       </ScrollReveal>
 
-      <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-8 md:hidden">
+      <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-10 md:hidden">
         {localizedProject.images.map((image, index) => (
           <ScrollReveal key={image.src} className="space-y-6" delay={Math.min((index % 4) * 70, 210)}>
             {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (
@@ -159,7 +159,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       </div>
 
       <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
-        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pb-4">
+        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pb-4 md:pl-10">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
               className="mb-0 font-inter text-6xl font-bold"

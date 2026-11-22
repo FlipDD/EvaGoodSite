@@ -209,7 +209,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                 delay={Math.min((rowIndex % 3) * 70, 140)}
               >
               <div
-                className="grid gap-3 sm:gap-5"
+                className="grid gap-4 sm:gap-8"
                 style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
               >
                 {row.map((index) => {

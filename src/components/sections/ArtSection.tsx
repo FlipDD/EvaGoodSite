@@ -312,7 +312,7 @@ export function ArtSection() {
     <section
       ref={sectionRef}
       id="art"
-      className="relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col py-4 pb-24 pl-4 pr-4 md:pb-4 md:pl-8 md:pr-8"
+      className="relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col py-4 pb-24 md:pb-4"
     >
       <div
         ref={scrollContainerRef}

@@ -159,7 +159,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       </div>
 
       <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
-        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pb-4">
+        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pb-4">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
               className="mb-0 font-inter text-6xl font-bold"

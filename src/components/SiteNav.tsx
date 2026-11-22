@@ -111,6 +111,12 @@ export function SiteHeader() {
           {locale === 'en' ? 'PT' : 'EN'}
         </button>
         <a
+          href="mailto:yeyeohno@gmail.com"
+          className="rounded-full bg-[#73168c] px-4 py-2 font-inter text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#5f1174] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73168c]"
+        >
+          {locale === 'en' ? "let's talk" : 'agendar conversa'}
+        </a>
+        <a
           href="https://www.instagram.com/yeye.ohno/"
           target="_blank"
           rel="noopener noreferrer"

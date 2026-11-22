@@ -6,7 +6,7 @@ import type { Project } from '@/types/project';
 import { useLocale } from '@/lib/locale';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
-const GALLERY_GAP = 'clamp(8px, 1vw, 20px)';
+const GALLERY_GAP = 'clamp(9.6px, 1.2vw, 24px)';
 const DESIGN_GRID_SCROLL_KEY = 'design-grid-scroll-top';
 
 function DesignGridTile({

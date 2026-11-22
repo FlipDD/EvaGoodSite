@@ -138,7 +138,7 @@ export function SidebarNav() {
 
   return (
     <nav
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 bg-transparent p-2 sm:inset-x-auto sm:bottom-auto sm:left-8 sm:top-[calc(var(--site-header-height)_+_clamp(24px,3.75vw,72px))] sm:flex-col sm:justify-start sm:gap-2.5 sm:p-0"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-row justify-around gap-1 bg-transparent p-2 sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-[calc(var(--site-header-height)_+_clamp(24px,3.75vw,72px))] sm:flex-col sm:justify-start sm:gap-2.5 sm:p-0"
       aria-label={locale === 'pt' ? 'Navegação principal' : 'Main navigation'}
     >
       {items.map(({ section, label, icon, rotateLeft }) => (

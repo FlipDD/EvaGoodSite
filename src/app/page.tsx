@@ -74,7 +74,7 @@ export default function Home() {
         aria-hidden
         className="alive-gradient landing-gradient pointer-events-none fixed inset-0 z-0"
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: '#FBFFE3',
           backgroundImage:
             'radial-gradient(ellipse 70% 34% at 100% 8%, rgba(104, 207, 194, 0.38) 0%, rgba(104, 207, 194, 0) 100%), radial-gradient(ellipse 54% 32% at 92% 52%, rgba(205, 235, 157, 0.22) 0%, rgba(205, 235, 157, 0) 100%), radial-gradient(ellipse 66% 40% at 100% 88%, rgba(226, 181, 224, 0.38) 0%, rgba(226, 181, 224, 0) 100%)',
         }}

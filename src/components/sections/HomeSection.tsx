@@ -14,8 +14,8 @@ export function HomeSection() {
     const lookAtPointer = (event: PointerEvent) => {
       if (event.pointerType && event.pointerType !== 'mouse') return;
 
-      const x = ((event.clientX / window.innerWidth) - 0.5) * 24;
-      const y = ((event.clientY / window.innerHeight) - 0.5) * 18;
+      const x = ((event.clientX / window.innerWidth) - 0.5) * 48;
+      const y = ((event.clientY / window.innerHeight) - 0.5) * 36;
 
       if (animationFrame !== undefined) cancelAnimationFrame(animationFrame);
       animationFrame = requestAnimationFrame(() => {

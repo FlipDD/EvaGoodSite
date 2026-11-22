@@ -167,7 +167,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </h1>
       </ScrollReveal>
 
-      <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-10 md:hidden">
+      <div className="space-y-8 px-4 sm:space-y-10 sm:px-10 md:hidden">
         {localizedProject.images.map((image, index) => (
           <ScrollReveal key={image.src} className="space-y-6" delay={Math.min((index % 4) * 70, 210)}>
             {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (
@@ -196,8 +196,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </div>
       </div>
 
-      <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
-        <aside ref={projectAsideRef} className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pb-4 md:pl-10">
+      <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height))] md:flex-row">
+        <aside ref={projectAsideRef} className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pl-10">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
               className="mb-0 font-inter text-6xl font-bold"
@@ -230,7 +230,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </aside>
 
         <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
-          <div className="space-y-5 p-4 sm:space-y-8 sm:p-8 sm:pr-10">
+          <div className="space-y-5 px-4 pt-4 sm:space-y-8 sm:pl-8 sm:pr-10 sm:pt-8">
             {(localizedProject.imageRows ?? localizedProject.images.map((_, index) => [index])).map((row, rowIndex) => (
               <ScrollReveal
                 key={`row-${rowIndex}`}

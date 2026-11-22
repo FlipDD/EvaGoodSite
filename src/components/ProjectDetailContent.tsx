@@ -129,9 +129,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
 
       <div className="space-y-8 px-4 pb-8 sm:space-y-10 sm:px-8 md:hidden">
         {localizedProject.images.map((image, index) => (
-          <ScrollReveal key={image.src} className="space-y-4" delay={Math.min((index % 4) * 70, 210)}>
+          <ScrollReveal key={image.src} className="space-y-6" delay={Math.min((index % 4) * 70, 210)}>
             {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (
-              <p className="font-inter text-base leading-relaxed text-left sm:text-lg" style={{ color: '#180F2A' }}>
+              <p className="font-inter text-[0.85rem] leading-relaxed text-left sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
                 {getImageText(localizedProject, index)}
               </p>
             )}
@@ -151,7 +151,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           </ScrollReveal>
         ))}
 
-        <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+        <div className="space-y-1 border-t border-[#180F2A]/15 pt-5 font-inter text-[0.85rem] sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
           {localizedProject.client && <p><b>{labels.client}:</b> {localizedProject.client}</p>}
           {localizedProject.service && <p><b>{labels.service}:</b> {localizedProject.service}</p>}
           {localizedProject.date && <p><b>{labels.date}:</b> {localizedProject.date}</p>}
@@ -159,7 +159,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       </div>
 
       <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height)_-_4.5rem)] md:flex-row">
-        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pb-4">
+        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pb-4">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
               className="mb-0 font-inter text-6xl font-bold"
@@ -172,7 +172,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
             <p
               aria-live="polite"
               key={bodyText}
-              className={`mb-0 mt-5 font-inter text-base leading-relaxed text-left sm:mt-8 sm:text-lg ${
+              className={`mb-0 mt-5 font-inter text-[0.85rem] leading-relaxed text-left sm:mt-8 sm:text-[0.95rem] ${
                 textPhase === 'exit'
                   ? 'opacity-0 transition-opacity duration-150'
                   : 'project-description-enter'
@@ -184,17 +184,17 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           </div>
           <div className="mt-8 shrink-0 space-y-1 md:mt-auto">
             {localizedProject.client && (
-              <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+              <p className="font-inter text-[0.85rem] sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
                 <b>{labels.client}:</b> {localizedProject.client}
               </p>
             )}
             {localizedProject.service && (
-              <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+              <p className="font-inter text-[0.85rem] sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
                 <b>{labels.service}:</b> {localizedProject.service}
               </p>
             )}
             {localizedProject.date && (
-              <p className="font-inter text-base sm:text-lg" style={{ color: '#180F2A' }}>
+              <p className="font-inter text-[0.85rem] sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
                 <b>{labels.date}:</b> {localizedProject.date}
               </p>
             )}

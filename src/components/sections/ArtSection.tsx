@@ -375,11 +375,11 @@ export function ArtSection() {
                   />
                 </div>
 
-                <div className="mt-[clamp(4px,0.9vh,8px)] shrink-0 space-y-[clamp(2px,0.45vh,4px)]">
-                  <h3 className="text-[clamp(12px,2vh,18px)] font-bold font-inter" style={{ color: '#73168C' }}>
+                <div className="mt-[clamp(4px,0.9vh,8px)] shrink-0 space-y-[clamp(1px,0.225vh,2px)]">
+                  <h3 className="font-inter text-[clamp(13.6px,2.7455vh,24.75px)] font-semibold text-[#73168c]">
                     {piece.title}
                   </h3>
-                  <p className="text-[clamp(10px,1.56vh,14px)] font-inter" style={{ color: '#73168C' }}>
+                  <p className="font-inter text-[clamp(10.2px,1.7vh,15.3px)] text-[#180f2a]">
                     {piece.medium}, {piece.dimensions}, {piece.year}
                   </p>
                 </div>

@@ -93,6 +93,12 @@ export function ContactSection() {
           aria-hidden
         />
       </div>
+
+      <footer className="absolute bottom-0 left-0 z-10 w-full bg-[#DDA2EC] px-4 py-2 text-center">
+        <p className="font-manrope whitespace-nowrap text-xs leading-tight text-white">
+          &copy; 2026 Y&eacute;-Y&eacute;. All rights reserved
+        </p>
+      </footer>
     </section>
   );
 }

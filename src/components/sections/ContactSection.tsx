@@ -89,7 +89,7 @@ export function ContactSection() {
           alt=""
           fill
           loading="lazy"
-          className="object-contain"
+          className="object-contain [mix-blend-mode:exclusion]"
           aria-hidden
         />
       </div>

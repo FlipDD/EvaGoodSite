@@ -83,7 +83,7 @@ export function DesignSection() {
       className="relative z-10 box-border min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always pl-4 pr-4 pt-6 pb-24 sm:pl-[clamp(24px,18vw,346px)] sm:pr-[clamp(16px,2.1vw,40px)] sm:pt-[clamp(24px,3.75vw,72px)] sm:pb-8"
     >
       <div
-        className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-[clamp(8px,1vw,20px)]"
+        className="ml-auto grid w-3/4 grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-[clamp(8px,1vw,20px)]"
         style={{ columnGap: GALLERY_GAP, rowGap: GALLERY_GAP }}
       >
         {projects.map((item) => (

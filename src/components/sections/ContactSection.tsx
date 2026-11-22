@@ -28,7 +28,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="flex w-full flex-col justify-center lg:w-3/5">
+        <div className="flex w-full flex-col justify-center lg:w-3/5 lg:pt-6">
           <div className="mb-5">
             <Image
               src={locale === 'pt' ? '/images/contact/Alo\u0302_Icon.svg' : '/images/contact/Hiya_Icon.svg'}
@@ -37,7 +37,7 @@ export function ContactSection() {
               height={83}
               className="mb-2 h-auto w-[4.5rem]"
             />
-            <div className="max-w-md space-y-3 text-xs text-gray-800 font-inter leading-[1.35]">
+            <div className="w-full space-y-3 text-base text-gray-800 font-inter leading-[1.35]">
               {locale === 'pt' ? (
                 <>
                   <p>Sou a Eva, tamb&eacute;m conhecida como Y&eacute;-Y&eacute;. Designer gr&aacute;fica e artista independente.</p>
@@ -58,10 +58,10 @@ export function ContactSection() {
 
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Image src="/images/icons/Email_Icon.svg" alt="" width={12} height={12} className="h-3 w-3 shrink-0 object-contain" />
+              <Image src="/images/icons/Email_Icon.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
               <a
                 href="mailto:yeyeohnoye@gmail.com"
-                className="text-[10px] font-inter hover:opacity-80"
+                className="text-base font-inter hover:opacity-80"
                 style={{ color: '#73168C' }}
               >
                 yeyeohnoye@gmail.com
@@ -74,8 +74,8 @@ export function ContactSection() {
               aria-label="Y&#xE9;-Y&#xE9; on Instagram"
               className="flex items-center gap-2 hover:opacity-80"
             >
-              <Image src="/images/icons/Instagram_Icon.svg" alt="" width={12} height={12} className="h-3 w-3 shrink-0 object-contain" />
-              <span className="text-[10px] font-inter" style={{ color: '#73168C' }}>
+              <Image src="/images/icons/Instagram_Icon.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+              <span className="text-base font-inter" style={{ color: '#73168C' }}>
                 yeye.ohno
               </span>
             </a>

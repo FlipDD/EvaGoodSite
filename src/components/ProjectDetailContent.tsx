@@ -7,6 +7,8 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 
 export interface ProjectDetails {
   title: string;
+  titleMobile?: string;
+  titleDesktop?: string;
   client: string;
   service: string;
   date: string;
@@ -42,6 +44,8 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
       : project,
     [project, translation]
   );
+  const mobileTitle = localizedProject.titleMobile || localizedProject.title;
+  const desktopTitle = localizedProject.titleDesktop || localizedProject.title;
   const metadataLabels = locale === 'pt'
     ? { date: 'Data', client: 'Cliente', service: 'Servi\u00e7o', sector: 'Setor', credits: 'Cr\u00e9ditos' }
     : { date: 'Date', client: 'Client', service: 'Service', sector: 'Sector', credits: 'Credits' };
@@ -132,7 +136,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           className="font-inter text-4xl font-bold leading-tight sm:text-5xl"
           style={{ color: '#180F2A' }}
         >
-          {localizedProject.title.split('\n').map((line, index) => (
+          {mobileTitle.split('\n').map((line, index) => (
             <span className="block" key={`${line}-${index}`}>{line}</span>
           ))}
         </h1>
@@ -174,7 +178,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
               className="mb-0 font-inter text-6xl font-bold"
               style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
             >
-              {localizedProject.title.split('\n').map((line, index) => (
+              {desktopTitle.split('\n').map((line, index) => (
                 <span className="block" key={`${line}-${index}`}>{line}</span>
               ))}
             </h1>

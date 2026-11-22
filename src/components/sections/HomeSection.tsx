@@ -112,7 +112,7 @@ export function HomeSection() {
 
     const startStroke = (event: PointerEvent) => {
       if (event.button !== 0 && event.button !== 2) return;
-      event.preventDefault();
+      if (event.pointerType !== 'touch') event.preventDefault();
       activeLayer = undefined;
       activeContext = undefined;
       erasing = event.button === 2;
@@ -242,7 +242,7 @@ export function HomeSection() {
       <canvas
         ref={drawingCanvasRef}
         aria-label="Draw on the landing page with the left mouse button; erase with the right mouse button"
-        className="absolute inset-0 z-20 h-full w-full touch-none"
+        className="absolute left-0 top-0 z-20 h-[max(0px,calc(100%_-_8rem_-_env(safe-area-inset-bottom)_-_min(49.3%,45.83vw)))] w-full touch-pan-y sm:inset-0 sm:h-full sm:touch-none"
       />
     </section>
   );

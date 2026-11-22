@@ -1,6 +1,8 @@
 {
   "projects": {
     "salt-studio": {
+      "titleMobile": "salt \nstudio.",
+      "titleDesktop": "salt \nstudio.",
       "title": "salt \nstudio.",
       "client": "salt studio.",
       "service": "Brand Creation",
@@ -80,6 +82,8 @@
       ]
     },
     "periferias": {
+      "titleMobile": "Periferias festival de cine(ma)",
+      "titleDesktop": "Periferias festival de cine(ma)",
       "title": "Periferias festival de cine(ma)",
       "client": "Periferias",
       "service": "Visual Identity",
@@ -163,6 +167,8 @@
       ]
     },
     "kix-visuals": {
+      "titleMobile": "Kix Visuals",
+      "titleDesktop": "Kix Visuals",
       "title": "Kix Visuals",
       "client": "KIX Visuals",
       "service": "Brand Creation",
@@ -255,6 +261,8 @@
       ]
     },
     "resonance": {
+      "titleMobile": "Resonance Music Label",
+      "titleDesktop": "Resonance Music Label",
       "title": "Resonance Music Label",
       "client": "Resonance Music Label",
       "service": "Brand Creation",
@@ -347,6 +355,8 @@
       ]
     },
     "joyn": {
+      "titleMobile": "JOYN",
+      "titleDesktop": "JOYN",
       "title": "JOYN",
       "client": "JOYN",
       "service": "Brand Creation",
@@ -416,6 +426,8 @@
       ]
     },
     "bloomhive": {
+      "titleMobile": "Bloom Hive",
+      "titleDesktop": "Bloom Hive",
       "title": "Bloom Hive",
       "client": "Bloom Hive",
       "service": "Brand Creation",
@@ -500,6 +512,8 @@
       ]
     },
     "situacoes-delicadas": {
+      "titleMobile": "Situações Delicadas",
+      "titleDesktop": "Situações Delicadas",
       "title": "Situações Delicadas",
       "client": "Situações Delicadas",
       "service": "Brand Creation",

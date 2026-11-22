@@ -202,7 +202,7 @@ export function HomeSection() {
       id="home"
       className="relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
-      <h1 className="absolute bottom-[8%] right-[4%] z-10 text-right font-satoshi text-[clamp(1.05rem,1.575vw,1.425rem)] font-normal leading-[1.25] tracking-normal text-[#1B102B]">
+      <h1 className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[4%] z-10 text-right font-satoshi text-[clamp(1.05rem,1.575vw,1.425rem)] font-normal leading-[1.25] tracking-normal text-[#1B102B] sm:bottom-[5%]">
         graphic designer<br />
         visual artist
       </h1>

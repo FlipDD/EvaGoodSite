@@ -44,17 +44,17 @@ function DesignGridTile({
       />
 
       <div
-        className="pointer-events-none absolute right-[5.3%] top-0 z-10 h-[27.5%] w-[51.2%] overflow-hidden rounded-b-[12px]"
+        className="pointer-events-none absolute right-[5.3%] top-0 z-10 h-[35%] w-[51.2%] overflow-hidden rounded-b-[12px] sm:h-[27.5%]"
         aria-hidden
       >
         <div
           className="design-tile-meta-panel flex h-full w-full -translate-y-full flex-col justify-end gap-2 rounded-t-none rounded-b-[12px] bg-white p-[3.5%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
         >
-          <div className="flex items-start justify-between gap-4 font-inter text-[clamp(8px,0.75vw,14px)] lowercase tracking-wide text-black">
+          <div className="flex items-start justify-between gap-4 font-inter text-[clamp(12px,0.75vw,14px)] lowercase tracking-wide text-black sm:text-[clamp(8px,0.75vw,14px)]">
             <span>{type}</span>
             <span>{item.year}</span>
           </div>
-          <p className="text-left font-inter text-[clamp(14px,2.1vw,40px)] font-bold lowercase leading-[1.05] tracking-[-0.05em] text-black">
+          <p className="text-left font-inter text-[28px] font-bold lowercase leading-[1.05] tracking-[-0.05em] text-black sm:text-[clamp(14px,2.1vw,40px)]">
             {item.title}
           </p>
         </div>

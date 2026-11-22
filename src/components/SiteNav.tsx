@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { scrollToSection, type SectionId } from '@/lib/sections';
 import { useLocale } from '@/lib/locale';
@@ -86,10 +87,12 @@ function NavSquareLink({
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const { locale, setLocale } = useLocale();
+  const isProjectPage = pathname.startsWith('/design/');
   return (
     <header
-      className="fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between bg-transparent px-4 sm:px-10"
+      className={`fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-4 sm:px-10 ${isProjectPage ? 'bg-[#EEEDE4]/70 backdrop-blur-sm sm:bg-transparent sm:backdrop-blur-none' : 'bg-transparent'}`}
     >
       <Link href="/#home" className="relative z-10 block h-9 w-28 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
         <Image

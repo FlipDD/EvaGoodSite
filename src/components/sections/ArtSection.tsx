@@ -312,11 +312,11 @@ export function ArtSection() {
     <section
       ref={sectionRef}
       id="art"
-      className="relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col py-4 pb-24 md:pb-4"
+      className="relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col py-[clamp(8px,1.78vh,16px)] pb-[clamp(8px,2.67vh,24px)] md:pb-[clamp(8px,1.78vh,16px)]"
     >
       <div
         ref={scrollContainerRef}
-        className="flex min-h-0 flex-1 items-stretch gap-8 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
+        className="flex min-h-0 flex-1 items-center gap-[clamp(8px,2.22vh,16px)] overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none w-full"
         onScroll={handleLoopScroll}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
@@ -336,13 +336,13 @@ export function ArtSection() {
               key={`${piece.id}-${cycle}`}
               data-loop-start={cycle === 1 && index === 0 ? '' : undefined}
               aria-hidden={isClone || undefined}
-              className="flex h-full min-h-0 w-fit flex-shrink-0"
+              className="flex h-auto w-fit flex-shrink-0"
             >
               <ScrollReveal
-                className="flex h-full min-h-0 w-fit flex-shrink-0 flex-col"
+                className="flex h-auto w-fit flex-shrink-0 flex-col"
                 delay={isClone ? 0 : Math.min(index * 75, 300)}
               >
-                <div className="flex min-h-0 flex-1 items-center justify-center">
+                <div className="flex h-[calc(100dvh_-_var(--site-header-height)_-_10rem)] min-h-0 shrink-0 items-center justify-center md:h-[calc(100dvh_-_var(--site-header-height)_-_6.5rem)]">
                   <button
                     type="button"
                     onClick={() => openSlider(index)}
@@ -359,7 +359,7 @@ export function ArtSection() {
                       draggable={false}
                       loading="lazy"
                       decoding="async"
-                      className="block max-h-full w-auto max-w-none rounded-lg object-contain"
+                      className="block h-full w-auto max-w-none rounded-lg object-contain"
                     />
                   </button>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -371,15 +371,15 @@ export function ArtSection() {
                     draggable={false}
                     loading="lazy"
                     decoding="async"
-                    className="hidden max-h-full w-auto max-w-none rounded-lg object-contain md:block"
+                    className="hidden h-full w-auto max-w-none rounded-lg object-contain md:block"
                   />
                 </div>
 
-                <div className="mt-2 shrink-0 space-y-1">
-                  <h3 className="text-lg font-bold font-inter" style={{ color: '#73168C' }}>
+                <div className="mt-[clamp(4px,0.9vh,8px)] shrink-0 space-y-[clamp(2px,0.45vh,4px)]">
+                  <h3 className="text-[clamp(12px,2vh,18px)] font-bold font-inter" style={{ color: '#73168C' }}>
                     {piece.title}
                   </h3>
-                  <p className="text-sm font-inter" style={{ color: '#73168C' }}>
+                  <p className="text-[clamp(10px,1.56vh,14px)] font-inter" style={{ color: '#73168C' }}>
                     {piece.medium}, {piece.dimensions}, {piece.year}
                   </p>
                 </div>

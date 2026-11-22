@@ -36,32 +36,14 @@ export function ContactSection() {
               aria-label="Yé-Yé on Instagram"
               className="flex items-center space-x-3 hover:opacity-80"
             >
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="#73168C" strokeWidth="1.5" />
-                <circle cx="12" cy="12" r="5" stroke="#73168C" strokeWidth="1.5" />
-                <circle cx="18" cy="6" r="1.15" fill="#73168C" />
-              </svg>
+              <Image src="/images/icons/Instagram_Icon.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
               <span className="text-base font-inter" style={{ color: '#73168C' }}>
                 yeye.ohno
               </span>
             </a>
 
             <div className="flex items-center space-x-3">
-              <svg
-                className="w-5 h-5 shrink-0"
-                style={{ color: '#73168C' }}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
+              <Image src="/images/icons/Email_Icon.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
               <a
                 href="mailto:yeyeohnoye@gmail.com"
                 className="text-base font-inter hover:opacity-80"

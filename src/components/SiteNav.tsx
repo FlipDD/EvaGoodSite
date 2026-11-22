@@ -93,7 +93,7 @@ export function SiteHeader() {
     >
       <Link href="/#home" className="relative z-10 block h-9 w-28 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
         <Image
-          src="/images/yeyelogo.svg"
+          src="/images/icons/logo.svg"
           alt="Yé-Yé Logo"
           fill
           className="object-contain object-left"
@@ -123,11 +123,7 @@ export function SiteHeader() {
           aria-label="Yé-Yé on Instagram"
           className="flex h-7 w-7 items-center justify-center text-[#e8e6dc] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C] sm:h-[33px] sm:w-[33px]"
         >
-          <svg className="h-full w-full" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="18" cy="6" r="1.15" fill="currentColor" />
-          </svg>
+          <Image src="/images/icons/Instagram_Icon.svg" alt="" width={33} height={33} className="h-full w-full object-contain" />
         </a>
       </div>
     </header>

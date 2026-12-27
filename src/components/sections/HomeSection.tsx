@@ -3,8 +3,10 @@
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { useLocale } from '@/lib/locale';
 
 export function HomeSection() {
+  const { locale } = useLocale();
   const pupilRef = useRef<SVGPathElement>(null);
   const drawingCanvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -41,6 +43,7 @@ export function HomeSection() {
     let colorIndex = 0;
     let activeLayer: StrokeLayer | undefined;
     let activeContext: CanvasRenderingContext2D | undefined;
+    let activePointerId: number | undefined;
     let erasing = false;
     let erasePoint: { x: number; y: number } | undefined;
     let renderFrame: number | undefined;
@@ -111,8 +114,10 @@ export function HomeSection() {
     };
 
     const startStroke = (event: PointerEvent) => {
+      if (activePointerId !== undefined) return;
       if (event.button !== 0 && event.button !== 2) return;
       if (event.pointerType !== 'touch') event.preventDefault();
+      activePointerId = event.pointerId;
       activeLayer = undefined;
       activeContext = undefined;
       erasing = event.button === 2;
@@ -161,6 +166,7 @@ export function HomeSection() {
     };
 
     const continueStroke = (event: PointerEvent) => {
+      if (event.pointerId !== activePointerId) return;
       if (!activeLayer && !erasing) return;
       const { x, y } = point(event);
       if (erasing) eraseAt(x, y);
@@ -171,10 +177,12 @@ export function HomeSection() {
       }
     };
 
-    const endStroke = () => {
+    const endStroke = (event: PointerEvent) => {
+      if (event.pointerId !== activePointerId) return;
       if (activeLayer) activeLayer.releasedAt = performance.now();
       activeLayer = undefined;
       activeContext = undefined;
+      activePointerId = undefined;
       erasing = false;
       erasePoint = undefined;
       requestRender();
@@ -186,6 +194,7 @@ export function HomeSection() {
     canvas.addEventListener('pointermove', continueStroke);
     canvas.addEventListener('pointerup', endStroke);
     canvas.addEventListener('pointercancel', endStroke);
+    canvas.addEventListener('lostpointercapture', endStroke);
     canvas.addEventListener('contextmenu', (event) => event.preventDefault());
     return () => {
       if (renderFrame !== undefined) cancelAnimationFrame(renderFrame);
@@ -194,6 +203,7 @@ export function HomeSection() {
       canvas.removeEventListener('pointermove', continueStroke);
       canvas.removeEventListener('pointerup', endStroke);
       canvas.removeEventListener('pointercancel', endStroke);
+      canvas.removeEventListener('lostpointercapture', endStroke);
     };
   }, []);
 
@@ -202,9 +212,9 @@ export function HomeSection() {
       id="home"
       className="relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
-      <h1 className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[4%] z-10 text-right font-satoshi text-[clamp(1.05rem,1.575vw,1.425rem)] font-normal leading-[1.25] tracking-normal text-[#1B102B] sm:bottom-[5%]">
-        graphic designer<br />
-        visual artist
+      <h1 className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[4%] z-10 text-right font-satoshi text-[0.8925rem] font-normal leading-[1.25] tracking-normal text-[#1B102B] sm:bottom-[5%] sm:text-[clamp(1.05rem,1.575vw,1.425rem)]">
+        {locale === 'pt' ? 'designer gráfica' : 'graphic designer'}<br />
+        {locale === 'pt' ? 'artista visual' : 'visual artist'}
       </h1>
       <div className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[5%] h-[49.3%] w-[74.8%] sm:bottom-[5%] sm:right-[4%] sm:h-[59.5%] sm:w-[59.5%]">
         <ScrollReveal className="h-full w-full">
@@ -242,7 +252,7 @@ export function HomeSection() {
       <canvas
         ref={drawingCanvasRef}
         aria-label="Draw on the landing page with the left mouse button; erase with the right mouse button"
-        className="absolute left-0 top-0 z-20 h-[max(0px,calc(100%_-_8rem_-_env(safe-area-inset-bottom)_-_min(49.3%,45.83vw)))] w-full touch-pan-y sm:inset-0 sm:h-full sm:touch-none"
+        className="absolute left-0 top-0 z-20 h-[max(0px,calc(100%_-_8rem_-_env(safe-area-inset-bottom)_-_min(49.3%,45.83vw)))] w-full touch-none sm:inset-0 sm:h-full"
       />
     </section>
   );

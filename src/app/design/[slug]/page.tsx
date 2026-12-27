@@ -23,7 +23,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div
-      className="relative h-screen overflow-y-auto pt-[var(--site-header-height)] md:overflow-hidden"
+      className="relative h-dvh overflow-y-auto pt-[var(--site-header-height)] md:h-screen md:overflow-hidden"
       style={{ backgroundColor: 'var(--background)' }}
     >
       <ProjectDetailContent project={project} />

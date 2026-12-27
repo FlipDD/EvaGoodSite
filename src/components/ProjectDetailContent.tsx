@@ -142,7 +142,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </h1>
       </ScrollReveal>
 
-      <div className="space-y-8 px-4 pb-4 sm:space-y-10 sm:px-10 sm:pb-10 md:hidden">
+      <div className="space-y-8 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:space-y-10 sm:px-10 sm:pb-[calc(6rem+env(safe-area-inset-bottom))] md:hidden">
         {localizedProject.images.map((image, index) => (
           <ScrollReveal key={image.src} className="space-y-6" delay={Math.min((index % 4) * 70, 210)}>
             {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (

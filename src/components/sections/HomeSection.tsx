@@ -9,6 +9,7 @@ export function HomeSection() {
   const { locale } = useLocale();
   const pupilRef = useRef<SVGPathElement>(null);
   const drawingCanvasRef = useRef<HTMLCanvasElement>(null);
+  const drawingStartAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let animationFrame: number | undefined;
@@ -34,6 +35,7 @@ export function HomeSection() {
 
   useEffect(() => {
     const canvas = drawingCanvasRef.current;
+    const drawingStartArea = drawingStartAreaRef.current;
     const context = canvas?.getContext('2d');
     if (!canvas || !context) return;
 
@@ -114,6 +116,7 @@ export function HomeSection() {
     };
 
     const startStroke = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' && window.matchMedia('(max-width: 639px)').matches && event.currentTarget === canvas) return;
       if (activePointerId !== undefined) return;
       if (event.button !== 0 && event.button !== 2) return;
       if (event.pointerType !== 'touch') event.preventDefault();
@@ -191,6 +194,7 @@ export function HomeSection() {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     canvas.addEventListener('pointerdown', startStroke);
+    drawingStartArea?.addEventListener('pointerdown', startStroke);
     canvas.addEventListener('pointermove', continueStroke);
     canvas.addEventListener('pointerup', endStroke);
     canvas.addEventListener('pointercancel', endStroke);
@@ -200,6 +204,7 @@ export function HomeSection() {
       if (renderFrame !== undefined) cancelAnimationFrame(renderFrame);
       window.removeEventListener('resize', resizeCanvas);
       canvas.removeEventListener('pointerdown', startStroke);
+      drawingStartArea?.removeEventListener('pointerdown', startStroke);
       canvas.removeEventListener('pointermove', continueStroke);
       canvas.removeEventListener('pointerup', endStroke);
       canvas.removeEventListener('pointercancel', endStroke);
@@ -252,7 +257,12 @@ export function HomeSection() {
       <canvas
         ref={drawingCanvasRef}
         aria-label="Draw on the landing page with the left mouse button; erase with the right mouse button"
-        className="absolute left-0 top-0 z-20 h-[max(0px,calc(100%_-_8rem_-_env(safe-area-inset-bottom)_-_min(49.3%,45.83vw)))] w-full touch-none sm:inset-0 sm:h-full"
+        className="absolute inset-0 z-20 h-full w-full touch-pan-y sm:touch-none"
+      />
+      <div
+        ref={drawingStartAreaRef}
+        aria-hidden
+        className="absolute left-0 top-0 z-30 h-[max(0px,calc(100%_-_8rem_-_env(safe-area-inset-bottom)_-_min(49.3%,45.83vw)))] w-full touch-none sm:hidden"
       />
     </section>
   );

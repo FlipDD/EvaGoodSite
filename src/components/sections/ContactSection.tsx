@@ -7,29 +7,29 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex items-center border-t border-[#d8d6ca] pl-4 pr-4 py-8 pb-24 md:h-[calc(100dvh_-_var(--site-header-height))] md:pl-56 md:pr-8 md:pb-8 lg:items-start lg:pt-[clamp(24px,3.75vw,72px)]"
+      className="relative z-10 min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex items-center border-t border-[#d8d6ca] pl-4 pr-4 py-8 pb-24 md:h-[calc(100dvh_-_var(--site-header-height))] md:pl-56 md:pr-8 md:pb-8 lg:pr-56"
       style={{
         backgroundColor: '#f4f6da',
         backgroundImage:
           'radial-gradient(ellipse 55% 65% at 100% 0%, rgba(180, 237, 128, 0.9) 0%, rgba(180, 237, 128, 0) 100%), radial-gradient(ellipse 58% 78% at 0% 4%, rgba(226, 181, 224, 0.8) 0%, rgba(226, 181, 224, 0) 100%), radial-gradient(ellipse 67% 60% at 90% 100%, rgba(144, 225, 202, 0.76) 0%, rgba(144, 225, 202, 0) 100%)',
       }}
     >
-      <ScrollReveal className="flex w-full flex-col items-center gap-6 sm:gap-8 lg:flex-row lg:items-start">
-        <div className="w-full lg:w-2/5">
-          <div className="relative mx-auto aspect-[680/760] w-full max-w-[35dvh] overflow-hidden rounded-lg lg:mx-0 lg:max-h-[70dvh] lg:max-w-none">
+      <ScrollReveal className="mx-auto flex w-full flex-col items-center gap-6 sm:gap-8 lg:max-w-[1100px] lg:flex-row lg:items-stretch">
+        <div className="w-full lg:flex lg:w-1/3 lg:items-center">
+          <div className="relative mx-auto aspect-[680/760] w-full max-w-[35dvh] overflow-hidden rounded-lg lg:mx-0 lg:w-[25.3vw] lg:max-w-none">
             <Image
               src="/images/contact/fotoCV.png"
               alt="Eva, also known as Y&#xE9;-Y&#xE9;"
               fill
-              sizes="(min-width: 1024px) 40vw, 35dvh"
+              sizes="(min-width: 1024px) 25.3vw, 35dvh"
               className="object-cover"
               priority
             />
           </div>
         </div>
 
-        <div className="flex w-full flex-col justify-center lg:w-3/5 lg:pt-6">
-          <div className="mb-5">
+        <div className="flex w-full flex-col justify-between lg:w-2/3">
+          <div className="mb-5 lg:max-w-[650px]">
             <Image
               src={locale === 'pt' ? '/images/contact/Alo\u0302_Icon.svg' : '/images/contact/Hiya_Icon.svg'}
               alt={locale === 'pt' ? 'Alô' : 'Hiya'}
@@ -37,7 +37,7 @@ export function ContactSection() {
               height={83}
               className="mb-2 h-auto w-[4.5rem]"
             />
-            <div className="w-full space-y-3 text-base text-gray-800 font-inter leading-[1.35]">
+            <div className="w-full space-y-3 text-base text-gray-800 font-inter leading-[1.35] lg:text-xl">
               {locale === 'pt' ? (
                 <>
                   <p>Sou a Eva, tamb&eacute;m conhecida como Y&eacute;-Y&eacute;. Designer gr&aacute;fica e artista independente.</p>
@@ -83,7 +83,7 @@ export function ContactSection() {
         </div>
       </ScrollReveal>
 
-      <div className="absolute bottom-4 right-4 w-32 h-32 pointer-events-none">
+      <div className="absolute bottom-8 right-8 h-60 w-96 pointer-events-none">
         <Image
           src="/images/yeyeolho.svg"
           alt=""

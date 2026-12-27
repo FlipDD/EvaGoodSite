@@ -20,6 +20,7 @@ function DesignGridTile({
   const type = locale === 'pt'
     ? item.type.replace('BRAND CREATION', 'CRIAÇÃO DE MARCA').replace('VISUAL IDENTITY', 'IDENTIDADE VISUAL')
     : item.type;
+  const isTwoLineTitle = item.slug === 'situacoes-delicadas';
   return (
     <button
       type="button"
@@ -44,7 +45,7 @@ function DesignGridTile({
       />
 
       <div
-        className="pointer-events-none absolute right-[5.3%] top-0 z-10 h-[35%] w-[51.2%] overflow-hidden rounded-b-[12px] sm:h-[27.5%]"
+        className={`pointer-events-none absolute right-[5.3%] top-0 z-10 w-[51.2%] overflow-hidden rounded-b-[12px] ${isTwoLineTitle ? 'h-[40.25%] sm:h-[31.625%]' : 'h-[35%] sm:h-[27.5%]'}`}
         aria-hidden
       >
         <div

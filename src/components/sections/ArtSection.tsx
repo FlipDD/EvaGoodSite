@@ -14,9 +14,11 @@ function getArtLoopWidth(container: HTMLElement) {
   return loopStart.getBoundingClientRect().left - container.getBoundingClientRect().left + container.scrollLeft;
 }
 
-function normalizeArtLoopPosition(position: number, loopWidth: number) {
+function keepArtLoopInMiddle(position: number, loopWidth: number) {
   if (loopWidth <= 0) return position;
-  return ((position % loopWidth) + loopWidth) % loopWidth;
+  if (position < loopWidth) return position + loopWidth;
+  if (position >= loopWidth * 2) return position - loopWidth;
+  return position;
 }
 
 export function ArtSection() {
@@ -26,9 +28,6 @@ export function ArtSection() {
   const isVisibleRef = useRef(false);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
-  const startYRef = useRef(0);
-  const touchDirectionRef = useRef<'horizontal' | 'vertical' | null>(null);
-  const scrollLeftRef = useRef(0);
   const animationFrameRef = useRef<number | undefined>(undefined);
   const autoScrollTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const isAutoScrollingRef = useRef(false);
@@ -77,7 +76,7 @@ export function ArtSection() {
 
       const container = scrollContainerRef.current;
       const loopWidth = getArtLoopWidth(container);
-      container.scrollLeft = normalizeArtLoopPosition(container.scrollLeft + 0.5, loopWidth);
+      container.scrollLeft = keepArtLoopInMiddle(container.scrollLeft + 0.5, loopWidth);
       animationFrameRef.current = requestAnimationFrame(autoScroll);
     };
 
@@ -111,7 +110,7 @@ export function ArtSection() {
       const walk = x - lastX;
       lastX = x;
       const loopWidth = getArtLoopWidth(scrollContainerRef.current);
-      scrollContainerRef.current.scrollLeft = normalizeArtLoopPosition(
+      scrollContainerRef.current.scrollLeft = keepArtLoopInMiddle(
         scrollContainerRef.current.scrollLeft - walk,
         loopWidth
       );
@@ -156,47 +155,31 @@ export function ArtSection() {
     };
   }, [resetAutoScrollTimer, stopAutoScroll]);
 
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const frame = requestAnimationFrame(() => {
+      const loopWidth = getArtLoopWidth(container);
+      if (loopWidth > 0) container.scrollLeft = loopWidth;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   const handleLoopScroll = () => {
     const container = scrollContainerRef.current;
     if (!container) return;
     const loopWidth = getArtLoopWidth(container);
-    const nextPosition = normalizeArtLoopPosition(container.scrollLeft, loopWidth);
+    const nextPosition = keepArtLoopInMiddle(container.scrollLeft, loopWidth);
     if (Math.abs(nextPosition - container.scrollLeft) > 1) container.scrollLeft = nextPosition;
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (!scrollContainerRef.current) return;
+  const handleTouchStart = () => {
     stopAutoScroll();
-    startXRef.current = e.touches[0].clientX;
-    startYRef.current = e.touches[0].clientY;
-    touchDirectionRef.current = null;
-    scrollLeftRef.current = scrollContainerRef.current.scrollLeft;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!scrollContainerRef.current) return;
-    const touch = e.touches[0];
-    const deltaX = touch.clientX - startXRef.current;
-    const deltaY = touch.clientY - startYRef.current;
-
-    if (!touchDirectionRef.current && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 8) {
-      touchDirectionRef.current = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
-      isDraggingRef.current = touchDirectionRef.current === 'horizontal';
-    }
-
-    if (touchDirectionRef.current !== 'horizontal' || !isDraggingRef.current) return;
-    e.preventDefault();
-    const loopWidth = getArtLoopWidth(scrollContainerRef.current);
-    const nextPosition = normalizeArtLoopPosition(scrollLeftRef.current - deltaX, loopWidth);
-    scrollContainerRef.current.scrollLeft = nextPosition;
-    startXRef.current = touch.clientX;
-    startYRef.current = touch.clientY;
-    scrollLeftRef.current = nextPosition;
+    isDraggingRef.current = true;
   };
 
   const handleTouchEnd = () => {
     isDraggingRef.current = false;
-    touchDirectionRef.current = null;
     if (isVisibleRef.current) {
       resetAutoScrollTimer();
     }
@@ -320,16 +303,16 @@ export function ArtSection() {
         onScroll={handleLoopScroll}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
         style={{
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',
           WebkitOverflowScrolling: 'touch',
-          touchAction: 'pan-y',
+          touchAction: 'pan-x pan-y',
         }}
       >
-        {[0, 1].flatMap((cycle) => artPieces.map((piece, index) => {
+        {[0, 1, 2].flatMap((cycle) => artPieces.map((piece, index) => {
           const isClone = cycle > 0;
           return (
             <div

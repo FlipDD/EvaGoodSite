@@ -342,7 +342,7 @@ export function ArtSection() {
                 className="flex h-auto w-fit flex-shrink-0 flex-col"
                 delay={isClone ? 0 : Math.min(index * 75, 300)}
               >
-                <div className="flex h-[calc(100dvh_-_var(--site-header-height)_-_14rem)] min-h-0 shrink-0 items-center justify-center md:h-[calc(100dvh_-_var(--site-header-height)_-_11rem)]">
+                <div className="flex h-[calc((100dvh_-_var(--site-header-height)_-_14rem)_*_0.75)] min-h-0 shrink-0 items-center justify-center md:h-[calc((100dvh_-_var(--site-header-height)_-_11rem)_*_0.75)]">
                   <button
                     type="button"
                     onClick={() => openSlider(index)}
@@ -376,7 +376,7 @@ export function ArtSection() {
                 </div>
 
                 <div className="mt-[clamp(4px,0.9vh,8px)] shrink-0 space-y-[clamp(1px,0.225vh,2px)]">
-                  <h3 className="font-inter text-[clamp(13.6px,2.7455vh,24.75px)] font-semibold text-[#73168c]">
+                  <h3 className="font-inter text-[clamp(10.2px,2.0591vh,18.5625px)] font-semibold text-[#73168c]">
                     {piece.title}
                   </h3>
                   <p className="font-inter text-[clamp(10.2px,1.7vh,15.3px)] text-[#180f2a]">

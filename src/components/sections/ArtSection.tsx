@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useEffect, useCallback, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArtPiece } from '@/types/art';
 import artData from '@/data/art.json';
 import { useLocale } from '@/lib/locale';
@@ -373,7 +374,7 @@ export function ArtSection() {
         }))}
       </div>
 
-      {activeSlide !== null && (
+      {activeSlide !== null && createPortal(
         <div
           className="gallery-dialog-enter fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4 backdrop-blur-md md:hidden"
           role="dialog"
@@ -457,7 +458,8 @@ export function ArtSection() {
               ? zoomScale > 1 ? 'Belisque para ampliar · arraste para mover' : 'Belisque ou toque duas vezes para ampliar'
               : zoomScale > 1 ? 'Pinch to zoom · drag to move' : 'Pinch or double-tap to zoom'}</span>
           </p>
-        </div>
+        </div>,
+        document.body
       )}
 
       <style jsx>{`

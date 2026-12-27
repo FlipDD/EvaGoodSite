@@ -9,16 +9,16 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 const artPieces: ArtPiece[] = artData.pieces;
 
 function getArtLoopWidth(container: HTMLElement) {
+  const loopOrigin = container.querySelector<HTMLElement>('[data-loop-origin]');
   const loopStart = container.querySelector<HTMLElement>('[data-loop-start]');
-  if (!loopStart) return 0;
-  return loopStart.getBoundingClientRect().left - container.getBoundingClientRect().left + container.scrollLeft;
+  if (!loopOrigin || !loopStart) return 0;
+  return loopStart.getBoundingClientRect().left - loopOrigin.getBoundingClientRect().left;
 }
 
 function keepArtLoopInMiddle(position: number, loopWidth: number) {
   if (loopWidth <= 0) return position;
-  if (position < loopWidth) return position + loopWidth;
-  if (position >= loopWidth * 2) return position - loopWidth;
-  return position;
+  const middleStart = loopWidth * 0.5;
+  return ((position - middleStart) % loopWidth + loopWidth) % loopWidth + middleStart;
 }
 
 export function ArtSection() {
@@ -317,6 +317,7 @@ export function ArtSection() {
           return (
             <div
               key={`${piece.id}-${cycle}`}
+              data-loop-origin={cycle === 0 && index === 0 ? '' : undefined}
               data-loop-start={cycle === 1 && index === 0 ? '' : undefined}
               aria-hidden={isClone || undefined}
               className="flex h-auto w-fit flex-shrink-0"

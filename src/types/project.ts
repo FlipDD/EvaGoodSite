@@ -9,7 +9,6 @@ export interface Project {
   /** Grid thumbnail — path under /public */
   image: string;
   description?: string;
-  previewImages?: string[];
 }
 
 export interface ProjectsData {

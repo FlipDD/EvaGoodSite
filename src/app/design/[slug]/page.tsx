@@ -23,6 +23,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div
+      data-project-page-scroll
       className="relative box-border h-dvh overflow-y-auto pt-[var(--site-header-height)] md:h-screen"
       style={{ backgroundColor: '#FBFFE3' }}
     >

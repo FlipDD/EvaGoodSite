@@ -92,6 +92,17 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   useEffect(() => {
     const routeWheelToProjectImages = (event: WheelEvent) => {
       if (!window.matchMedia('(min-width: 768px)').matches || !imageScrollerRef.current) return;
+      const pageScroller = imageScrollerRef.current.closest('[data-project-page-scroll]');
+      const targetIsInPage = event.target instanceof Node && pageScroller !== null && pageScroller.contains(event.target);
+      if (targetIsInPage && pageScroller) {
+        const isAtPageBottom = pageScroller.scrollTop + pageScroller.clientHeight >= pageScroller.scrollHeight - 1;
+        if (event.deltaY < 0 && isAtPageBottom) {
+          const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pageScroller.clientHeight : 1;
+          event.preventDefault();
+          pageScroller.scrollBy({ top: event.deltaY * multiplier, behavior: 'auto' });
+        }
+        return;
+      }
       if (event.target instanceof Node && imageScrollerRef.current.contains(event.target)) return;
       if (event.deltaY === 0) return;
 

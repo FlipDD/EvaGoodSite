@@ -205,7 +205,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </aside>
 
         <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
-          <div className="space-y-5 px-4 pt-4 sm:space-y-8 sm:pl-8 sm:pr-10 sm:pt-8">
+          <div className="space-y-5 px-4 pt-4 pb-5 sm:space-y-8 sm:pl-8 sm:pr-10 sm:pt-8 sm:pb-8">
             {(localizedProject.imageRows ?? localizedProject.images.map((_, index) => [index])).map((row, rowIndex) => (
               <ScrollReveal
                 key={`row-${rowIndex}`}

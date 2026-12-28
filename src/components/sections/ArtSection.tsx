@@ -296,7 +296,7 @@ export function ArtSection() {
     <section
       ref={sectionRef}
       id="art"
-      className="relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col bg-[#cbed8e] py-[clamp(8px,1.78vh,16px)] pb-[clamp(8px,2.67vh,24px)] md:pb-[clamp(8px,1.78vh,16px)]"
+      className="art-section relative z-10 box-border flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex-col bg-[#cbed8e] py-[clamp(8px,1.78vh,16px)] pb-[clamp(8px,2.67vh,24px)] md:pb-[clamp(8px,1.78vh,16px)]"
     >
       <div
         ref={scrollContainerRef}
@@ -327,13 +327,13 @@ export function ArtSection() {
                 className="flex h-auto w-fit flex-shrink-0 flex-col"
                 delay={isClone ? 0 : Math.min(index * 75, 300)}
               >
-                <div className="flex h-[calc((100dvh_-_var(--site-header-height)_-_14rem)_*_0.75)] min-h-0 shrink-0 items-center justify-center md:h-[calc((100dvh_-_var(--site-header-height)_-_11rem)_*_0.75)]">
+                <div className="art-piece-frame flex h-[calc((100dvh_-_var(--site-header-height)_-_14rem)_*_0.75)] min-h-0 shrink-0 items-center justify-center md:h-[calc((100dvh_-_var(--site-header-height)_-_11rem)_*_0.75)]">
                   <button
                     type="button"
                     onClick={() => openSlider(index)}
                     tabIndex={isClone ? -1 : undefined}
                     aria-label={locale === 'pt' ? `Abrir ${piece.title} na galeria` : `Open ${piece.title} in the image slider`}
-                    className="block h-full max-w-full cursor-zoom-in md:hidden"
+                    className="art-mobile-open block h-full max-w-full cursor-zoom-in md:hidden"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -356,7 +356,7 @@ export function ArtSection() {
                     draggable={false}
                     loading="lazy"
                     decoding="async"
-                    className="hidden h-full w-auto max-w-none rounded-lg object-contain md:block"
+                    className="art-desktop-image hidden h-full w-auto max-w-none rounded-lg object-contain md:block"
                   />
                 </div>
 

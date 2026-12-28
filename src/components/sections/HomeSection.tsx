@@ -215,13 +215,13 @@ export function HomeSection() {
   return (
     <section
       id="home"
-      className="relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
+      className="home-section relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
-      <h1 className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[4%] z-10 text-right font-satoshi text-[0.8925rem] font-normal leading-[1.25] tracking-normal text-[#1B102B] sm:bottom-[5%] sm:text-[clamp(1.05rem,1.575vw,1.425rem)]">
+      <h1 className="home-title absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[4%] z-10 text-right font-satoshi text-[0.8925rem] font-normal leading-[1.25] tracking-normal text-[#1B102B] sm:bottom-[5%] sm:text-[clamp(1.05rem,1.575vw,1.425rem)]">
         {locale === 'pt' ? 'designer gráfica' : 'graphic designer'}<br />
         {locale === 'pt' ? 'artista visual' : 'visual artist'}
       </h1>
-      <div className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[5%] h-[49.3%] w-[74.8%] sm:bottom-[5%] sm:right-[4%] sm:h-[59.5%] sm:w-[59.5%]">
+      <div className="home-eye absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[5%] h-[49.3%] w-[74.8%] sm:bottom-[5%] sm:right-[4%] sm:h-[59.5%] sm:w-[59.5%]">
         <ScrollReveal className="h-full w-full">
         <div className="relative w-full h-full">
           <Image

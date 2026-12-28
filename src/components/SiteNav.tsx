@@ -94,7 +94,7 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-4 sm:px-10 ${isProjectPage ? 'bg-[#EEEDE4]/70 backdrop-blur-sm sm:bg-transparent sm:backdrop-blur-none' : 'bg-transparent'}`}
     >
-      <Link href="/#home" className="relative z-10 block h-9 w-28 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
+      <Link href="/#home" className="relative z-10 block h-9 w-24 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
         <Image
           src="/images/icons/logo.svg"
           alt="Yé-Yé Logo"
@@ -104,7 +104,7 @@ export function SiteHeader() {
         />
       </Link>
 
-      <div className="relative z-10 flex shrink-0 items-center gap-3 sm:gap-8">
+      <div className="relative z-10 flex shrink-0 items-center gap-1.5 sm:gap-8">
         <button
           type="button"
           onClick={() => setLocale(locale === 'en' ? 'pt' : 'en')}
@@ -115,9 +115,24 @@ export function SiteHeader() {
         </button>
         <a
           href="mailto:yeyeohno@gmail.com"
-          className="rounded-full bg-[#73168c] px-4 py-2 font-inter text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#5f1174] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73168c]"
+          className="rounded-full bg-[#73168c] px-2.5 py-2 font-inter text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#5f1174] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73168c] sm:px-4"
         >
           {locale === 'en' ? "let's talk" : 'agendar conversa'}
+        </a>
+        <a
+          href="https://yeyeohno.myshopify.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Shop"
+          className="flex h-8 w-8 items-center justify-center text-[#73168C] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73168C] sm:h-[33px] sm:w-[33px]"
+        >
+          <Image
+            src="/images/icons/shop%20icon.svg"
+            alt=""
+            width={23}
+            height={30}
+            className="h-7 w-auto object-contain sm:h-[30px]"
+          />
         </a>
         <a
           href="https://www.instagram.com/yeye.ohno/"

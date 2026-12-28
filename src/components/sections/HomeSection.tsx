@@ -116,7 +116,7 @@ export function HomeSection() {
     };
 
     const startStroke = (event: PointerEvent) => {
-      if (event.pointerType === 'touch' && window.matchMedia('(max-width: 639px)').matches && event.currentTarget === canvas) return;
+      if (event.pointerType !== 'mouse' && event.currentTarget === canvas) return;
       if (activePointerId !== undefined) return;
       if (event.button !== 0 && event.button !== 2) return;
       if (event.pointerType !== 'touch') event.preventDefault();
@@ -262,7 +262,7 @@ export function HomeSection() {
       <div
         ref={drawingStartAreaRef}
         aria-hidden
-        className="absolute left-0 top-0 z-30 h-[max(0px,calc(100%_-_8rem_-_env(safe-area-inset-bottom)_-_min(49.3%,45.83vw)))] w-full touch-none sm:hidden"
+        className="home-drawing-start-area absolute left-0 top-0 z-30 h-[max(0px,calc(100%_-_8rem_-_env(safe-area-inset-bottom)_-_min(49.3%,45.83vw)))] w-full touch-none sm:hidden"
       />
     </section>
   );

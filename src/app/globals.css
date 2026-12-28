@@ -311,3 +311,9 @@ body {
   }
 }
 
+@media (pointer: coarse) {
+  .home-drawing-start-area {
+    display: block;
+  }
+}
+

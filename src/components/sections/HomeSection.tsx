@@ -257,7 +257,7 @@ export function HomeSection() {
       <canvas
         ref={drawingCanvasRef}
         aria-label="Draw on the landing page with the left mouse button; erase with the right mouse button"
-        className="absolute inset-0 z-20 h-full w-full touch-pan-y sm:touch-none"
+        className="absolute inset-0 z-20 h-full w-full touch-pan-y"
       />
       <div
         ref={drawingStartAreaRef}

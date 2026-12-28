@@ -7,7 +7,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex items-start pl-4 pr-4 pt-12 pb-24 md:h-[calc(100dvh_-_var(--site-header-height))] md:items-center md:py-8 md:pl-56 md:pr-8 md:pb-8 lg:pr-56"
+      className="relative z-10 min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex items-start pl-4 pr-4 pt-12 pb-24 md:h-[calc(100dvh_-_var(--site-header-height))] md:items-center md:py-8 md:pl-4 md:pr-4 md:pb-8 lg:pl-56 lg:pr-56"
       style={{
         backgroundColor: '#f4f6da',
         backgroundImage:
@@ -28,7 +28,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="order-1 flex w-full flex-col justify-between lg:order-2 lg:w-2/3">
+        <div className="order-1 flex w-full flex-col justify-between md:max-w-[600px] lg:order-2 lg:w-2/3 lg:max-w-none">
           <div className="mb-5 lg:max-w-[650px]">
             <Image
               src={locale === 'pt' ? '/images/contact/Alo\u0302_Icon.svg' : '/images/contact/Hiya_Icon.svg'}

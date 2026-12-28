@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import { ArtPiece } from '@/types/art';
 import artData from '@/data/art.json';
 import { useLocale } from '@/lib/locale';
-import { ScrollReveal } from '@/components/ScrollReveal';
 
 const artPieces: ArtPiece[] = artData.pieces;
 
@@ -323,10 +322,7 @@ export function ArtSection() {
               aria-hidden={isClone || undefined}
               className="flex h-auto w-fit flex-shrink-0"
             >
-              <ScrollReveal
-                className="flex h-auto w-fit flex-shrink-0 flex-col"
-                delay={isClone ? 0 : Math.min(index * 75, 300)}
-              >
+              <div className="flex h-auto w-fit flex-shrink-0 flex-col">
                 <div className="art-piece-frame flex h-[calc((100dvh_-_var(--site-header-height)_-_14rem)_*_0.75)] min-h-0 shrink-0 items-center justify-center md:h-[calc((100dvh_-_var(--site-header-height)_-_11rem)_*_0.75)]">
                   <button
                     type="button"
@@ -342,8 +338,8 @@ export function ArtSection() {
                       width={piece.imageWidth}
                       height={piece.imageHeight}
                       draggable={false}
-                      loading="lazy"
-                      decoding="async"
+                      loading="eager"
+                      decoding="sync"
                       className="block h-full w-auto max-w-none rounded-lg object-contain"
                     />
                   </button>
@@ -368,7 +364,7 @@ export function ArtSection() {
                     {piece.medium}, {piece.dimensions}, {piece.year}
                   </p>
                 </div>
-              </ScrollReveal>
+              </div>
             </div>
           );
         }))}

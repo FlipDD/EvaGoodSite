@@ -48,7 +48,7 @@ function getImageTextParagraphs(project: ProjectDetails, imageIndex: number) {
     if (paragraph) {
       paragraphs.push({ text: paragraph, blankLinesBefore });
     }
-    blankLinesBefore = match[0].match(/\r?\n/g)!.length;
+    blankLinesBefore = Math.max(0, match[0].match(/\r?\n/g)!.length - 1);
     start = match.index + match[0].length;
   }
 

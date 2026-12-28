@@ -84,7 +84,7 @@ export function ArtSection() {
     animationFrameRef.current = requestAnimationFrame(autoScroll);
   }, []);
 
-  const resetAutoScrollTimer = useCallback(() => {
+  const resetAutoScrollTimer = useCallback((delay = 3000) => {
     stopAutoScroll();
     if (!isVisibleRef.current) return;
 
@@ -92,7 +92,7 @@ export function ArtSection() {
       if (!isDraggingRef.current && isVisibleRef.current) {
         startAutoScroll();
       }
-    }, 3000);
+    }, delay);
   }, [startAutoScroll, stopAutoScroll]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -139,7 +139,7 @@ export function ArtSection() {
         isVisibleRef.current = entry.isIntersecting;
 
         if (entry.isIntersecting) {
-          resetAutoScrollTimer();
+          resetAutoScrollTimer(0);
         } else {
           stopAutoScroll();
         }

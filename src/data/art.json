@@ -19,6 +19,17 @@
       "image": "/images/art/drake.png",
       "imageWidth": 1958,
       "imageHeight": 696
+    },
+    {
+      "id": 3,
+      "title": "Mimo",
+      "medium": "Digital",
+      "dimensions": "24×128",
+      "year": "2025",
+      "image": "/images/art/yéyé icon.png",
+      "imageWidth": 1080,
+      "imageHeight": 1080
     }
   ]
 }
+

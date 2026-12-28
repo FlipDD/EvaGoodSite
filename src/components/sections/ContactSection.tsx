@@ -7,7 +7,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex items-center pl-4 pr-4 py-8 pb-24 md:h-[calc(100dvh_-_var(--site-header-height))] md:pl-56 md:pr-8 md:pb-8 lg:pr-56"
+      className="relative z-10 min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always flex items-start pl-4 pr-4 pt-12 pb-24 md:h-[calc(100dvh_-_var(--site-header-height))] md:items-center md:py-8 md:pl-56 md:pr-8 md:pb-8 lg:pr-56"
       style={{
         backgroundColor: '#f4f6da',
         backgroundImage:
@@ -15,20 +15,20 @@ export function ContactSection() {
       }}
     >
       <ScrollReveal className="mx-auto flex w-full flex-col items-center gap-6 sm:gap-8 lg:max-w-[1100px] lg:flex-row lg:items-stretch">
-        <div className="w-full lg:flex lg:w-1/3 lg:items-center">
-          <div className="relative mx-auto aspect-[680/760] w-full max-w-[29.75dvh] overflow-hidden rounded-lg lg:mx-0 lg:w-[21.5vw] lg:max-w-none">
+        <div className="order-2 w-full lg:order-1 lg:flex lg:w-1/3 lg:items-center">
+          <div className="relative mx-auto aspect-[15/14] w-full max-w-none overflow-hidden rounded-lg md:aspect-[680/760] md:max-w-[29.75dvh] lg:mx-0 lg:w-[21.5vw] lg:max-w-none">
             <Image
               src="/images/contact/fotoCV.png"
               alt="Eva, also known as Y&#xE9;-Y&#xE9;"
               fill
-              sizes="(min-width: 1024px) 21.5vw, 29.75dvh"
-              className="object-cover"
+              sizes="(min-width: 1024px) 21.5vw, (min-width: 768px) 29.75dvh, 100vw"
+              className="object-cover object-top md:object-center"
               priority
             />
           </div>
         </div>
 
-        <div className="flex w-full flex-col justify-between lg:w-2/3">
+        <div className="order-1 flex w-full flex-col justify-between lg:order-2 lg:w-2/3">
           <div className="mb-5 lg:max-w-[650px]">
             <Image
               src={locale === 'pt' ? '/images/contact/Alo\u0302_Icon.svg' : '/images/contact/Hiya_Icon.svg'}
@@ -37,7 +37,7 @@ export function ContactSection() {
               height={83}
               className="mb-2 h-auto w-[3.825rem]"
             />
-            <div className="w-full space-y-3 text-[0.85rem] text-gray-800 font-inter leading-[1.35] lg:text-[1.0625rem]">
+            <div className="w-full space-y-3 text-base text-gray-800 font-inter leading-[1.35] lg:text-[1.0625rem]">
               {locale === 'pt' ? (
                 <>
                   <p>Sou a Eva, tamb&eacute;m conhecida como Y&eacute;-Y&eacute;. Designer gr&aacute;fica e artista independente.</p>
@@ -62,7 +62,7 @@ export function ContactSection() {
               className="flex items-center gap-2 hover:opacity-80"
             >
               <Image src="/images/icons/Email_Icon.svg" alt="" width={17} height={17} className="h-[17px] w-[17px] shrink-0 object-contain" />
-              <span className="text-[0.85rem] font-inter" style={{ color: '#73168C' }}>
+              <span className="text-base font-inter" style={{ color: '#73168C' }}>
                 yeyeohnoye@gmail.com
               </span>
             </a>
@@ -74,7 +74,7 @@ export function ContactSection() {
               className="flex items-center gap-2 hover:opacity-80"
             >
               <Image src="/images/icons/Instagram_Icon.svg" alt="" width={17} height={17} className="h-[17px] w-[17px] shrink-0 object-contain" />
-              <span className="text-[0.85rem] font-inter" style={{ color: '#73168C' }}>
+              <span className="text-base font-inter" style={{ color: '#73168C' }}>
                 yeye.ohno
               </span>
             </a>
@@ -82,7 +82,7 @@ export function ContactSection() {
         </div>
       </ScrollReveal>
 
-      <div className="absolute bottom-8 right-8 h-48 w-[19.2rem] pointer-events-none">
+      <div className="absolute bottom-8 right-8 hidden h-48 w-[19.2rem] pointer-events-none md:block">
         <Image
           src="/images/yeyeolho.svg"
           alt=""

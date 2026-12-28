@@ -35,6 +35,31 @@ function getImageText(project: ProjectDetails, imageIndex: number) {
   return image?.text || project.description;
 }
 
+function getImageTextParagraphs(project: ProjectDetails, imageIndex: number) {
+  const text = getImageText(project, imageIndex).replace(/\\n/g, '\n');
+  const paragraphs: { text: string; blankLinesBefore: number }[] = [];
+  const separator = /\r?\n+/g;
+  let start = 0;
+  let blankLinesBefore = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = separator.exec(text)) !== null) {
+    const paragraph = text.slice(start, match.index).trim();
+    if (paragraph) {
+      paragraphs.push({ text: paragraph, blankLinesBefore });
+    }
+    blankLinesBefore = match[0].match(/\r?\n/g)!.length;
+    start = match.index + match[0].length;
+  }
+
+  const finalParagraph = text.slice(start).trim();
+  if (finalParagraph) {
+    paragraphs.push({ text: finalParagraph, blankLinesBefore });
+  }
+
+  return paragraphs;
+}
+
 export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   const { locale } = useLocale();
   const translation = project.translations?.[locale];
@@ -119,6 +144,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   }, [activeImage, displayedImage, localizedProject]);
 
   const bodyText = getImageText(localizedProject, displayedImage);
+  const bodyTextParagraphs = getImageTextParagraphs(localizedProject, displayedImage);
 
   return (
     <>
@@ -137,9 +163,11 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         {localizedProject.images.map((image, index) => (
           <ScrollReveal key={image.src} className="space-y-6" delay={Math.min((index % 4) * 70, 210)}>
             {(image.text || typeof image.textIndex === 'number' || (index === 0 && localizedProject.description)) && (
-              <p className="font-inter text-[0.85rem] leading-relaxed text-left sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
-                {getImageText(localizedProject, index)}
-              </p>
+              <div className="font-inter text-[0.85rem] leading-relaxed text-left sm:text-[0.95rem]" style={{ color: '#180F2A' }}>
+                {getImageTextParagraphs(localizedProject, index).map((paragraph, paragraphIndex) => (
+                  <p className="m-0" key={`${paragraphIndex}-${paragraph}`} style={{ marginTop: `${paragraph.blankLinesBefore * 0.75}rem` }}>{paragraph.text}</p>
+                ))}
+              </div>
             )}
             <div className="overflow-hidden rounded-lg bg-gray-200">
               <Image
@@ -173,18 +201,20 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
                 <span className="block" key={`${line}-${index}`}>{line}</span>
               ))}
             </h1>
-            <p
+            <div
               aria-live="polite"
               key={bodyText}
-              className={`mb-0 mt-5 font-inter text-[0.85rem] leading-relaxed text-left sm:mt-8 sm:text-[0.95rem] ${
+              className={`mt-5 font-inter text-[0.85rem] leading-relaxed text-left sm:mt-8 sm:text-[0.95rem] ${
                 textPhase === 'exit'
                   ? 'opacity-0 transition-opacity duration-150'
                   : 'project-description-enter'
               }`}
               style={{ color: '#180F2A' }}
             >
-              {bodyText}
-            </p>
+              {bodyTextParagraphs.map((paragraph, paragraphIndex) => (
+                <p className="m-0" key={`${paragraphIndex}-${paragraph}`} style={{ marginTop: `${paragraph.blankLinesBefore * 0.75}rem` }}>{paragraph.text}</p>
+              ))}
+            </div>
           </div>
           <div className="mt-8 shrink-0 space-y-1 md:mt-auto">
             {metadataItems.map(({ label, value }) => (

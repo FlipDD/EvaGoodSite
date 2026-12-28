@@ -133,7 +133,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
     <>
       <ScrollReveal className="px-4 pb-6 pt-6 sm:px-10 md:hidden">
         <h1
-          className="font-inter text-4xl font-bold leading-tight sm:text-5xl"
+          className="font-inter text-4xl font-bold leading-[0.9] sm:text-5xl"
           style={{ color: '#180F2A' }}
         >
           {mobileTitle.split('\n').map((line, index) => (
@@ -175,7 +175,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pl-10">
           <div className="min-h-0 md:flex-1 md:overflow-y-auto">
             <h1
-              className="mb-0 font-inter text-6xl font-bold"
+              className="mb-0 font-inter text-6xl font-bold leading-[0.9]"
               style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
             >
               {desktopTitle.split('\n').map((line, index) => (

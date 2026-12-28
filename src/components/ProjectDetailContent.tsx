@@ -90,7 +90,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         const index = current ? Number(current.getAttribute('data-image-index')) : NaN;
         if (Number.isInteger(index)) setActiveImage(index);
       },
-      { root: scroller, rootMargin: '-35% 0px -35% 0px', threshold: 0 }
+      { root: null, rootMargin: '-35% 0px -35% 0px', threshold: 0 }
     );
 
     scroller.querySelectorAll('[data-image-index]').forEach((slide) => observer.observe(slide));

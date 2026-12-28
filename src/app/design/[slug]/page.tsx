@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <div
       className="relative h-dvh overflow-y-auto pt-[var(--site-header-height)] md:h-screen md:overflow-hidden"
-      style={{ backgroundColor: 'var(--background)' }}
+      style={{ backgroundColor: '#FBFFE3' }}
     >
       <ProjectDetailContent project={project} />
     </div>

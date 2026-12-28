@@ -16,12 +16,12 @@ export function ContactSection() {
     >
       <ScrollReveal className="mx-auto flex w-full flex-col items-center gap-6 sm:gap-8 lg:max-w-[1100px] lg:flex-row lg:items-stretch">
         <div className="w-full lg:flex lg:w-1/3 lg:items-center">
-          <div className="relative mx-auto aspect-[680/760] w-full max-w-[35dvh] overflow-hidden rounded-lg lg:mx-0 lg:w-[25.3vw] lg:max-w-none">
+          <div className="relative mx-auto aspect-[680/760] w-full max-w-[29.75dvh] overflow-hidden rounded-lg lg:mx-0 lg:w-[21.5vw] lg:max-w-none">
             <Image
               src="/images/contact/fotoCV.png"
               alt="Eva, also known as Y&#xE9;-Y&#xE9;"
               fill
-              sizes="(min-width: 1024px) 25.3vw, 35dvh"
+              sizes="(min-width: 1024px) 21.5vw, 29.75dvh"
               className="object-cover"
               priority
             />
@@ -35,9 +35,9 @@ export function ContactSection() {
               alt={locale === 'pt' ? 'Alô' : 'Hiya'}
               width={86}
               height={83}
-              className="mb-2 h-auto w-[4.5rem]"
+              className="mb-2 h-auto w-[3.825rem]"
             />
-            <div className="w-full space-y-3 text-base text-gray-800 font-inter leading-[1.35] lg:text-xl">
+            <div className="w-full space-y-3 text-[0.85rem] text-gray-800 font-inter leading-[1.35] lg:text-[1.0625rem]">
               {locale === 'pt' ? (
                 <>
                   <p>Sou a Eva, tamb&eacute;m conhecida como Y&eacute;-Y&eacute;. Designer gr&aacute;fica e artista independente.</p>
@@ -58,10 +58,10 @@ export function ContactSection() {
 
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Image src="/images/icons/Email_Icon.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
+              <Image src="/images/icons/Email_Icon.svg" alt="" width={17} height={17} className="h-[17px] w-[17px] shrink-0 object-contain" />
               <a
                 href="mailto:yeyeohnoye@gmail.com"
-                className="text-base font-inter hover:opacity-80"
+                className="text-[0.85rem] font-inter hover:opacity-80"
                 style={{ color: '#73168C' }}
               >
                 yeyeohnoye@gmail.com
@@ -74,8 +74,8 @@ export function ContactSection() {
               aria-label="Y&#xE9;-Y&#xE9; on Instagram"
               className="flex items-center gap-2 hover:opacity-80"
             >
-              <Image src="/images/icons/Instagram_Icon.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
-              <span className="text-base font-inter" style={{ color: '#73168C' }}>
+              <Image src="/images/icons/Instagram_Icon.svg" alt="" width={17} height={17} className="h-[17px] w-[17px] shrink-0 object-contain" />
+              <span className="text-[0.85rem] font-inter" style={{ color: '#73168C' }}>
                 yeye.ohno
               </span>
             </a>
@@ -83,7 +83,7 @@ export function ContactSection() {
         </div>
       </ScrollReveal>
 
-      <div className="absolute bottom-8 right-8 h-60 w-96 pointer-events-none">
+      <div className="absolute bottom-8 right-8 h-48 w-[19.2rem] pointer-events-none">
         <Image
           src="/images/yeyeolho.svg"
           alt=""

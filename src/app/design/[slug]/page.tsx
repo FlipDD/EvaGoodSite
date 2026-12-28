@@ -23,10 +23,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div
-      className="relative h-dvh overflow-y-auto pt-[var(--site-header-height)] md:h-screen md:overflow-hidden"
+      className="relative box-border h-dvh overflow-y-auto pt-[var(--site-header-height)] md:h-screen"
       style={{ backgroundColor: '#FBFFE3' }}
     >
       <ProjectDetailContent project={project} />
+      <footer className="w-full bg-[#DDA2EC] px-4 py-2 text-center">
+        <p className="font-manrope whitespace-nowrap text-xs leading-tight text-white">
+          &copy; 2026 Y&eacute;-Y&eacute;. All rights reserved
+        </p>
+      </footer>
     </div>
   );
 }

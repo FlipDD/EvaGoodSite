@@ -62,6 +62,14 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
   const [textPhase, setTextPhase] = useState<'visible' | 'exit'>('visible');
 
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'auto';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
     const scroller = imageScrollerRef.current;
     if (!scroller) return;
 
@@ -88,34 +96,6 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
     scroller.querySelectorAll('[data-image-index]').forEach((slide) => observer.observe(slide));
     return () => observer.disconnect();
   }, [localizedProject]);
-
-  useEffect(() => {
-    const routeWheelToProjectImages = (event: WheelEvent) => {
-      if (!window.matchMedia('(min-width: 768px)').matches || !imageScrollerRef.current) return;
-      const pageScroller = imageScrollerRef.current.closest('[data-project-page-scroll]');
-      const targetIsInPage = event.target instanceof Node && pageScroller !== null && pageScroller.contains(event.target);
-      if (targetIsInPage && pageScroller) {
-        const isAtPageBottom = pageScroller.scrollTop + pageScroller.clientHeight >= pageScroller.scrollHeight - 1;
-        if (event.deltaY < 0 && isAtPageBottom) {
-          const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pageScroller.clientHeight : 1;
-          event.preventDefault();
-          pageScroller.scrollBy({ top: event.deltaY * multiplier, behavior: 'auto' });
-        }
-        return;
-      }
-      if (event.target instanceof Node && imageScrollerRef.current.contains(event.target)) return;
-      if (event.deltaY === 0) return;
-
-      event.preventDefault();
-      const scroller = imageScrollerRef.current;
-      if (!scroller) return;
-      const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroller.clientHeight : 1;
-      scroller.scrollBy({ top: event.deltaY * multiplier, behavior: 'auto' });
-    };
-
-    window.addEventListener('wheel', routeWheelToProjectImages, { capture: true, passive: false });
-    return () => window.removeEventListener('wheel', routeWheelToProjectImages, true);
-  }, []);
 
   useEffect(() => {
     if (activeImage === displayedImage) return;
@@ -182,9 +162,9 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
         </div>
       </div>
 
-      <ScrollReveal className="hidden flex-col md:flex md:h-[calc(100dvh_-_var(--site-header-height))] md:flex-row">
-        <aside className="flex w-full flex-col px-5 py-8 sm:px-8 sm:py-12 md:min-h-0 md:w-1/3 md:pt-8 md:pr-12 md:pl-10">
-          <div className="min-h-0 md:flex-1 md:overflow-y-auto">
+      <div className="hidden flex-col md:flex md:flex-row">
+        <aside className="fixed left-0 right-auto top-[var(--site-header-height)] z-10 flex h-[calc(100dvh_-_var(--site-header-height))] w-1/3 flex-col bg-[#FBFFE3] px-5 py-8 sm:px-8 sm:py-12 md:pt-8 md:pr-12 md:pl-10">
+          <div className="md:flex-1">
             <h1
               className="mb-0 font-inter text-6xl font-bold leading-[0.9]"
               style={{ color: '#180F2A', fontSize: 'clamp(2.1rem, 5.6vw, 4.2rem)' }}
@@ -215,7 +195,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
           </div>
         </aside>
 
-        <div ref={imageScrollerRef} className="w-full md:w-2/3 md:overflow-y-auto">
+        <div ref={imageScrollerRef} className="w-full md:ml-[33.333333%] md:w-2/3">
           <div className="space-y-5 px-4 pt-4 pb-5 sm:space-y-8 sm:pl-8 sm:pr-10 sm:pt-8 sm:pb-8">
             {(localizedProject.imageRows ?? localizedProject.images.map((_, index) => [index])).map((row, rowIndex) => (
               <ScrollReveal
@@ -257,7 +237,7 @@ export function ProjectDetailContent({ project }: { project: ProjectDetails }) {
             ))}
           </div>
         </div>
-      </ScrollReveal>
+      </div>
     </>
   );
 }

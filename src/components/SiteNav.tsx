@@ -92,7 +92,7 @@ export function SiteHeader() {
   const isProjectPage = pathname.startsWith('/design/');
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-4 sm:px-10 ${isProjectPage ? 'bg-[#EEEDE4]/70 backdrop-blur-sm sm:bg-transparent sm:backdrop-blur-none' : 'bg-transparent'}`}
+      className={`fixed inset-x-0 top-0 z-[100] flex h-[var(--site-header-height)] items-center justify-between px-4 sm:px-10 ${isProjectPage ? 'bg-[#FBFFE3]' : 'bg-transparent'}`}
     >
       <Link href="/#home" className="relative z-10 block h-9 w-24 shrink-0 sm:h-[43.5px] sm:w-[147.75px]">
         <Image

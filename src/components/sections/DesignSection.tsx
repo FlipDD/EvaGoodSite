@@ -49,7 +49,7 @@ function DesignGridTile({
         aria-hidden
       >
         <div
-          className="design-tile-meta-panel flex h-full w-full -translate-y-full flex-col justify-end gap-2 rounded-t-none rounded-b-[12px] bg-white p-[3.5%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+          className="design-tile-meta-panel flex h-full w-full -translate-y-full flex-col justify-end gap-1 rounded-t-none rounded-b-[12px] bg-white p-[3.5%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
         >
           <div className="flex items-start justify-between gap-4 font-inter text-[clamp(12px,0.75vw,14px)] lowercase tracking-wide text-black sm:text-[clamp(8px,0.75vw,14px)]">
             <span>{type}</span>

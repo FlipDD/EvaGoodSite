@@ -57,16 +57,15 @@ export function ContactSection() {
           </div>
 
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
+            <a
+              href="mailto:yeyeohnoye@gmail.com"
+              className="flex items-center gap-2 hover:opacity-80"
+            >
               <Image src="/images/icons/Email_Icon.svg" alt="" width={17} height={17} className="h-[17px] w-[17px] shrink-0 object-contain" />
-              <a
-                href="mailto:yeyeohnoye@gmail.com"
-                className="text-[0.85rem] font-inter hover:opacity-80"
-                style={{ color: '#73168C' }}
-              >
+              <span className="text-[0.85rem] font-inter" style={{ color: '#73168C' }}>
                 yeyeohnoye@gmail.com
-              </a>
-            </div>
+              </span>
+            </a>
             <a
               href="https://www.instagram.com/yeye.ohno/"
               target="_blank"

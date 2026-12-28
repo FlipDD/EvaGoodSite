@@ -80,7 +80,7 @@ export default function Home() {
       <SidebarNav />
       <main
         ref={mainRef}
-        className="relative z-10 isolate mt-[var(--site-header-height)] h-[calc(100dvh_-_var(--site-header-height))] overflow-y-auto snap-y snap-mandatory"
+        className="relative z-10 isolate mt-[var(--site-header-height)] h-[calc(100dvh_-_var(--site-header-height))] touch-pan-y snap-y snap-mandatory overflow-x-hidden overflow-y-auto"
       >
         <div className="relative">
           <HomeSection />

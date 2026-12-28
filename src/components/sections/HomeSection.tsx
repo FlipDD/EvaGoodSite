@@ -217,6 +217,15 @@ export function HomeSection() {
       id="home"
       className="home-section relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
+      <div aria-hidden className="pointer-events-none absolute right-[-55%] top-[-45%] h-[90%] w-[110%] sm:right-[-35%] sm:top-[-45%] sm:h-[115%] sm:w-[78%]">
+        <Image
+          src="/images/Ellipse_Blue.svg"
+          alt=""
+          fill
+          priority
+          className="object-contain object-right"
+        />
+      </div>
       <h1 className="home-title absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] right-[4%] z-10 text-right font-satoshi text-[0.8925rem] font-normal leading-[1.25] tracking-normal text-[#1B102B] sm:bottom-[5%] sm:text-[clamp(1.05rem,1.575vw,1.425rem)]">
         {locale === 'pt' ? 'designer gráfica' : 'graphic designer'}<br />
         {locale === 'pt' ? 'artista visual' : 'visual artist'}

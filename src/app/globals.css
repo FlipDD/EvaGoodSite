@@ -49,6 +49,12 @@ body {
   display: none;
 }
 
+@media (hover: none) and (pointer: coarse) and (min-width: 768px) {
+  .contact-eye {
+    display: none;
+  }
+}
+
 .font-inter {
   font-family: "Inter Variable", Arial, Helvetica, sans-serif;
 }

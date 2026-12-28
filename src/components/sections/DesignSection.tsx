@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { projects } from '@/lib/projects';
 import type { Project } from '@/types/project';
@@ -80,10 +81,18 @@ export function DesignSection() {
   return (
     <section
       id="design"
-      className="relative z-10 box-border min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always pl-4 pr-4 pt-6 pb-24 sm:pl-[clamp(24px,18vw,346px)] sm:pr-[clamp(16px,2.1vw,40px)] sm:pt-[clamp(24px,3.75vw,72px)] sm:pb-8"
+      className="relative z-10 box-border min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always overflow-hidden pl-4 pr-4 pt-6 pb-24 sm:pl-[clamp(24px,18vw,346px)] sm:pr-[clamp(16px,2.1vw,40px)] sm:pt-[clamp(24px,3.75vw,72px)] sm:pb-8"
     >
+      <div aria-hidden className="pointer-events-none absolute left-[-65%] top-1/2 h-[90%] w-[110%] -translate-y-1/2 sm:left-[-45%] sm:h-[115%] sm:w-[78%]">
+        <Image
+          src="/images/Ellipse_Green.svg"
+          alt=""
+          fill
+          className="object-contain object-left"
+        />
+      </div>
       <div
-        className="mx-auto grid w-full grid-cols-1 items-start gap-4 sm:ml-auto sm:mr-0 sm:w-3/4 sm:grid-cols-2 sm:gap-[clamp(9.6px,1.2vw,24px)]"
+        className="relative z-10 mx-auto grid w-full grid-cols-1 items-start gap-4 sm:ml-auto sm:mr-0 sm:w-3/4 sm:grid-cols-2 sm:gap-[clamp(9.6px,1.2vw,24px)]"
       >
         {projects.map((item) => (
           <ScrollReveal key={item.id} className="w-full" delay={Math.min((item.id % 4) * 70, 210)}>

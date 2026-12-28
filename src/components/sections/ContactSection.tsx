@@ -82,7 +82,7 @@ export function ContactSection() {
         </div>
       </ScrollReveal>
 
-      <div className="absolute bottom-8 right-8 hidden h-48 w-[19.2rem] pointer-events-none md:block">
+      <div className="absolute bottom-16 right-8 hidden h-48 w-[19.2rem] pointer-events-none md:block">
         <Image
           src="/images/yeyeolho.svg"
           alt=""

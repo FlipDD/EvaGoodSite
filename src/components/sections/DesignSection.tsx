@@ -45,7 +45,7 @@ function DesignGridTile({
       />
 
       <div
-        className={`pointer-events-none absolute right-[5.3%] top-0 z-10 w-[51.2%] overflow-hidden rounded-b-[12px] ${isTwoLineTitle ? 'h-[40.25%] sm:h-[31.625%]' : 'h-[35%] sm:h-[27.5%]'}`}
+        className={`design-tile-meta-wrap pointer-events-none absolute right-[5.3%] top-0 z-10 w-[51.2%] overflow-hidden rounded-b-[12px] ${isTwoLineTitle ? 'design-tile-meta-wrap-two-line h-[40.25%] sm:h-[31.625%]' : 'h-[35%] sm:h-[27.5%]'}`}
         aria-hidden
       >
         <div

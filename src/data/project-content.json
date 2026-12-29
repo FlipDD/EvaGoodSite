@@ -5,35 +5,35 @@
       "titleDesktop": "salt \nstudio.",
       "title": "salt \nstudio.",
       "client": "salt studio.",
-      "service": "brand creation",
+      "service": "Branding, Web Design",
       "date": "2026",
-      "sector": "",
+      "sector": "Restauração, Produção de Conteúdos Digitais",
       "credits": "",
       "description": "O Salt Studio acrescenta às marcas a pitada que lhes falta. Esta ideia orienta o posicionamento e o tom de comunicação do estúdio.",
       "texts": [
         "Uma pitada pode fazer toda a diferença.\n\nO salt studio. é um estúdio de criação e produção de conteúdos, especializado em restauração.\n\nDo nome à estratégia, a marca constrói-se em torno de uma ideia: o sal como o ingrediente que muda o resultado.",
-        "Esta metáfora orienta o posicionamento e o tom de comunicação do estúdio.",
-        "Do naming à estratégia de comunicação, o sal é o ingrediente capaz de transformar o resultado."
+        "O nome surge da vontade de acrescentar às marcas a pitada que lhes falta. Esta metáfora orienta o posicionamento e o tom de voz do estúdio.\n\nOs cristais de sal inspiram as formas irregulares que atravessam a identidade, do símbolo aos recortes fotográficos.",
+        "A ideia ganha novas formas no website, nas redes sociais e no merchandising.\n\nOs cristais tornam-se molduras para fotografias, elementos de composição e detalhes gráficos, enquanto a linguagem verbal prolonga o conceito da pitada que faz a diferença."
       ],
       "translations": {
         "en": {
-          "description": "Salt Studio adds the missing pinch of salt to brands. This idea shapes the studio’s positioning and tone of voice.",
+          "description": "",
           "texts": [
-            "The name Salt comes from the idea of adding the missing pinch of salt to brands.",
-            "This metaphor shapes the studio’s positioning and tone of voice.",
-            "From naming to communication strategy, salt is the ingredient that can transform the result."
+            "A pinch can make all the difference.\n\nsalt studio. is a creative and content production studio specialising in the hospitality industry.\n\nFrom its name to its strategy, the brand is built around one idea: salt as the ingredient that changes the outcome.",
+            "The name stems from the desire to add the missing pinch to brands. This metaphor shapes the studio’s positioning and tone of voice.\n\nSalt crystals inspire the irregular shapes that run throughout the visual identity, from the logo to the photographic cut-outs.",
+            "The concept takes on new forms across the website, social media and merchandising.\n\nThe crystals become photo frames, compositional elements and graphic details, while the verbal identity extends the concept of that little pinch that makes all the difference."
           ]
         },
         "pt": {
           "description": "O Salt Studio acrescenta às marcas a pitada que lhes falta. Esta ideia orienta o posicionamento e o tom de comunicação do estúdio.",
           "texts": [
             "Uma pitada pode fazer toda a diferença.\n\nO salt studio. é um estúdio de criação e produção de conteúdos, especializado em restauração.\n\nDo nome à estratégia, a marca constrói-se em torno de uma ideia: o sal como o ingrediente que muda o resultado.",
-            "Esta metáfora orienta o posicionamento e o tom de comunicação do estúdio.",
-            "Do naming à estratégia de comunicação, o sal é o ingrediente capaz de transformar o resultado."
+            "O nome surge da vontade de acrescentar às marcas a pitada que lhes falta. Esta metáfora orienta o posicionamento e o tom de voz do estúdio.\n\nOs cristais de sal inspiram as formas irregulares que atravessam a identidade, do símbolo aos recortes fotográficos.",
+            "A ideia ganha novas formas no website, nas redes sociais e no merchandising.\n\nOs cristais tornam-se molduras para fotografias, elementos de composição e detalhes gráficos, enquanto a linguagem verbal prolonga o conceito da pitada que faz a diferença."
           ]
         }
       },
-      "imageRows": [[0], [1], [2], [3], [4], [5], [6], [7], [8]],
+      "imageRows": [[0], [1], [2, 3], [4], [5, 6], [7, 8]],
       "images": [
         {
           "src": "/images/design/projects/salt studio/saltstudio._1.jpg",
@@ -43,17 +43,17 @@
         {
           "src": "/images/design/projects/salt studio/saltstudio._2.jpg",
           "alt": "Salt Studio brand identity application",
-          "textIndex": 0
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/salt studio/saltstudio._mockup_1.jpg",
           "alt": "Salt Studio packaging mockup",
-          "textIndex": 1
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/salt studio/saltstudio._mockup_2.jpg",
           "alt": "Salt Studio brand mockup",
-          "textIndex": 1
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/salt studio/saltstudio._mockup_3.jpg",

@@ -591,6 +591,61 @@
           "textIndex": 1
         }
       ]
+    },
+    "main-titles": {
+      "titleMobile": "Main Titles",
+      "titleDesktop": "Main Titles",
+      "title": "Main Titles",
+      "client": "",
+      "service": "",
+      "date": "",
+      "sector": "",
+      "credits": "",
+      "description": "",
+      "texts": [
+        "Data: 2025\nCliente: Naomy Vissolela\nSetor:Videoclip",
+        "Data: 2026\nCliente: Merai\nSetor:Videoclip",
+        "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta-Metragem"
+        
+      ],
+      "translations": {
+        "en": {
+          "description": "",
+          "texts": [
+            "Date: 2025\nClient: Naomy Vissolela\nSector:Videoclip",
+            "Date: 2026\nClient: Merai\nSector:Videoclip",
+            "Date: 2026\nClient: Alex Ibarra\nSector:Short Film"
+            
+          ]
+        },
+        "pt": {
+          "description": "",
+          "texts": [
+            "Data: 2025\nCliente: Naomy Vissolela\nSetor:Videoclip",
+            "Data: 2026\nCliente: Merai\nSetor:Videoclip",
+            "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta"
+            
+          ]
+        }
+      },
+      "imageRows": [[0], [1], [2]],
+      "images": [
+        {
+          "src": "/images/design/projects/Main Titles/Main Titles_IMG 1",
+          "alt": "Naomy Vissolela Design",
+          "textIndex": 0
+        },
+        {
+          "src": "/images/design/projects/Main Titles/Main Titles_IMG 2",
+          "alt": "Merai Design",
+          "textIndex": 1
+        },
+        {
+          "src": "/images/design/projects/Main Titles/Main Titles_IMG 3",
+          "alt": "Alex Ibarra Design",
+          "textIndex": 2
+        }
+      ]
     }
   }
 }

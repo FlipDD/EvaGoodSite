@@ -469,7 +469,7 @@
       "imageRows": [[0], [1], [2, 3], [4, 5], [6], [7, 8], [9]],
       "images": [
         {
-          "src": "/images/design/projects/BloomHive/bloomhive_IMG1",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG1.jpg",
           "alt": "Bloom Hive identity",
           "textIndex": 0
         },
@@ -556,17 +556,17 @@
       "imageRows": [[0], [1, 2], [3], [4], [5, 6]],
       "images": [
         {
-          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG1.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG1.jpg",
           "alt": "Situações Delicadas identity",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG2.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG2.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG3.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG3.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 0
         },
@@ -576,7 +576,7 @@
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG5.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG5.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 1
         },
@@ -586,7 +586,7 @@
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG7.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG7.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 1
         }

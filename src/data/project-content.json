@@ -387,47 +387,47 @@
       "imageRows": [[0], [1], [2, 3], [4], [5, 6], [7, 8]],
       "images": [
         {
-          "src": "/images/design/projects/JOYN/JOYN_1.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG1.jpg",
           "alt": "JOYN identity",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/JOYN/JOYN_2.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG2.jpg",
           "alt": "JOYN brand application",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/JOYN/JOYN_3.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG3.jpg",
           "alt": "JOYN brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/JOYN/JOYN_4.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG4.jpg",
           "alt": "JOYN brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/JOYN/JOYN_5.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG5.jpg",
           "alt": "JOYN brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/JOYN/JOYN_6.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG6.jpg",
           "alt": "JOYN brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/JOYN/JOYN_7.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG7.jpg",
           "alt": "JOYN brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/JOYN/JOYN_6.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG8.jpg",
           "alt": "JOYN brand application",
           "textIndex": 2
         },
          {
-          "src": "/images/design/projects/JOYN/JOYN_6.jpg",
+          "src": "/images/design/projects/JOYN/JOYN_IMG9.jpg",
           "alt": "JOYN brand application",
           "textIndex": 2
         }

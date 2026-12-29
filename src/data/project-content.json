@@ -605,7 +605,7 @@
       "texts": [
         "Data: 2025\nCliente: Naomy Vissolela\nSetor:Videoclip",
         "Data: 2026\nCliente: Merai\nSetor:Videoclip",
-        "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta-Metragem"
+        "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta Metragem"
         
       ],
       "translations": {
@@ -623,7 +623,7 @@
           "texts": [
             "Data: 2025\nCliente: Naomy Vissolela\nSetor:Videoclip",
             "Data: 2026\nCliente: Merai\nSetor:Videoclip",
-            "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta"
+            "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta Metragem"
             
           ]
         }
@@ -631,17 +631,17 @@
       "imageRows": [[0], [1], [2]],
       "images": [
         {
-          "src": "/images/design/projects/Main Titles/MT_NV",
+          "src": "/images/design/projects/Main Titles/MT_NV.jpg",
           "alt": "Naomy Vissolela Design",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/Main Titles/MT_IND",
+          "src": "/images/design/projects/Main Titles/MT_IND.jpg",
           "alt": "Merai Design",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/Main Titles/MT_DGB",
+          "src": "/images/design/projects/Main Titles/MT_DGB.jpg",
           "alt": "Alex Ibarra Design",
           "textIndex": 2
         }

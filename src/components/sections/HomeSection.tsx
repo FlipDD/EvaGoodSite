@@ -217,7 +217,7 @@ export function HomeSection() {
       id="home"
       className="home-section relative z-10 h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start snap-always"
     >
-      <div aria-hidden className="pointer-events-none absolute right-[-127.5%] top-[-62.5%] h-[225%] w-[275%] sm:right-[-127.42%] sm:top-[-167.35%] sm:h-[434.7%] sm:w-[294.84%]">
+      <div aria-hidden className="pointer-events-none absolute right-[-127.5%] top-[-62.5%] h-[225%] w-[275%] sm:right-[-28.5%] sm:top-[-96.25%] sm:h-[172.5%] sm:w-[117%]">
         <Image
           src="/images/Ellipse_Blue.svg"
           alt=""

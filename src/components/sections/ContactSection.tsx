@@ -7,7 +7,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="contact-section relative z-10 flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start overflow-y-auto pl-4 pr-4 pt-12 pb-24 [-webkit-overflow-scrolling:touch] md:snap-always md:items-center md:py-8 md:pl-4 md:pr-4 md:pb-8 md:overflow-visible lg:pl-56 lg:pr-56"
+      className="contact-section relative z-10 flex h-[calc(100dvh_-_var(--site-header-height))] min-h-[calc(100dvh_-_var(--site-header-height))] snap-start flex-col overflow-y-auto pl-4 pr-4 pt-12 pb-0 [-webkit-overflow-scrolling:touch] md:snap-always md:flex-row md:items-center md:py-8 md:pl-4 md:pr-4 md:pb-8 md:overflow-visible lg:pl-56 lg:pr-56"
       style={{
         backgroundColor: '#f4f6da',
         backgroundImage:
@@ -93,7 +93,7 @@ export function ContactSection() {
         />
       </div>
 
-      <footer className="absolute bottom-0 left-0 z-10 w-full bg-[#DDA2EC] px-4 py-2 text-center">
+      <footer className="relative z-10 -mx-4 mt-auto flex w-[calc(100%+2rem)] shrink-0 items-center justify-center bg-[#DDA2EC] px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] text-center md:absolute md:bottom-0 md:left-0 md:mx-0 md:w-full md:py-2">
         <p className="font-manrope whitespace-nowrap text-xs leading-tight text-white">
           &copy; 2026 Y&eacute;-Y&eacute;. All rights reserved
         </p>

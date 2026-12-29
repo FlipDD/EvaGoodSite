@@ -7,7 +7,7 @@
       "client": "salt studio.",
       "service": "Branding, Web Design",
       "date": "2026",
-      "sector": "Restauração, Produção de Conteúdos Digitais",
+      "sector": "Hospitality, Digital Content Production",
       "credits": "",
       "description": "O Salt Studio acrescenta às marcas a pitada que lhes falta. Esta ideia orienta o posicionamento e o tom de comunicação do estúdio.",
       "texts": [
@@ -89,32 +89,32 @@
       "client": "Periferias",
       "service": "Visual Identity",
       "date": "2025",
-      "sector": "Test Sector",
-      "credits": "Test Credits",
-      "description": "A identidade visual nasce da geografia e das características dos territórios percorridos pelo Festival Periferias, traduzidas numa linguagem gráfica orgânica e em constante transformação.",
+      "sector": "Festivals, Cinema, Culture",
+      "credits": "Luís Garção",
+      "description": "",
       "texts": [
-        "Periferia, não como margem, mas como força em movimento. Na sua 13.ª edição, o Festival percorreu 15 localidades entre Portugal e Espanha.",
-        "A identidade nasce da geografia e das características dos territórios percorridos pelo Festival.",
-        "Formas e texturas evocam os territórios que ligam Marvão e Valência de Alcántara.",
-        "A linguagem gráfica adapta-se a diferentes formatos e suportes, da comunicação digital aos materiais físicos."
+        "Periferia, não como margem, mas como força em movimento.\n\nNa sua 13.ª edição, o Festival percorreu 15 localidades periféricas, entre Portugal e Espanha.\n\nA identidade visual nasce da geografia e das características destes territórios, traduzidas numa linguagem gráfica orgânica, expressiva e em constante transformação.",
+        "Inspiradas na cartografia de Marvão e Valencia de Alcántara, as formas orgânicas reinterpretam os contornos geográficos, transformando o território num elemento central da identidade visual.\n\nA textura do granito, rocha característica de ambas as regiões, acrescenta uma dimensão tátil às composições, reforçando a ligação ancestral entre os dois sítios.",
+        "A identidade foi desenvolvida para se adaptar a diferentes formatos e suportes, desde a comunicação digital aos materiais físicos que acompanham o festival.\n\nAs formas, texturas e composições gráficas assumem novas configurações em cada aplicação, mantendo uma linguagem visual coesa e reconhecível.\n\nUma identidade que ultrapassa o suporte gráfico e passa a fazer parte da experiência do festival."
+    
       ],
       "translations": {
         "en": {
           "description": "The visual identity grows from the geography and character of the territories crossed by the Periferias Festival, translated into an organic graphic language in constant transformation.",
           "texts": [
-            "Periphery, not as a margin but as a force in motion. In its 13th edition, the festival travelled through 15 locations across Portugal and Spain.",
-            "The identity grows from the geography and character of the territories crossed by the festival.",
-            "Shapes and textures evoke the territories connecting Marvão and Valencia de Alcántara.",
-            "The graphic language adapts to different formats and media, from digital communication to printed materials."
+            "The periphery, not as a margin, but as a force in motion.\n\nIn its 13th edition, the Festival travelled across 15 peripheral locations in Portugal and Spain.\n\nThe visual identity draws inspiration from the geography and distinctive characteristics of these territories, translated into an organic, expressive and ever-evolving graphic language.",
+            "Inspired by the cartography of Marvão and Valencia de Alcántara, the organic shapes reinterpret geographical contours, making the territory a central element of the visual identity.\n\nThe texture of granite, a stone characteristic of both regions, adds a tactile dimension to the compositions, reinforcing the ancestral connection between the two places.",
+            "The identity was designed to adapt to different formats and applications, from digital communication to the physical materials accompanying the festival.\n\nShapes, textures and graphic compositions take on new configurations across each application, while maintaining a cohesive and recognisable visual language.\n\nAn identity that goes beyond the graphic medium, becoming part of the festival experience.",
+            
           ]
         },
         "pt": {
           "description": "A identidade visual nasce da geografia e das características dos territórios percorridos pelo Festival Periferias, traduzidas numa linguagem gráfica orgânica e em constante transformação.",
           "texts": [
-            "Periferia, não como margem, mas como força em movimento. Na sua 13.ª edição, o Festival percorreu 15 localidades entre Portugal e Espanha.",
-            "A identidade nasce da geografia e das características dos territórios percorridos pelo Festival.",
-            "Formas e texturas evocam os territórios que ligam Marvão e Valência de Alcântara.",
-            "A linguagem gráfica adapta-se a diferentes formatos e suportes, da comunicação digital aos materiais físicos."
+            "Periferia, não como margem, mas como força em movimento.\n\nNa sua 13.ª edição, o Festival percorreu 15 localidades periféricas, entre Portugal e Espanha.\n\nA identidade visual nasce da geografia e das características destes territórios, traduzidas numa linguagem gráfica orgânica, expressiva e em constante transformação.",
+            "Inspiradas na cartografia de Marvão e Valencia de Alcántara, as formas orgânicas reinterpretam os contornos geográficos, transformando o território num elemento central da identidade visual.\n\nA textura do granito, rocha característica de ambas as regiões, acrescenta uma dimensão tátil às composições, reforçando a ligação ancestral entre os dois sítios.",
+            "A identidade foi desenvolvida para se adaptar a diferentes formatos e suportes, desde a comunicação digital aos materiais físicos que acompanham o festival.\n\nAs formas, texturas e composições gráficas assumem novas configurações em cada aplicação, mantendo uma linguagem visual coesa e reconhecível.\n\nUma identidade que ultrapassa o suporte gráfico e passa a fazer parte da experiência do festival."
+           
           ]
         }
       },
@@ -128,42 +128,42 @@
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 2.jpg",
           "alt": "Periferias festival visual inspiration",
-          "textIndex": 1
+          "textIndex": 0
         },
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 3.jpg",
           "alt": "Map of the Periferias festival territory",
-          "textIndex": 2
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 4.jpg",
           "alt": "Periferias festival identity mockup",
-          "textIndex": 3
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 5.jpg",
           "alt": "Periferias festival identity mockup",
-          "textIndex": 3
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 6.jpg",
           "alt": "Periferias festival identity mockup",
-          "textIndex": 3
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 7.jpg",
           "alt": "Periferias festival identity mockup",
-          "textIndex": 3
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 8.jpg",
           "alt": "Periferias festival outdoor campaign",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/PERIFERIAS/Periferias_Img 9.jpg",
           "alt": "Periferias festival outdoor campaign",
-          "textIndex": 3
+          "textIndex": 2
         }
       ]
     },
@@ -172,38 +172,38 @@
       "titleDesktop": "Kix Visuals",
       "title": "Kix Visuals",
       "client": "KIX Visuals",
-      "service": "Brand Creation",
+      "service": "Rebranding",
       "date": "2025",
-      "sector": "",
+      "sector": "Audiovisual Production",
       "credits": "",
-      "description": "KIX Visuals is a video production company. Custom lettering and a mascot give the studio a distinctive personality across its visual identity.",
+      "description": "",
       "texts": [
-        "KIX Visuals is a video production company that collaborates with brands and businesses to create audiovisual content.",
-        "Custom lettering forms the foundation of the identity, with curves and cuts developed into a distinctive mascot.",
-        "The mascot grows from the KIX letterforms and works both within the logo and as a standalone character.",
-        "The lettering shapes extend into graphic compositions, giving the identity a consistent visual language."
+        "Uma produtora que se adapta a qualquer formato precisava de uma imagem à altura.\n\nA KIX Visuals cria conteúdos audiovisuais para marcas e empresas, de formatos muito distintos.\n\nO rebranding substitui um logótipo que não refletia a proximidade e a agilidade do estúdio por uma identidade mais abrangente.",
+        "O novo lettering foi desenhado à medida do nome, com curvas e cortes que lhe dão uma forma própria e reconhecível.\n\nÉ no K que nasce a mascote. Deitado, desenha a silhueta de um pequeno animal, e dois olhos são o suficiente para lhe dar vida.",
+        "A identidade assenta em dois elementos que funcionam em conjunto ou em separado.\n\nO lettering dá à marca rigor e presença, a mascote traz-lhe um lado mais leve e convidativo. Ambos partilham as mesmas formas e a mesma cor, o que garante coerência em qualquer contexto."
+       
       ],
       "translations": {
         "en": {
-          "description": "KIX Visuals is a video production company. Custom lettering and a mascot give the studio a distinctive personality across its visual identity.",
+          "description": "",
           "texts": [
-            "KIX Visuals is a video production company that collaborates with brands and businesses to create audiovisual content.",
-            "Custom lettering forms the foundation of the identity, with curves and cuts developed into a distinctive mascot.",
-            "The mascot grows from the KIX letterforms and works both within the logo and as a standalone character.",
-            "The lettering shapes extend into graphic compositions, giving the identity a consistent visual language."
+            "A production company that adapts to any format needed an identity to match.\n\nKIX Visuals creates audiovisual content for brands and businesses, across a wide range of formats.\n\nThe rebranding replaces a logo that failed to reflect the studio’s approachable nature and agility with a more versatile visual identity.",
+            "The new lettering was custom-designed around the name, with curves and cuts that give it a distinctive and recognisable shape.\n\nThe mascot emerges from the K. Turned on its side, it forms the silhouette of a small animal, brought to life with just two eyes.",
+            "The identity is built around two elements that work together or independently.\n\nThe lettering gives the brand structure and presence, while the mascot adds a lighter, more approachable touch. Both share the same shapes and colour, ensuring consistency across every context."
+            
           ]
         },
         "pt": {
-          "description": "A KIX Visuals é uma produtora de vídeo. O lettering personalizado e uma mascote dão uma personalidade própria à identidade visual do estúdio.",
+          "description": "",
           "texts": [
-            "A KIX Visuals é uma produtora de vídeo que colabora com marcas e empresas na criação de conteúdos audiovisuais.",
-            "O lettering personalizado é a base da identidade. As suas curvas e recortes dão forma a uma mascote distinta.",
-            "A mascote nasce das letras KIX e funciona tanto no logótipo como enquanto personagem independente.",
-            "As formas do lettering prolongam-se em composições gráficas e dão consistência à linguagem visual."
+            "Uma produtora que se adapta a qualquer formato precisava de uma imagem à altura.\n\nA KIX Visuals cria conteúdos audiovisuais para marcas e empresas, de formatos muito distintos.\n\nO rebranding substitui um logótipo que não refletia a proximidade e a agilidade do estúdio por uma identidade mais abrangente.",
+            "O novo lettering foi desenhado à medida do nome, com curvas e cortes que lhe dão uma forma própria e reconhecível.\n\nÉ no K que nasce a mascote. Deitado, desenha a silhueta de um pequeno animal, e dois olhos são o suficiente para lhe dar vida.",
+            "A identidade assenta em dois elementos que funcionam em conjunto ou em separado.\n\nO lettering dá à marca rigor e presença, a mascote traz-lhe um lado mais leve e convidativo. Ambos partilham as mesmas formas e a mesma cor, o que garante coerência em qualquer contexto."
+            
           ]
         }
       },
-      "imageRows": [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10]],
+      "imageRows": [[0], [1, 2], [3, 4], [5, 6], [7], [8, 9]],
       "images": [
         {
           "src": "/images/design/projects/KIX/kix visuals_1.jpg",
@@ -213,7 +213,7 @@
         {
           "src": "/images/design/projects/KIX/kix visuals_2.jpg",
           "alt": "KIX Visuals brand application",
-          "textIndex": 0
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/KIX/kix visuals_3.jpg",
@@ -228,17 +228,17 @@
         {
           "src": "/images/design/projects/KIX/kix visuals_5.jpg",
           "alt": "KIX Visuals brand application",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/KIX/kix visuals_6.jpg",
           "alt": "KIX Visuals brand application",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/KIX/kix visuals_7.jpg",
           "alt": "KIX Visuals brand application",
-          "textIndex": 1
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/KIX/kix visuals_8.jpg",
@@ -248,15 +248,10 @@
         {
           "src": "/images/design/projects/KIX/kix visuals_9.jpg",
           "alt": "KIX Visuals brand application",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/KIX/kix visuals_10.jpg",
-          "alt": "KIX Visuals brand application",
-          "textIndex": 3
-        },
-        {
-          "src": "/images/design/projects/KIX/Rectangle 185.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         }
@@ -266,39 +261,38 @@
       "titleMobile": "Resonance Music Label",
       "titleDesktop": "Resonance Music Label",
       "title": "Resonance Music Label",
-      "client": "Resonance Music Label",
-      "service": "Brand Creation",
+      "client": "Seiva Bruta",
+      "service": "Rebranding",
       "date": "2025",
-      "sector": "",
+      "sector": "Music, Culture",
       "credits": "",
-      "description": "Resonance Music Label nasce entre o clássico e o moderno. A identidade combina uma tipografia livre com um sistema visual flexível que prolonga a música para além do som.",
+      "description": "",
       "texts": [
-        "Resonance Music Label nasce entre o clássico e o moderno. A identidade acompanha esse equilíbrio: contida, mas instável.",
-        "A tipografia serifada parte de uma composição livre, fora da grelha, para criar uma sensação de ressonância.",
-        "A tipografia e as formas adaptam-se à música e prolongam a sua presença para além do som.",
-        "Um sistema visual flexível atravessa diferentes formatos, mantendo o equilíbrio entre o clássico e o contemporâneo."
+        "Um logótipo que ressoa de forma diferente a cada lançamento.\n\nA Resonance é uma editora de música alternativa que explora o equilíbrio entre o clássico e o contemporâneo.\n\nA identidade visual parte desta dualidade, traduzida numa tipografia serifada de matriz clássica, tratada com uma sensibilidade contemporânea.",
+        "As letras do logótipo organizam-se numa composição livre, fora da grelha, onde cada uma se posiciona em relação às restantes.\n\nÉ desta relação que nasce a ideia de ressonância: as letras respondem umas às outras, como notas que se prolongam no espaço.",
+        "Sem uma estrutura fixa, o logótipo assume novas configurações consoante a sonoridade e o contexto de cada lançamento, sem perder a sua essência.\n\nA mesma lógica aplica-se a capas de álbuns, plataformas digitais, materiais promocionais e merchandising.\n\nUma identidade que muda de forma e mantém a voz.",
+       
       ],
       "translations": {
         "en": {
-          "description": "Resonance Music Label sits between the classical and the modern. Its identity pairs expressive typography with a flexible visual system that carries music beyond sound.",
+          "description": "",
           "texts": [
-            "Resonance Music Label sits between the classical and the modern. Its identity follows that balance: restrained, yet unsettled.",
-            "The serif typography begins with a free composition outside the grid, creating a sense of resonance.",
-            "Typography and shapes respond to the music and extend its presence beyond sound.",
-            "A flexible visual system spans different formats while balancing the classical and the contemporary."
+            "A logo that resonates differently with every release.\n\nResonance is an alternative music label that explores the balance between the classical and the contemporary.\n\nThe visual identity stems from this duality, expressed through a classically inspired serif typeface, approached with a contemporary sensibility.",
+            "The letters of the logo are arranged in a freeform composition, breaking away from the grid, with each letter positioned in relation to the others.\n\nIt is through this relationship that the idea of resonance emerges: the letters respond to one another, like notes echoing through space.",
+            "Without a fixed structure, the logo takes on new configurations depending on the sound and context of each release, while retaining its essence.\n\nThe same approach extends to album covers, digital platforms, promotional materials and merchandising.\n\nAn identity that changes shape while keeping its voice."
+            
           ]
         },
         "pt": {
           "description": "A Resonance Music Label nasce entre o clássico e o moderno. A identidade combina uma tipografia livre com um sistema visual flexível que prolonga a música para além do som.",
           "texts": [
-            "A Resonance Music Label nasce entre o clássico e o moderno. A identidade acompanha esse equilíbrio: contida, mas instável.",
-            "A tipografia serifada parte de uma composição livre, fora da grelha, para criar uma sensação de ressonância.",
-            "A tipografia e as formas adaptam-se à música e prolongam a sua presença para além do som.",
-            "Um sistema visual flexível atravessa diferentes formatos, mantendo o equilíbrio entre o clássico e o contemporâneo."
+            "Um logótipo que ressoa de forma diferente a cada lançamento.\n\nA Resonance é uma editora de música alternativa que explora o equilíbrio entre o clássico e o contemporâneo.\n\nA identidade visual parte desta dualidade, traduzida numa tipografia serifada de matriz clássica, tratada com uma sensibilidade contemporânea.",
+            "As letras do logótipo organizam-se numa composição livre, fora da grelha, onde cada uma se posiciona em relação às restantes.\n\nÉ desta relação que nasce a ideia de ressonância: as letras respondem umas às outras, como notas que se prolongam no espaço.",
+            "Sem uma estrutura fixa, o logótipo assume novas configurações consoante a sonoridade e o contexto de cada lançamento, sem perder a sua essência.\n\nA mesma lógica aplica-se a capas de álbuns, plataformas digitais, materiais promocionais e merchandising.\n\nUma identidade que muda de forma e mantém a voz.",
           ]
         }
       },
-      "imageRows": [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10]],
+      "imageRows": [[0], [1, 2], [3, 4], [5], [6, 7], [8], [9, 10]],
       "images": [
         {
           "src": "/images/design/projects/Resonance/Resonance_1.jpg",
@@ -318,42 +312,42 @@
         {
           "src": "/images/design/projects/Resonance/Resonance_4.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 2
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/Resonance/Resonance_5.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 3
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/Resonance/Resonance_6.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 2
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/Resonance/Resonance_7.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/Resonance/Resonance_8.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/Resonance/Resonance_9.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/Resonance/Resonance_10.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 3
+          "textIndex": 2
         },
         {
           "src": "/images/design/projects/Resonance/Resonance_11.jpg",
           "alt": "Resonance Music Label brand application",
-          "textIndex": 3
+          "textIndex": 2
         }
       ]
     },
@@ -361,36 +355,36 @@
       "titleMobile": "JOYN",
       "titleDesktop": "JOYN",
       "title": "JOYN",
-      "client": "JOYN",
-      "service": "Brand Creation",
-      "date": "2025",
-      "sector": "",
+      "client": "Appear",
+      "service": "Branding",
+      "date": "2024",
+      "sector": "Recruitment",
       "credits": "",
-      "description": "JOYN visual identity and brand applications.",
+      "description": "",
       "texts": [
-        "The JOYN visual identity is introduced through its core design elements.",
-        "The identity extends across brand applications and formats.",
-        "Each application carries the JOYN visual language into a new context."
+        "Recrutar é aproximar expectativas.\n\nA Joyn é uma empresa de recrutamento que liga as pessoas certas às oportunidades certas, reduzindo a distância entre o que as empresas procuram e o que os profissionais esperam.\n\nO símbolo combina um sol com um sorriso, e transmite otimismo num setor muitas vezes visto como distante e formal.",
+        "Os gradientes, as texturas e as cores vibrantes dão à marca uma personalidade própria e uma linguagem visual de forte impacto.\n\nCom uma presença sobretudo digital, a identidade adapta-se a diferentes formatos de comunicação.",
+        "O símbolo mantém-se como elemento central, o que torna a marca reconhecível em qualquer contexto."
       ],
       "translations": {
         "en": {
-          "description": "The JOYN visual identity and its brand applications.",
+          "description": "",
           "texts": [
-            "The JOYN visual identity is introduced through its core design elements.",
-            "The identity extends across brand applications and formats.",
-            "Each application carries the JOYN visual language into a new context."
+            "Recruitment is about bringing expectations closer together.\n\nJoyn is a recruitment company that connects the right people with the right opportunities, bridging the gap between what companies are looking for and what professionals expect.\n\nThe symbol combines a sun with a smile, conveying optimism in an industry often perceived as distant and formal.",
+            "Gradients, textures and vibrant colours give the brand a distinctive personality and a bold visual language.\n\nWith a primarily digital presence, the identity adapts to different communication formats.",
+            "The symbol remains the central element, making the brand recognisable in any context."
           ]
         },
         "pt": {
-          "description": "A identidade visual da JOYN e as suas aplicações de marca.",
+          "description": "",
           "texts": [
-            "A identidade visual da JOYN apresenta-se através dos seus principais elementos gráficos.",
-            "A identidade estende-se a diferentes aplicações e formatos da marca.",
-            "Cada aplicação leva a linguagem visual da JOYN a um novo contexto."
+            "Recrutar é aproximar expectativas.\n\nA Joyn é uma empresa de recrutamento que liga as pessoas certas às oportunidades certas, reduzindo a distância entre o que as empresas procuram e o que os profissionais esperam.\n\nO símbolo combina um sol com um sorriso, e transmite otimismo num setor muitas vezes visto como distante e formal.",
+            "Os gradientes, as texturas e as cores vibrantes dão à marca uma personalidade própria e uma linguagem visual de forte impacto.\n\nCom uma presença sobretudo digital, a identidade adapta-se a diferentes formatos de comunicação.",
+            "O símbolo mantém-se como elemento central, o que torna a marca reconhecível em qualquer contexto."
           ]
         }
       },
-      "imageRows": [[0], [1], [2], [3], [4], [5], [6]],
+      "imageRows": [[0], [1], [2, 3], [4], [5, 6], [7, 8]],
       "images": [
         {
           "src": "/images/design/projects/JOYN/JOYN_1.jpg",
@@ -415,7 +409,7 @@
         {
           "src": "/images/design/projects/JOYN/JOYN_5.jpg",
           "alt": "JOYN brand application",
-          "textIndex": 2
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/JOYN/JOYN_6.jpg",
@@ -426,6 +420,16 @@
           "src": "/images/design/projects/JOYN/JOYN_7.jpg",
           "alt": "JOYN brand application",
           "textIndex": 2
+        },
+        {
+          "src": "/images/design/projects/JOYN/JOYN_6.jpg",
+          "alt": "JOYN brand application",
+          "textIndex": 2
+        },
+         {
+          "src": "/images/design/projects/JOYN/JOYN_6.jpg",
+          "alt": "JOYN brand application",
+          "textIndex": 2
         }
       ]
     },
@@ -434,35 +438,35 @@
       "titleDesktop": "Bloom Hive",
       "title": "Bloom Hive",
       "client": "Bloom Hive",
-      "service": "Brand Creation",
+      "service": "Branding, Packaging, Illustration",
       "date": "2025",
-      "sector": "",
+      "sector": "Cosmetics",
       "credits": "",
-      "description": "Bloom Hive visual identity and brand applications.",
+      "description": "",
       "texts": [
-        "The Bloom Hive visual identity is introduced through its core design elements.",
-        "The identity extends across brand applications and formats.",
-        "Each application carries the Bloom Hive visual language into a new context."
+        "Cosmética artesanal, feita com ingredientes naturais.\n\nA bloom hive é uma marca de pequena produção, onde cada produto é feito com tempo e atenção.\n\nO projeto nasce do desejo de criar uma identidade que refletisse esse cuidado.",
+        "A tipografia é orgânica, afasta-se da rigidez e aproxima a marca do que é feito à mão.\n\nO ícone é um reflexo do próprio nome: uma abelha-flor doce e leve.",
+        "Cada ilustração foi desenhada à mão, com uma estética mais realista que reforça a origem dos ingredientes e afasta a marca do artificial.\n\nNo packaging de cada batom, o fruto do sabor surge ilustrado e acompanhado pela sua cor: maracujá, manga, cereja, baunilha e ananás."
       ],
       "translations": {
         "en": {
-          "description": "The Bloom Hive visual identity and its brand applications.",
+          "description": "",
           "texts": [
-            "The Bloom Hive visual identity is introduced through its core design elements.",
-            "The identity extends across brand applications and formats.",
-            "Each application carries the Bloom Hive visual language into a new context."
+            "Handcrafted cosmetics made with natural ingredients.\n\nBloom hive is a small-batch brand where every product is made with time, care and attention.\n\nThe project was born from the desire to create an identity that reflected this thoughtful approach.",
+            "The typography is organic, moving away from rigid forms and bringing the brand closer to the handmade nature of its products.\n\nThe icon is a reflection of the name itself: a sweet, delicate flower-bee.",
+            "Each illustration was hand-drawn, with a more realistic aesthetic that highlights the natural origins of the ingredients and distances the brand from anything artificial.\n\nOn each lipstick's packaging, the flavour's fruit is illustrated alongside its corresponding colour: passion fruit, mango, cherry, vanilla and pineapple."
           ]
         },
         "pt": {
-          "description": "A identidade visual da Bloom Hive e as suas aplicações de marca.",
+          "description": "",
           "texts": [
-            "A identidade visual da Bloom Hive apresenta-se através dos seus principais elementos gráficos.",
-            "A identidade estende-se a diferentes aplicações e formatos da marca.",
-            "Cada aplicação leva a linguagem visual da Bloom Hive a um novo contexto."
+            "Cosmética artesanal, feita com ingredientes naturais.\n\nA bloom hive é uma marca de pequena produção, onde cada produto é feito com tempo e atenção.\n\nO projeto nasce do desejo de criar uma identidade que refletisse esse cuidado.",
+            "A tipografia é orgânica, afasta-se da rigidez e aproxima a marca do que é feito à mão.\n\nO ícone é um reflexo do próprio nome: uma abelha-flor doce e leve.",
+            "Cada ilustração foi desenhada à mão, com uma estética mais realista que reforça a origem dos ingredientes e afasta a marca do artificial.\n\nNo packaging de cada batom, o fruto do sabor surge ilustrado e acompanhado pela sua cor: maracujá, manga, cereja, baunilha e ananás."
           ]
         }
       },
-      "imageRows": [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9]],
+      "imageRows": [[0], [1], [2, 3], [4, 5], [6], [7, 8], [9]],
       "images": [
         {
           "src": "/images/design/projects/BloomHive/bloom hive_1.jpg",
@@ -492,12 +496,12 @@
         {
           "src": "/images/design/projects/BloomHive/bloom hive_6.jpg",
           "alt": "Bloom Hive brand application",
-          "textIndex": 2
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/BloomHive/bloom hive_7.jpg",
           "alt": "Bloom Hive brand application",
-          "textIndex": 2
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/BloomHive/bloom hive_8.jpg",
@@ -520,36 +524,36 @@
       "titleMobile": "Situações Delicadas",
       "titleDesktop": "Situações Delicadas",
       "title": "Situações Delicadas",
-      "client": "Situações Delicadas",
-      "service": "Brand Creation",
-      "date": "2025",
-      "sector": "",
-      "credits": "",
-      "description": "Identidade visual e aplicações da marca Situações Delicadas.",
+      "client": "RTP",
+      "service": "Tittle Design, Storyboard, Art",
+      "date": "2024",
+      "sector": "TV Series, Entertainment",
+      "credits": "Firma Films",
+      "description": "",
       "texts": [
-        "A identidade visual de Situações Delicadas apresenta os elementos centrais da marca.",
-        "A identidade estende-se a diferentes aplicações e formatos.",
-        "Cada aplicação leva a linguagem visual da marca a um novo contexto."
+        "Situações Delicadas é uma série da RTP Play sobre três amigas com vidas normais, até que um momento de pânico transforma tudo.\n\nEste projeto foi desenvolvido em contexto de agência e reúne o logótipo, a animação de abertura e o design dos créditos da série.",
+        "Para a intro, criei o storyboard da animação, inspirada no trabalho de Saul Bass.\n\nO design dos créditos acompanha a mesma linguagem gráfica.\n\nFoi ainda criada a arte para vários rótulos e posters da série."
+        
       ],
       "translations": {
         "en": {
-          "description": "The visual identity and brand applications for Situações Delicadas.",
+          "description": "",
           "texts": [
-            "The Situações Delicadas visual identity introduces the brand’s core elements.",
-            "The identity extends across different applications and formats.",
-            "Each application carries the brand’s visual language into a new context."
+            "Situações Delicadas is an RTP Play series about three friends whose ordinary lives take an unexpected turn after a moment of panic changes everything.\n\nThis project was developed within an agency setting and brings together the series logo, opening animation and title sequence design.",
+            "For the intro, I developed the animation storyboard, inspired by the work of Saul Bass.\n\nThe title sequence follows the same graphic language.\n\nArtwork was also created for several labels and posters featured in the series."
+            
           ]
         },
         "pt": {
-          "description": "A identidade visual e as aplicações da marca Situações Delicadas.",
+          "description": "",
           "texts": [
-            "A identidade visual de Situações Delicadas apresenta os elementos centrais da marca.",
-            "A identidade estende-se a diferentes aplicações e formatos.",
-            "Cada aplicação leva a linguagem visual da marca a um novo contexto."
+            "Situações Delicadas é uma série da RTP Play sobre três amigas com vidas normais, até que um momento de pânico transforma tudo.\n\nEste projeto foi desenvolvido em contexto de agência e reúne o logótipo, a animação de abertura e o design dos créditos da série.",
+            "Para a intro, criei o storyboard da animação, inspirada no trabalho de Saul Bass.\n\nO design dos créditos acompanha a mesma linguagem gráfica.\n\nFoi ainda criada a arte para vários rótulos e posters da série."
+            
           ]
         }
       },
-      "imageRows": [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9]],
+      "imageRows": [[0], [1, 2], [3], [4], [5, 6]],
       "images": [
         {
           "src": "/images/design/projects/situações delicadas/situações delicadas_1.jpg",
@@ -564,7 +568,7 @@
         {
           "src": "/images/design/projects/situações delicadas/situações delicadas_3.jpg",
           "alt": "Situações Delicadas brand application",
-          "textIndex": 1
+          "textIndex": 0
         },
         {
           "src": "/images/design/projects/situações delicadas/situações delicadas_4.jpg",
@@ -579,27 +583,12 @@
         {
           "src": "/images/design/projects/situações delicadas/situações delicadas_6.jpg",
           "alt": "Situações Delicadas brand application",
-          "textIndex": 2
+          "textIndex": 1
         },
         {
           "src": "/images/design/projects/situações delicadas/situações delicadas_7.jpg",
           "alt": "Situações Delicadas brand application",
-          "textIndex": 2
-        },
-        {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_8.jpg",
-          "alt": "Situações Delicadas brand application",
-          "textIndex": 2
-        },
-        {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_9.jpg",
-          "alt": "Situações Delicadas brand application",
-          "textIndex": 2
-        },
-        {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_10.jpg",
-          "alt": "Situações Delicadas brand application",
-          "textIndex": 2
+          "textIndex": 1
         }
       ]
     }

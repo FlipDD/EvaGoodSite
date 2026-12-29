@@ -178,7 +178,7 @@
       "credits": "",
       "description": "",
       "texts": [
-        "Uma produtora que se adapta a qualquer formato precisava de uma imagem à altura.\n\nA KIX Visuals cria conteúdos audiovisuais para marcas e empresas, de formatos muito distintos.\n\nO rebranding substitui um logótipo que não refletia a proximidade e a agilidade do estúdio por uma identidade mais abrangente.",
+        "A KIX Visuals cria conteúdos audiovisuais para marcas e empresas, de formatos muito distintos.\n\nO rebranding substitui um logótipo que não refletia a proximidade e a agilidade do estúdio por uma identidade mais abrangente.",
         "O novo lettering foi desenhado à medida do nome, com curvas e cortes que lhe dão uma forma própria e reconhecível.\n\nÉ no K que nasce a mascote. Deitado, desenha a silhueta de um pequeno animal, e dois olhos são o suficiente para lhe dar vida.",
         "A identidade assenta em dois elementos que funcionam em conjunto ou em separado.\n\nO lettering dá à marca rigor e presença, a mascote traz-lhe um lado mais leve e convidativo. Ambos partilham as mesmas formas e a mesma cor, o que garante coerência em qualquer contexto."
        
@@ -187,7 +187,7 @@
         "en": {
           "description": "",
           "texts": [
-            "A production company that adapts to any format needed an identity to match.\n\nKIX Visuals creates audiovisual content for brands and businesses, across a wide range of formats.\n\nThe rebranding replaces a logo that failed to reflect the studio’s approachable nature and agility with a more versatile visual identity.",
+            "KIX Visuals creates audiovisual content for brands and businesses, across a wide range of formats.\n\nThe rebranding replaces a logo that failed to reflect the studio’s approachable nature and agility with a more versatile visual identity.",
             "The new lettering was custom-designed around the name, with curves and cuts that give it a distinctive and recognisable shape.\n\nThe mascot emerges from the K. Turned on its side, it forms the silhouette of a small animal, brought to life with just two eyes.",
             "The identity is built around two elements that work together or independently.\n\nThe lettering gives the brand structure and presence, while the mascot adds a lighter, more approachable touch. Both share the same shapes and colour, ensuring consistency across every context."
             
@@ -196,7 +196,7 @@
         "pt": {
           "description": "",
           "texts": [
-            "Uma produtora que se adapta a qualquer formato precisava de uma imagem à altura.\n\nA KIX Visuals cria conteúdos audiovisuais para marcas e empresas, de formatos muito distintos.\n\nO rebranding substitui um logótipo que não refletia a proximidade e a agilidade do estúdio por uma identidade mais abrangente.",
+            "A KIX Visuals cria conteúdos audiovisuais para marcas e empresas, de formatos muito distintos.\n\nO rebranding substitui um logótipo que não refletia a proximidade e a agilidade do estúdio por uma identidade mais abrangente.",
             "O novo lettering foi desenhado à medida do nome, com curvas e cortes que lhe dão uma forma própria e reconhecível.\n\nÉ no K que nasce a mascote. Deitado, desenha a silhueta de um pequeno animal, e dois olhos são o suficiente para lhe dar vida.",
             "A identidade assenta em dois elementos que funcionam em conjunto ou em separado.\n\nO lettering dá à marca rigor e presença, a mascote traz-lhe um lado mais leve e convidativo. Ambos partilham as mesmas formas e a mesma cor, o que garante coerência em qualquer contexto."
             
@@ -206,52 +206,52 @@
       "imageRows": [[0], [1, 2], [3, 4], [5, 6], [7], [8, 9]],
       "images": [
         {
-          "src": "/images/design/projects/KIX/kix visuals_1.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG1.jpg",
           "alt": "KIX Visuals identity",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_2.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG2.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_3.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG3.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_4.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG4.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_5.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG5.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_6.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG6.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_7.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG7.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_8.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG8.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_9.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG9.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/KIX/kix visuals_10.jpg",
+          "src": "/images/design/projects/KIX/kixvisuals_IMG10.jpg",
           "alt": "KIX Visuals brand application",
           "textIndex": 2
         }
@@ -295,57 +295,57 @@
       "imageRows": [[0], [1, 2], [3, 4], [5], [6, 7], [8], [9, 10]],
       "images": [
         {
-          "src": "/images/design/projects/Resonance/Resonance_1.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG1.jpg",
           "alt": "Resonance Music Label identity",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_2.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG2.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_3.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG3.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_4.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG4.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_5.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG5.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_6.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG6.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_7.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG7.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_8.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG8.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_9.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG9.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_10.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG10.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/Resonance/Resonance_11.jpg",
+          "src": "/images/design/projects/Resonance/Resonance_IMG11.jpg",
           "alt": "Resonance Music Label brand application",
           "textIndex": 2
         }
@@ -469,52 +469,52 @@
       "imageRows": [[0], [1], [2, 3], [4, 5], [6], [7, 8], [9]],
       "images": [
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_1.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG1",
           "alt": "Bloom Hive identity",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_2.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG2.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_3.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG3.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_4.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG4.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_5.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG5.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_6.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG6.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_7.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG7.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_8.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG8.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_9.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG9.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 2
         },
         {
-          "src": "/images/design/projects/BloomHive/bloom hive_10.jpg",
+          "src": "/images/design/projects/BloomHive/bloomhive_IMG10.jpg",
           "alt": "Bloom Hive brand application",
           "textIndex": 2
         }
@@ -532,7 +532,7 @@
       "description": "",
       "texts": [
         "Situações Delicadas é uma série da RTP Play sobre três amigas com vidas normais, até que um momento de pânico transforma tudo.\n\nEste projeto foi desenvolvido em contexto de agência e reúne o logótipo, a animação de abertura e o design dos créditos da série.",
-        "Para a intro, criei o storyboard da animação, inspirada no trabalho de Saul Bass.\n\nO design dos créditos acompanha a mesma linguagem gráfica.\n\nFoi ainda criada a arte para vários rótulos e posters da série."
+        "Para a intro, criei o storyboard da animação, inspirada no trabalho de Saul Bass. O design dos créditos acompanha a mesma linguagem gráfica.\nCriei também a arte para vários rótulos e posters da série."
         
       ],
       "translations": {
@@ -540,7 +540,7 @@
           "description": "",
           "texts": [
             "Situações Delicadas is an RTP Play series about three friends whose ordinary lives take an unexpected turn after a moment of panic changes everything.\n\nThis project was developed within an agency setting and brings together the series logo, opening animation and title sequence design.",
-            "For the intro, I developed the animation storyboard, inspired by the work of Saul Bass.\n\nThe title sequence follows the same graphic language.\n\nArtwork was also created for several labels and posters featured in the series."
+            "For the intro, I developed the animation storyboard, inspired by the work of Saul Bass. The title sequence follows the same graphic language. Artwork was also created for several labels and posters featured in the series."
             
           ]
         },
@@ -548,7 +548,7 @@
           "description": "",
           "texts": [
             "Situações Delicadas é uma série da RTP Play sobre três amigas com vidas normais, até que um momento de pânico transforma tudo.\n\nEste projeto foi desenvolvido em contexto de agência e reúne o logótipo, a animação de abertura e o design dos créditos da série.",
-            "Para a intro, criei o storyboard da animação, inspirada no trabalho de Saul Bass.\n\nO design dos créditos acompanha a mesma linguagem gráfica.\n\nFoi ainda criada a arte para vários rótulos e posters da série."
+            "Para a intro, criei o storyboard da animação, inspirada no trabalho de Saul Bass. O design dos créditos acompanha a mesma linguagem gráfica.\nCriei também a arte para vários rótulos e posters da série."
             
           ]
         }
@@ -556,37 +556,37 @@
       "imageRows": [[0], [1, 2], [3], [4], [5, 6]],
       "images": [
         {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_1.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG1.jpg",
           "alt": "Situações Delicadas identity",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_2.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG2.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_3.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG3.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_4.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG4.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_5.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG5.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_6.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG6.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/situações delicadas/situações delicadas_7.jpg",
+          "src": "/images/design/projects/situações delicadas/SituacoesDelicadas_IMG7.jpg",
           "alt": "Situações Delicadas brand application",
           "textIndex": 1
         }
@@ -631,17 +631,17 @@
       "imageRows": [[0], [1], [2]],
       "images": [
         {
-          "src": "/images/design/projects/Main Titles/Main Titles_IMG 1",
+          "src": "/images/design/projects/Main Titles/MT_NV",
           "alt": "Naomy Vissolela Design",
           "textIndex": 0
         },
         {
-          "src": "/images/design/projects/Main Titles/Main Titles_IMG 2",
+          "src": "/images/design/projects/Main Titles/MT_IND",
           "alt": "Merai Design",
           "textIndex": 1
         },
         {
-          "src": "/images/design/projects/Main Titles/Main Titles_IMG 3",
+          "src": "/images/design/projects/Main Titles/MT_DGB",
           "alt": "Alex Ibarra Design",
           "textIndex": 2
         }

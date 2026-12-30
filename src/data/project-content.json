@@ -605,7 +605,7 @@
       "texts": [
         "Data: 2025\nCliente: Naomy Vissolela\nSetor:Videoclip",
         "Data: 2026\nCliente: Merai\nSetor:Videoclip",
-        "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta-Metragem"
+        "Data: 2026\nCliente: Alex Ibarra\nSetor: Curta-Metragem"
         
       ],
       "translations": {
@@ -614,7 +614,7 @@
           "texts": [
             "Date: 2025\nClient: Naomy Vissolela\nSector:Videoclip",
             "Date: 2026\nClient: Merai\nSector:Videoclip",
-            "Date: 2026\nClient: Alex Ibarra\nSector:Short-Film"
+            "Date: 2026\nClient: Alex Ibarra\nSector: Short-Film"
             
           ]
         },
@@ -623,7 +623,7 @@
           "texts": [
             "Data: 2025\nCliente: Naomy Vissolela\nSetor:Videoclip",
             "Data: 2026\nCliente: Merai\nSetor:Videoclip",
-            "Data: 2026\nCliente: Alex Ibarra\nSetor:Curta-Metragem"
+            "Data: 2026\nCliente: Alex Ibarra\nSetor: Curta-Metragem"
             
           ]
         }

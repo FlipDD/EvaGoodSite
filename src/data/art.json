@@ -2,34 +2,145 @@
   "pieces": [
     {
       "id": 1,
-      "title": "Girly Gurl",
+      "title": "Sonhei Acordada",
       "medium": "Digital",
-      "dimensions": "24×12",
+      "dimensions": "1350x1080px",
       "year": "2026",
-      "image": "/images/art/girlygurl.png",
-      "imageWidth": 489,
-      "imageHeight": 695
+      "image": "/images/art/Artwork_1.jpg",
+      "imageWidth": 1350,
+      "imageHeight": 1080
     },
     {
       "id": 2,
-      "title": "Drake",
+      "title": "Baddiefast",
       "medium": "Digital",
-      "dimensions": "24×128",
-      "year": "2025",
-      "image": "/images/art/drake.png",
-      "imageWidth": 1958,
-      "imageHeight": 696
+      "dimensions": "1350x1080px",
+      "year": "2026",
+      "image": "/images/art/Artwork_2.jpg",
+      "imageWidth": 1350,
+      "imageHeight": 1080
     },
     {
       "id": 3,
-      "title": "Mimotest",
+      "title": "É de Estimação",
       "medium": "Digital",
-      "dimensions": "24×128",
-      "year": "2025",
-      "image": "/images/art/yéyé icon.png",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_3.jpg",
       "imageWidth": 1080,
-      "imageHeight": 1080
+      "imageHeight": 1350
+    },
+    {
+      "id": 4,
+      "title": "Pikika- Strava",
+      "medium": "Digital",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_4.jpg",
+      "imageWidth": 1080,
+      "imageHeight": 1350
+    },
+    {
+      "id": 5,
+      "title": "Cenários Hipotéticos",
+      "medium": "Digital",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_5.jpg",
+      "imageWidth": 1080,
+      "imageHeight": 1350
+    },
+   {
+      "id": 6,
+      "title": "Verde Crocante",
+      "medium": "Digital",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_6.jpg",
+      "imageWidth": 1080,
+      "imageHeight": 1350
+    },
+ {
+      "id": 7,
+      "title": "Vitamimos",
+      "medium": "Digital",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_7.jpg",
+      "imageWidth": 1080,
+      "imageHeight": 1350
+    },
+    {
+      "id": 7,
+      "title": "Vitamimos",
+      "medium": "Digital",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_7.jpg",
+      "imageWidth": 1080,
+      "imageHeight": 1350
+    },
+    {
+      "id": 8,
+      "title": "Natalinho",
+      "medium": "Digital",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_8.jpg",
+      "imageWidth": 1080,
+      "imageHeight": 1350
+    },
+    {
+      "id": 9,
+      "title": "Comissão",
+      "medium": "Print",
+      "dimensions": "29.7×42cm",
+      "year": "2026",
+      "image": "/images/art/Artwork_9.jpg",
+      "imageWidth": 3543,
+      "imageHeight": 4724
+    },
+    {
+      "id": 10,
+      "title": "25 de abril, sempre.",
+      "medium": "Digital",
+      "dimensions": "1080x1350px",
+      "year": "2026",
+      "image": "/images/art/Artwork_10.jpg",
+      "imageWidth": 1080,
+      "imageHeight": 1350
+    },
+    {
+      "id": 11,
+      "title": "Pés pela Cabeça",
+      "medium": "Print",
+      "dimensions": "21x29,7cm",
+      "year": "2025",
+      "image": "/images/art/Artwork_11.jpg",
+      "imageWidth": 2480,
+      "imageHeight": 3508
+    },
+    {
+      "id": 12,
+      "title": "Comissão",
+      "medium": "Print",
+      "dimensions": "14,8x21cm",
+      "year": "2025",
+      "image": "/images/art/Artwork_12.jpg",
+      "imageWidth": 1748,
+      "imageHeight": 1240
+    },
+    {
+      "id": 13,
+      "title": "Corpo quente, mundo frio",
+      "medium": "Print",
+      "dimensions": "21x29,7cm",
+      "year": "2025",
+      "image": "/images/art/Artwork_13.jpg",
+      "imageWidth": 2048,
+      "imageHeight": 2732
     }
+    
   ]
 }
 
